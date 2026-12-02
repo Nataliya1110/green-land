@@ -82,7 +82,10 @@ export async function POST(request: Request) {
 
     const telegramResult = await telegramResponse.json()
     if (!telegramResponse.ok || !telegramResult.ok) {
-      console.error('Telegram booking notification failed:', telegramResponse.status)
+      // Log Telegram's safe error details for diagnosis; never log the bot token or request URL.
+      const telegramError = typeof telegramResult?.description === 'string' ? telegramResult.description : 'No Telegram error description returned'
+      const telegramErrorCode = telegramResult?.error_code ?? telegramResponse.status
+      console.error('Telegram booking notification failed:', { status: telegramResponse.status, error_code: telegramErrorCode, description: telegramError })
       return NextResponse.json(
         { ok: false, error: 'Не вдалося передати заявку адміністратору. Будь ласка, спробуйте ще раз.' },
         { status: 502 },
