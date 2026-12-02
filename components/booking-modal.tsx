@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Check, Copy, ExternalLink, Phone, Send, X } from 'lucide-react'
+import { Check, ExternalLink, Phone, Send, X } from 'lucide-react'
 import { closeBookingModal, useBookingModal, type BookingFormatId } from '@/lib/booking'
 import { conversionContent } from '@/lib/i18n-conversion'
 import { contacts, links } from '@/lib/site'
@@ -28,7 +28,6 @@ export function BookingModal() {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     setFormat(presetFormat)
@@ -38,7 +37,6 @@ export function BookingModal() {
     if (!isOpen) return
     setError(null)
     setSubmitted(false)
-    setCopied(false)
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -56,29 +54,6 @@ export function BookingModal() {
   }, [isOpen])
 
   if (!isOpen) return null
-
-  const buildDirectMessage = () => {
-    const tpl = copy.directMessageTemplate
-    return [
-      tpl.header,
-      `${tpl.format}: ${copy.formats[format]}`,
-      `${tpl.dates}: ${dates.trim() || tpl.notSpecified}`,
-      `${tpl.guests}: ${guests.trim() || tpl.notSpecified}`,
-      `${tpl.name}: ${name.trim() || tpl.notSpecified}`,
-      `${tpl.contact}: ${contact.trim() || tpl.notSpecified}`,
-    ].join('\n')
-  }
-
-  const copyMessageToClipboard = async () => {
-    const text = buildDirectMessage()
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 3000)
-    } catch {
-      // Clipboard may be restricted in some browsers; fail silently
-    }
-  }
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
@@ -108,7 +83,6 @@ export function BookingModal() {
         setSubmitting(false)
         return
       }
-      await copyMessageToClipboard()
       setSubmitted(true)
     } catch {
       setError(copy.submitError)
@@ -169,42 +143,6 @@ export function BookingModal() {
               </div>
             </div>
 
-            <div className="mt-4 rounded-xl bg-background/80 p-3 text-xs text-muted-foreground">
-              <p className="font-medium text-wood-dark">{copy.successDirectHint}</p>
-              <pre className="mt-1.5 whitespace-pre-wrap font-sans leading-relaxed">
-                {buildDirectMessage()}
-              </pre>
-            </div>
-
-            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
-              <a
-                href={links.instagramDirect}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={copyMessageToClipboard}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-medium text-snow transition-colors hover:bg-wood-dark"
-              >
-                <Send className="size-4" aria-hidden="true" />
-                {copy.successDirectCta}
-              </a>
-              <button
-                type="button"
-                onClick={copyMessageToClipboard}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-card px-4 py-3 text-sm font-medium text-wood-dark transition-colors hover:bg-secondary"
-              >
-                {copied ? (
-                  <>
-                    <Check className="size-4 text-forest" aria-hidden="true" />
-                    {copy.copiedBadge}
-                  </>
-                ) : (
-                  <>
-                    <Copy className="size-4" aria-hidden="true" />
-                    Direct
-                  </>
-                )}
-              </button>
-            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -323,11 +261,10 @@ export function BookingModal() {
               href={links.instagramDirect}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={copyMessageToClipboard}
               className="flex items-center justify-center gap-2 rounded-full border border-border bg-secondary/60 px-4 py-2.5 text-xs font-medium text-wood-dark transition-colors hover:bg-secondary"
             >
               <ExternalLink className="size-3.5 shrink-0 text-forest" aria-hidden="true" />
-              <span>{copied ? copy.copiedBadge : copy.altDirectButton}</span>
+              <span>{copy.altDirectButton}</span>
             </a>
             <a
               href={primaryPhone.href}

@@ -1,68 +1,90 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 
-interface BookingPayload {
+export const runtime = 'nodejs'
+
+type BookingPayload = {
   name?: unknown
   contact?: unknown
-  format?: unknown
   formatLabel?: unknown
   dates?: unknown
   guests?: unknown
-  locale?: unknown
 }
 
-function cleanText(value: unknown, maxLen: number): string {
-  if (typeof value !== 'string') return ''
-  return value.trim().slice(0, maxLen)
+function cleanText(value: unknown, maxLength: number): string {
+  return typeof value === 'string' ? value.trim().slice(0, maxLength) : ''
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(request: Request) {
   let body: BookingPayload
+
   try {
-    body = await req.json()
+    body = await request.json()
   } catch {
-    return NextResponse.json({ ok: false, error: 'Invalid JSON payload' }, { status: 400 })
+    return NextResponse.json({ ok: false, error: 'Некоректні дані заявки.' }, { status: 400 })
   }
 
   const name = cleanText(body.name, 120)
   const contact = cleanText(body.contact, 120)
-  const format = cleanText(body.format, 60)
-  const formatLabel = cleanText(body.formatLabel, 160)
-  const dates = cleanText(body.dates, 160)
-  const guests = cleanText(body.guests, 80)
-  const locale = cleanText(body.locale, 10) || 'uk'
+  const format = cleanText(body.formatLabel, 180) || cleanText(body.format, 60) || 'Не вказано'
+  const dates = cleanText(body.dates, 160) || 'Не вказано'
+  const guests = cleanText(body.guests, 80) || 'Не вказано'
 
   if (!name || !contact) {
     return NextResponse.json(
-      { ok: false, error: 'Name and contact details are required' },
+      { ok: false, error: 'Будь ласка, вкажіть ім’я та контакт для зв’язку.' },
       { status: 400 },
     )
   }
 
-  const inquiry = {
-    id: `gl-${Date.now().toString(36)}`,
-    name,
-    contact,
-    format,
-    formatLabel,
-    dates,
-    guests,
-    locale,
-    createdAt: new Date().toISOString(),
+  const token = process.env.TELEGRAM_BOT_TOKEN
+  const chatId = process.env.TELEGRAM_CHAT_ID
+
+  if (!token || !chatId) {
+    console.error('Booking notification is not configured: missing Telegram environment variables.')
+    return NextResponse.json(
+      { ok: false, error: 'Форма тимчасово недоступна. Будь ласка, спробуйте пізніше або зателефонуйте нам.' },
+      { status: 503 },
+    )
   }
 
-  const webhookUrl = process.env.BOOKING_WEBHOOK_URL?.trim()
-  if (webhookUrl) {
-    try {
-      await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(inquiry),
-        cache: 'no-store',
-      })
-    } catch {
-      // Do not block guest confirmation if external webhook is temporarily unreachable
+  const message = [
+    '🔔 НОВА ЗАЯВКА НА БРОНЮВАННЯ — GREEN LAND',
+    '',
+    `Ім’я: ${name}`,
+    `Контакт: ${contact}`,
+    `Формат розміщення: ${format}`,
+    `Бажані дати: ${dates}`,
+    `Кількість гостей: ${guests}`,
+  ].join('\n')
+
+  try {
+    const telegramResponse = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: message,
+        disable_web_page_preview: true,
+      }),
+      cache: 'no-store',
+      signal: AbortSignal.timeout(8000),
+    })
+
+    const telegramResult = await telegramResponse.json()
+    if (!telegramResponse.ok || !telegramResult.ok) {
+      console.error('Telegram booking notification failed:', telegramResponse.status)
+      return NextResponse.json(
+        { ok: false, error: 'Не вдалося передати заявку адміністратору. Будь ласка, спробуйте ще раз.' },
+        { status: 502 },
+      )
     }
-  }
 
-  return NextResponse.json({ ok: true, id: inquiry.id }, { status: 200 })
+    return NextResponse.json({ ok: true }, { status: 200 })
+  } catch (error) {
+    console.error('Telegram booking notification request failed:', error instanceof Error ? error.message : 'Unknown error')
+    return NextResponse.json(
+      { ok: false, error: 'Помилка зв’язку. Будь ласка, спробуйте ще раз.' },
+      { status: 502 },
+    )
+  }
 }

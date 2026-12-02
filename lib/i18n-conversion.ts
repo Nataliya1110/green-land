@@ -369,7 +369,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       submitError: 'Не вдалося надіслати форму. Напишіть нам в Instagram Direct або зателефонуйте.',
       successTitle: 'Дякуємо! Ми отримали ваш запит і зв’яжемося протягом 20 хвилин',
       successText:
-        'Текст вашого запиту вже скопійовано — натисніть кнопку нижче, щоб надіслати повідомлення в Instagram Direct для найшвидшого підтвердження.',
+        'Ми перевіримо наявність вільних місць і зв’яжемося з вами протягом 20 хвилин.',
       successDirectHint: 'Запит на сайті GREEN LAND готовий до відправки в Direct',
       successDirectCta: 'Надіслати в Instagram Direct',
       copiedBadge: 'Текст скопійовано!',
