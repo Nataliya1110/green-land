@@ -9,6 +9,7 @@ type BookingPayload = {
   formatLabel?: unknown
   dates?: unknown
   guests?: unknown
+  website?: unknown
 }
 
 function cleanText(value: unknown, maxLength: number): string {
@@ -33,6 +34,33 @@ export async function POST(request: Request) {
   }
 
   const body = payload as BookingPayload
+
+  // Honeypot: quietly accept bot submissions without forwarding them to Telegram.
+  if (cleanText(body.website, 200)) {
+    return NextResponse.json({ ok: true }, { status: 200 })
+  }
+
+  // Best-effort per-instance rate limit. For distributed protection, use a shared store/WAF.
+  const forwardedFor = request.headers.get('x-vercel-forwarded-for') || request.headers.get('x-forwarded-for')
+  const clientIp = forwardedFor?.split(',')[0]?.trim() || 'unknown'
+  const now = Date.now()
+  const windowMs = 10 * 60 * 1000
+  const maxRequests = 5
+  const rateStore = globalThis as typeof globalThis & { __greenLandBookingRates?: Map<string, number[]> }
+  const rates = (rateStore.__greenLandBookingRates ??= new Map<string, number[]>())
+  const recent = (rates.get(clientIp) ?? []).filter((time) => now - time < windowMs)
+  if (recent.length >= maxRequests) {
+    return NextResponse.json({ ok: false, error: 'Забагато заявок. Будь ласка, зачекайте та спробуйте пізніше.' }, { status: 429 })
+  }
+  recent.push(now)
+  rates.set(clientIp, recent)
+  if (rates.size > 1000) {
+    for (const [ip, times] of rates) {
+      const active = times.filter((time) => now - time < windowMs)
+      if (active.length) rates.set(ip, active)
+      else rates.delete(ip)
+    }
+  }
   const name = cleanText(body.name, 120)
   const contact = cleanText(body.contact, 120)
   const format = cleanText(body.formatLabel, 180) || cleanText(body.format, 60) || 'Не вказано'
