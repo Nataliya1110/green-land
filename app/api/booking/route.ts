@@ -5,6 +5,7 @@ export const runtime = 'nodejs'
 type BookingPayload = {
   name?: unknown
   contact?: unknown
+  format?: unknown
   formatLabel?: unknown
   dates?: unknown
   guests?: unknown
@@ -15,14 +16,23 @@ function cleanText(value: unknown, maxLength: number): string {
 }
 
 export async function POST(request: Request) {
-  let body: BookingPayload
+  const contentLength = Number(request.headers.get('content-length') ?? 0)
+  if (contentLength > 16_384) {
+    return NextResponse.json({ ok: false, error: 'Завеликий розмір заявки.' }, { status: 413 })
+  }
 
+  let payload: unknown
   try {
-    body = await request.json()
+    payload = await request.json()
   } catch {
     return NextResponse.json({ ok: false, error: 'Некоректні дані заявки.' }, { status: 400 })
   }
 
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return NextResponse.json({ ok: false, error: 'Некоректні дані заявки.' }, { status: 400 })
+  }
+
+  const body = payload as BookingPayload
   const name = cleanText(body.name, 120)
   const contact = cleanText(body.contact, 120)
   const format = cleanText(body.formatLabel, 180) || cleanText(body.format, 60) || 'Не вказано'

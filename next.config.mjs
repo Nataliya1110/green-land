@@ -7,12 +7,6 @@ const nextConfig = {
     '*.europe-west2.run.app',
     '*.run.app',
   ],
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    unoptimized: true,
-  },
 }
 
 export default nextConfig
