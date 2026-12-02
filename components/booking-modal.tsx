@@ -148,7 +148,7 @@ export function BookingModal() {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div aria-hidden="true" className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
               <label htmlFor="booking-website">Website</label>
-              <input id="booking-website" name="website" type="text" tabIndex={-1} autoComplete="off" value="" readOnly />
+              <input id="booking-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
             <div>
               <label
