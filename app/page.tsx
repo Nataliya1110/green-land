@@ -1,5 +1,6 @@
 import { SiteHeader } from '@/components/site-header'
 import { Hero } from '@/components/hero'
+import { Booking } from '@/components/booking'
 import { About } from '@/components/about'
 import { Rooms } from '@/components/rooms'
 import { Retreats } from '@/components/retreats'
@@ -16,6 +17,7 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
+        <Booking />
         <About />
         <Rooms />
         <Retreats />

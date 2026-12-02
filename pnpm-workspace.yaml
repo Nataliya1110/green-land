@@ -3,3 +3,13 @@ pmOnFail: ignore
 minimumReleaseAgeExclude:
   - '@next/*'
   - next
+
+overrides:
+  cross-spawn: ^7.1.0
+  zod: ^4.6.6
+  body-parser: ^2.4.0
+  hono: ^4.13.16
+  '@hono/node-server': ^2.1.3
+  postcss-selector-parser: ^7.1.6
+  qs: ^6.16.1
+  minimatch: ^11.0.8

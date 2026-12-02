@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Leaf, Menu, X } from 'lucide-react'
-import { links, nav } from '@/lib/site'
+import { nav } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export function SiteHeader() {
@@ -43,9 +43,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <a
-            href={links.booking}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#booking"
             className="hidden rounded-full bg-snow px-5 py-2 text-sm font-medium text-wood-dark transition-colors hover:bg-[#e7dccb] sm:inline-block"
           >
             Забронювати
@@ -75,9 +73,8 @@ export function SiteHeader() {
             ))}
             <li>
               <a
-                href={links.booking}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#booking"
+                onClick={() => setOpen(false)}
                 className="mt-3 block rounded-full bg-snow py-3 text-center font-medium text-wood-dark"
               >
                 Забронювати

@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import { ArrowDown, MapPin } from 'lucide-react'
-import { links } from '@/lib/site'
 
 export function Hero() {
   return (
@@ -56,9 +55,7 @@ export function Hero() {
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a
-            href={links.booking}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#booking"
             className="rounded-full bg-snow px-7 py-3.5 font-medium text-wood-dark transition-colors hover:bg-[#e7dccb]"
           >
             Забронювати відпочинок
