@@ -132,7 +132,7 @@ export function TwigCursor() {
         className="relative"
         style={{
           transformOrigin: '50% 100%',
-          transform: `translate(-9px, -78px) rotate(calc(45deg + var(--icicle-tilt, 0deg))) scale(${
+          transform: `translate(-11px, -78px) rotate(calc(45deg + var(--icicle-tilt, 0deg))) scale(${
             pressed ? 0.92 : hovering ? 1.12 : 1
           })`,
           transition: 'transform 150ms ease-out',
@@ -142,7 +142,7 @@ export function TwigCursor() {
           src={ICICLE_IMAGE}
           alt=""
           draggable={false}
-          className="block h-[78px] w-[20px] select-none object-fill drop-shadow-[0_2px_3px_rgba(20,45,65,0.28)]"
+          className="block h-[78px] w-[24px] select-none object-fill drop-shadow-[0_2px_3px_rgba(20,45,65,0.28)]"
         />
       </div>
     </div>
