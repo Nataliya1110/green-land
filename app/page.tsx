@@ -9,7 +9,6 @@ import { Gallery } from '@/components/gallery'
 import { Faq } from '@/components/faq'
 import { Location } from '@/components/location'
 import { SiteFooter } from '@/components/site-footer'
-import { BirdSound } from '@/components/bird-sound'
 import { BookingModal } from '@/components/booking-modal'
 
 export default function Page() {
@@ -28,7 +27,6 @@ export default function Page() {
         <Location />
       </main>
       <SiteFooter />
-      <BirdSound />
       <BookingModal />
     </>
   )
