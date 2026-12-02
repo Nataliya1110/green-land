@@ -7,6 +7,8 @@ import { conversionContent } from '@/lib/i18n-conversion'
 import { useLanguage } from './language-provider'
 
 const bulletIcons = [Mountain, UtensilsCrossed, Car]
+const heroVideoId = '5VwBcgd0998'
+const heroVideoUrl = `https://www.youtube-nocookie.com/embed/${heroVideoId}?autoplay=1&mute=1&loop=1&playlist=${heroVideoId}&controls=0&playsinline=1&rel=0`
 
 export function Hero() {
   const { locale, t } = useLanguage()
@@ -21,6 +23,16 @@ export function Hero() {
         priority
         sizes="100vw"
         className="animate-slow-zoom object-cover"
+      />
+      <iframe
+        src={heroVideoUrl}
+        title="Green Land Bukovel — video"
+        aria-hidden="true"
+        tabIndex={-1}
+        allow="autoplay; encrypted-media; picture-in-picture"
+        referrerPolicy="strict-origin-when-cross-origin"
+        loading="eager"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-wood-dark/70 via-wood-dark/25 to-wood-dark/90" />
 
