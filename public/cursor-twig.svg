@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36"><g stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 L31 31" stroke="#fbf8f2" stroke-width="4.5"/><path d="M4 4 L31 31" stroke="#5a3b22" stroke-width="2.2"/><path d="M12 12 Q9 18 4 20 Q8 13 12 12Z" fill="#4f7a3a" stroke="#fbf8f2" stroke-width="1"/><path d="M12 12 Q18 9 20 4 Q13 8 12 12Z" fill="#6a9a48" stroke="#fbf8f2" stroke-width="1"/><path d="M21 21 Q17 27 11 28 Q16 21 21 21Z" fill="#6a9a48" stroke="#fbf8f2" stroke-width="1"/><path d="M21 21 Q27 17 28 11 Q21 16 21 21Z" fill="#4f7a3a" stroke="#fbf8f2" stroke-width="1"/><path d="M12 12 L7 16 M12 12 L16 7 M21 21 L15 25 M21 21 L25 15" stroke="#2f4a26" stroke-width="0.7"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4 C14 5, 25 11, 29 21 C30.5 24.5, 30 28, 28 29 C24.5 30, 19.5 29.5, 15 26 C8.5 21, 5 12, 4 4 Z" fill="#639a3e" stroke="#fbf8f2" stroke-width="2"/>
+    <path d="M4 4 C14 5, 25 11, 29 21 C30.5 24.5, 30 28, 28 29 C23 23.5, 13.5 14, 4 4 Z" fill="#7cb84f"/>
+    <path d="M4 4 C13.5 14, 23 23.5, 33 32" stroke="#fbf8f2" stroke-width="2.4"/>
+    <path d="M4 4 C13.5 14, 23 23.5, 33 32" stroke="#457029" stroke-width="1.2"/>
+    <path d="M12.5 12.5 C16.5 12, 20 12.8, 23 15 M17.5 17.5 C21.5 17, 25 18, 27.5 20.5 M12.5 12.5 C11.5 16.5, 12.5 20, 15 23 M17.5 17.5 C16.8 21.5, 18 24.8, 21 27" stroke="#c3e489" stroke-width="0.9"/>
+  </g>
+</svg>

@@ -1,11 +1,16 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Leaf, Menu, X } from 'lucide-react'
-import { links, nav } from '@/lib/site'
+import { Leaf, Menu, Phone, X } from 'lucide-react'
+import { openBookingModal } from '@/lib/booking'
+import { contacts, nav } from '@/lib/site'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/components/language-provider'
+import { LanguageSwitcher } from './language-switcher'
+import { LocalConditions } from './local-conditions'
 
 export function SiteHeader() {
+  const { t } = useLanguage()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -23,18 +28,39 @@ export function SiteHeader() {
         scrolled || open ? 'bg-wood-dark/90 backdrop-blur-md' : 'bg-transparent',
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+      <div className="border-b border-snow/10 bg-wood-dark/45 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 py-2 md:px-8">
+          <LocalConditions />
+          <div className="flex items-center gap-4">
+            <div className="hidden items-center gap-4 text-xs text-snow/80 lg:flex">
+              {contacts.phones.map((phone) => (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  className="flex items-center gap-1.5 transition-colors hover:text-[#a8cc5c]"
+                >
+                  <Phone className="size-3 text-[#a8cc5c]" aria-hidden="true" />
+                  <span>{phone.display}</span>
+                </a>
+              ))}
+            </div>
+            <LanguageSwitcher />
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 md:px-8">
         <a href="#top" className="flex items-center gap-2 text-snow">
           <Leaf className="size-5 text-[#a8cc5c]" aria-hidden="true" />
           <span className="font-serif text-2xl tracking-[0.18em]">GREEN LAND</span>
         </a>
 
-        <nav aria-label="Головна навігація" className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-sm text-snow/85">
+        <nav aria-label={t.header.mainNavAria} className="hidden lg:block">
+          <ul className="flex items-center gap-6 text-sm text-snow/85">
             {nav.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="transition-colors hover:text-snow">
-                  {item.label}
+                  {t.nav[item.key]}
                 </a>
               </li>
             ))}
@@ -42,20 +68,19 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href={links.booking}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden rounded-full bg-snow px-5 py-2 text-sm font-medium text-wood-dark transition-colors hover:bg-[#e7dccb] sm:inline-block"
+          <button
+            type="button"
+            onClick={() => openBookingModal()}
+            className="hidden cursor-pointer rounded-full bg-snow px-5 py-2 text-sm font-medium text-wood-dark transition-colors hover:bg-[#e7dccb] sm:inline-block"
           >
-            Забронювати
-          </a>
+            {t.header.book}
+          </button>
           <button
             type="button"
             className="rounded-full p-2 text-snow lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? 'Закрити меню' : 'Відкрити меню'}
+            aria-label={open ? t.header.closeMenu : t.header.openMenu}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
@@ -64,24 +89,29 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Мобільна навігація" className="border-t border-snow/10 lg:hidden">
+        <nav id="mobile-nav" aria-label={t.header.mobileNavAria} className="border-t border-snow/10 lg:hidden">
           <ul className="flex flex-col px-5 py-4 text-snow">
             {nav.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="block py-3 text-lg" onClick={() => setOpen(false)}>
-                  {item.label}
+                  {t.nav[item.key]}
                 </a>
               </li>
             ))}
+            <li className="py-2">
+              <LanguageSwitcher showFullNames />
+            </li>
             <li>
-              <a
-                href={links.booking}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 block rounded-full bg-snow py-3 text-center font-medium text-wood-dark"
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false)
+                  openBookingModal()
+                }}
+                className="mt-3 block w-full cursor-pointer rounded-full bg-snow py-3 text-center font-medium text-wood-dark"
               >
-                Забронювати
-              </a>
+                {t.header.book}
+              </button>
             </li>
           </ul>
         </nav>

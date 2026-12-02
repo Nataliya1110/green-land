@@ -6,9 +6,11 @@ import { Retreats } from '@/components/retreats'
 import { Restaurant } from '@/components/restaurant'
 import { Transfer } from '@/components/transfer'
 import { Gallery } from '@/components/gallery'
+import { Faq } from '@/components/faq'
 import { Location } from '@/components/location'
 import { SiteFooter } from '@/components/site-footer'
 import { BirdSound } from '@/components/bird-sound'
+import { BookingModal } from '@/components/booking-modal'
 
 export default function Page() {
   return (
@@ -22,10 +24,12 @@ export default function Page() {
         <Restaurant />
         <Transfer />
         <Gallery />
+        <Faq />
         <Location />
       </main>
       <SiteFooter />
       <BirdSound />
+      <BookingModal />
     </>
   )
 }

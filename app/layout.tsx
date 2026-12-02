@@ -1,6 +1,7 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Manrope } from 'next/font/google'
+import { LanguageProvider } from '@/components/language-provider'
+import { TwigCursor } from '@/components/twig-cursor'
 import './globals.css'
 
 const cormorant = Cormorant_Garamond({
@@ -43,8 +44,10 @@ export default function RootLayout({
   return (
     <html lang="uk" className={`${cormorant.variable} ${manrope.variable}`}>
       <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <LanguageProvider>
+          {children}
+          <TwigCursor />
+        </LanguageProvider>
       </body>
     </html>
   )

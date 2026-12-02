@@ -1,71 +1,103 @@
-import Image from 'next/image'
-import { Flower2, HeartHandshake, Leaf } from 'lucide-react'
-import { links } from '@/lib/site'
-import { SectionHeading } from './section-heading'
+'use client'
 
-const formats = [
-  {
-    icon: Flower2,
-    title: 'Йога-ретрити',
-    text: 'Практики на світанку з видом на гори, медитації та дихальні вправи у тиші лісу.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Психологічні групи',
-    text: 'Затишний простір для терапевтичних зустрічей, кіл підтримки та трансформаційних програм.',
-  },
-  {
-    icon: Leaf,
-    title: 'Єднання з природою',
-    text: 'Прогулянки лісом, збір грибів і трав, повільні ранки та справжній цифровий детокс.',
-  },
-]
+import Image from 'next/image'
+import { ArrowUpRight, Bus, Leaf, ShieldCheck, Sun, UtensilsCrossed } from 'lucide-react'
+import { openBookingModal } from '@/lib/booking'
+import { conversionContent } from '@/lib/i18n-conversion'
+import { links } from '@/lib/site'
+import { useLanguage } from './language-provider'
+
+const advantageIcons = [ShieldCheck, Sun, UtensilsCrossed, Bus]
 
 export function Retreats() {
+  const { locale, t } = useLanguage()
+  const retreats = conversionContent[locale].retreats
+
   return (
     <section id="retreats" className="relative overflow-hidden bg-forest py-24 text-snow md:py-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-2">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl lg:order-2">
-          <Image
-            src="/media/photo-6.jpg"
-            alt="Група учасниць ретриту сидить колом біля панорамного вікна з видом на ліс"
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
-          <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-wood-dark/80 p-5 backdrop-blur-md">
-            <p className="font-serif text-xl italic">
-              {'«Тут легко чути себе — гори роблять половину роботи»'}
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <p className="inline-flex items-center gap-2 rounded-md border border-snow/20 bg-wood-dark/35 px-3 py-1.5 text-xs font-medium tracking-wide text-[#a8cc5c]">
+              <Leaf className="size-3.5 shrink-0" aria-hidden="true" />
+              <span>{retreats.badge}</span>
             </p>
+            <h2 className="mt-4 text-balance font-serif text-3xl font-medium leading-tight text-snow md:text-5xl">
+              {retreats.title}
+            </h2>
+            <p className="mt-5 max-w-2xl text-pretty leading-relaxed text-snow/80 md:text-lg">
+              {retreats.subtitle}
+            </p>
+
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+              {retreats.advantages.map((advantage, idx) => {
+                const Icon = advantageIcons[idx]
+                return (
+                  <li
+                    key={advantage.title}
+                    className="rounded-2xl border border-snow/15 bg-wood-dark/25 p-5"
+                  >
+                    <Icon className="size-5 text-[#a8cc5c]" aria-hidden="true" />
+                    <h3 className="mt-3 font-serif text-xl font-medium text-snow">
+                      {advantage.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-snow/78">
+                      {advantage.text}
+                    </p>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl lg:col-span-5">
+            <Image
+              src="/media/retreat-foto.jpg"
+              alt={t.retreats.imageAlt}
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-center"
+            />
+            <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-wood-dark/80 p-5 backdrop-blur-md">
+              <p className="font-serif text-xl italic">{t.retreats.quote}</p>
+            </div>
           </div>
         </div>
 
-        <div>
-          <SectionHeading
-            light
-            eyebrow="Ретрити та групи"
-            title="Простір для йогів, психологів і всіх, хто шукає себе"
-            text="Ми радо приймаємо ведучих ретритів: зала з панорамним вікном, тиша, харчування для групи та допомога з організацією трансферу."
-          />
-          <ul className="mt-12 flex flex-col gap-6">
-            {formats.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-5 border-t border-snow/15 pt-6">
-                <Icon className="mt-1 size-6 shrink-0 text-[#a8cc5c]" aria-hidden="true" />
-                <div>
-                  <h3 className="font-serif text-2xl">{title}</h3>
-                  <p className="mt-1 leading-relaxed text-snow/75">{text}</p>
-                </div>
+        <div className="mt-12 rounded-2xl border border-snow/15 bg-wood-dark/30 p-6 md:p-8">
+          <h3 className="font-serif text-2xl font-medium text-snow md:text-3xl">
+            {retreats.stepsTitle}
+          </h3>
+          <ol className="mt-6 grid gap-6 md:grid-cols-3">
+            {retreats.steps.map((step, idx) => (
+              <li key={step.title} className="border-t border-snow/20 pt-4">
+                <span className="font-serif text-2xl font-medium text-[#a8cc5c]">
+                  0{idx + 1}
+                </span>
+                <h4 className="mt-2 font-serif text-xl text-snow">{step.title}</h4>
+                <p className="mt-1.5 text-sm leading-relaxed text-snow/80">{step.text}</p>
               </li>
             ))}
-          </ul>
-          <a
-            href={links.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-10 inline-block rounded-full bg-snow px-7 py-3.5 font-medium text-forest transition-colors hover:bg-[#e7dccb]"
-          >
-            Обговорити ретрит
-          </a>
+          </ol>
+
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => openBookingModal('retreat')}
+              className="cursor-pointer rounded-full bg-snow px-7 py-3.5 text-sm font-medium text-forest transition-colors hover:bg-[#e7dccb]"
+            >
+              {retreats.ctaPrimary}
+            </button>
+            <a
+              href={links.instagramDirect}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-snow/35 px-6 py-3.5 text-sm font-medium text-snow transition-colors hover:bg-snow/10"
+            >
+              {retreats.ctaSecondary}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
