@@ -13,18 +13,23 @@ type BookingPayload = {
 }
 
 function cleanText(value: unknown, maxLength: number): string {
-  return typeof value === 'string' ? value.trim().slice(0, maxLength) : ''
+  return typeof value === 'string' ? value.replace(/[\\u0000-\\u001f\\u007f]/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, maxLength) : ''
 }
 
 export async function POST(request: Request) {
-  const contentLength = Number(request.headers.get('content-length') ?? 0)
-  if (contentLength > 16_384) {
-    return NextResponse.json({ ok: false, error: 'Завеликий розмір заявки.' }, { status: 413 })
+  let rawBody: string
+  try {
+    rawBody = await request.text()
+    if (rawBody.length > 16_384) {
+      return NextResponse.json({ ok: false, error: 'Завеликий розмір заявки.' }, { status: 413 })
+    }
+  } catch {
+    return NextResponse.json({ ok: false, error: 'Не вдалося прочитати заявку.' }, { status: 400 })
   }
 
   let payload: unknown
   try {
-    payload = await request.json()
+    payload = JSON.parse(rawBody)
   } catch {
     return NextResponse.json({ ok: false, error: 'Некоректні дані заявки.' }, { status: 400 })
   }
