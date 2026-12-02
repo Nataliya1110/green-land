@@ -42,7 +42,7 @@ export function Hero() {
         </svg>
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-20 pt-32 md:px-8 md:pb-28">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-32 md:px-8 md:pb-28">
         <p className="mb-5 flex items-center gap-2 text-sm uppercase tracking-[0.3em] text-snow/85">
           <MapPin className="size-4" aria-hidden="true" />
           Буковель · Українські Карпати
