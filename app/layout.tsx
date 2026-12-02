@@ -17,6 +17,16 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://green-land-gamma.vercel.app'),
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'uk_UA',
+    siteName: 'GREEN LAND',
+    title: 'GREEN LAND — сімейне шале у Буковелі',
+    description: 'Затишне сімейне шале GREEN LAND у Поляниці біля Буковеля: проживання, ресторан, ретрити та трансфер.',
+    url: '/',
+  },
   title: 'GREEN LAND — сімейне шале у Буковелі',
   description:
     'Затишне сімейне шале GREEN LAND у Буковелі: відпочинок серед природи, вид на Карпати, ретрити для йогів і психологів, ресторан та трансфер.',
