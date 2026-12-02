@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { CalendarDays, Check, Clipboard, Instagram, Users } from 'lucide-react'
+import { CalendarDays, Check, Clipboard, MessageCircle, Users } from 'lucide-react'
 
 const instagramDirect = 'https://ig.me/m/green_land_bukovel'
 
@@ -57,8 +57,8 @@ export function Booking() {
             Залиште контакти та бажані дати. Ми перевіримо наявність вільних номерів і повернемося до вас із відповіддю.
           </p>
           <div className="mt-8 flex items-start gap-3 text-sm leading-relaxed text-wood-dark/65">
-            <Instagram className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
-            <p>Заявка відкриється як готове повідомлення для Instagram Direct. Вам залишиться скопіювати його та надіслати нам.</p>
+            <MessageCircle className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden="true" />
+            <p>Заявка відкриється як готове повідомлення для MessageCircle Direct. Вам залишиться скопіювати його та надіслати нам.</p>
           </div>
         </div>
 
@@ -159,8 +159,8 @@ export function Booking() {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-medium text-white transition hover:bg-wood-dark"
                     >
-                      <Instagram className="size-4" />
-                      Відкрити Instagram Direct
+                      <MessageCircle className="size-4" />
+                      Відкрити MessageCircle Direct
                     </a>
                   </div>
                   <p className="mt-3 text-xs leading-relaxed text-wood-dark/55">
