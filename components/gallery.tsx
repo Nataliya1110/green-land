@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useRef, useState } from 'react'
+import { LazyVideo } from './lazy-video'
 import { ArrowUpRight, Pause, Play, Volume2, VolumeX } from 'lucide-react'
 import { links } from '@/lib/site'
 import { useLanguage } from './language-provider'
@@ -21,7 +22,7 @@ const photoSrcs = [
 
 export function Gallery() {
   const { t } = useLanguage()
-  const promoRef = useRef<HTMLVideoElement>(null)
+  const promoRef = useRef<HTMLVideoElement | null>(null)
   const [isMuted, setIsMuted] = useState(true)
   const [isPlaying, setIsPlaying] = useState(true)
 
@@ -60,14 +61,13 @@ export function Gallery() {
 
         <div className="mt-14 grid items-center gap-8 rounded-3xl bg-card p-5 ring-1 ring-border md:grid-cols-[290px_1fr] md:p-8 lg:grid-cols-[320px_1fr] lg:gap-12">
           <div className="relative mx-auto aspect-[9/16] w-full max-w-[320px] overflow-hidden rounded-2xl bg-wood-dark">
-            <video
-              ref={promoRef}
+            <LazyVideo
+              videoElementRef={promoRef}
               src={promoVideoSrc}
               autoPlay
               muted={isMuted}
               loop
               playsInline
-              preload="metadata"
               aria-label={t.gallery.promoVideoAria}
               className="size-full object-cover"
             />
@@ -141,13 +141,12 @@ export function Gallery() {
         <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
           {videos.map((src) => (
             <li key={src} className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-wood-dark">
-              <video
+              <LazyVideo
                 src={src}
                 autoPlay
                 muted
                 loop
                 playsInline
-                preload="metadata"
                 aria-label={t.gallery.videoAria}
                 className="size-full object-cover"
               />
