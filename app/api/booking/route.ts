@@ -13,7 +13,7 @@ type BookingPayload = {
 }
 
 function cleanText(value: unknown, maxLength: number): string {
-  return typeof value === 'string' ? value.replace(/[\\u0000-\\u001f\\u007f]/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, maxLength) : ''
+  return typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, maxLength) : ''
 }
 
 export async function POST(request: Request) {
@@ -73,6 +73,8 @@ export async function POST(request: Request) {
   const guests = cleanText(body.guests, 80) || 'Не вказано'
 
   if (!name || !contact) {
+    // Log only presence flags; never log submitted personal data.
+    console.warn('Booking request rejected: required fields missing', { hasName: Boolean(name), hasContact: Boolean(contact) })
     return NextResponse.json(
       { ok: false, error: 'Будь ласка, вкажіть ім’я та контакт для зв’язку.' },
       { status: 400 },
