@@ -73,19 +73,17 @@
   html,
   body,
   * {
-    cursor: url('/cursor-twig.svg') 4 4, auto;
+    cursor: auto;
   }
   a,
   button,
   [role='button'],
   summary,
-  label {
-    cursor: url('/cursor-twig-hover.svg') 4 4, pointer;
-  }
-  html[data-twig-cursor='active'],
-  html[data-twig-cursor='active'] body,
-  html[data-twig-cursor='active'] * {
-    cursor: none !important;
+  label,
+  input,
+  select,
+  textarea {
+    cursor: pointer;
   }
   body {
     @apply bg-background text-foreground font-sans;
