@@ -79,8 +79,12 @@ export function BookingModal() {
         }),
       })
       if (!res.ok) {
-        setError(copy.submitError)
-        setSubmitting(false)
+        const result = await res.json().catch(() => null)
+        setError(
+          typeof result?.error === 'string'
+            ? result.error
+            : `${copy.submitError} (HTTP ${res.status})`,
+        )
         return
       }
       setSubmitted(true)
