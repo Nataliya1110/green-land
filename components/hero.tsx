@@ -20,6 +20,7 @@ export function Hero() {
         alt={t.hero.imageAlt}
         fill
         priority
+        quality={70}
         sizes="100vw"
         className="animate-slow-zoom object-cover"
       />
