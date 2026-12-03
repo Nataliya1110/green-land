@@ -16,6 +16,7 @@ import { openBookingModal } from '@/lib/booking'
 import { conversionContent } from '@/lib/i18n-conversion'
 import { useLanguage } from './language-provider'
 import { SectionHeading } from './section-heading'
+import { LazyVideo } from './lazy-video'
 
 const promoVideoSrc = '/assets/aistudio/ig_highlight_story_001_video_1939f958.mp4'
 
@@ -121,13 +122,12 @@ export function Rooms() {
 
         <div className="mt-12 grid items-center gap-8 rounded-3xl bg-wood-dark p-6 text-snow md:grid-cols-[240px_1fr] md:p-8 lg:grid-cols-[260px_1fr] lg:gap-12">
           <div className="relative mx-auto aspect-[9/16] w-full max-w-[260px] overflow-hidden rounded-2xl bg-black/40">
-            <video
+            <LazyVideo
               src={promoVideoSrc}
               autoPlay
               muted
               loop
               playsInline
-              preload="metadata"
               aria-label={t.rooms.promoVideoAria}
               className="size-full object-cover"
             />
