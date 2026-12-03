@@ -80,10 +80,12 @@
   [role='button'],
   summary,
   label,
-  input,
-  select,
-  textarea {
+  select {
     cursor: pointer;
+  }
+  input,
+  textarea {
+    cursor: text;
   }
   body {
     @apply bg-background text-foreground font-sans;
