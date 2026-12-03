@@ -22,7 +22,7 @@ export function Hero() {
         priority
         quality={70}
         sizes="100vw"
-        className="animate-slow-zoom object-cover"
+        className="animate-slow-zoom z-0 object-cover"
       />
       <iframe
         src={heroVideoUrl}
@@ -32,11 +32,11 @@ export function Hero() {
         allow="autoplay; encrypted-media; picture-in-picture"
         referrerPolicy="strict-origin-when-cross-origin"
         loading="eager"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-wood-dark/70 via-wood-dark/25 to-wood-dark/90" />
+      <div className="absolute inset-0 z-20 bg-gradient-to-b from-wood-dark/70 via-wood-dark/25 to-wood-dark/90" />
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-36 md:px-8 md:pb-24">
+      <div className="relative z-30 mx-auto w-full max-w-7xl px-5 pb-16 pt-36 md:px-8 md:pb-24">
         <p className="mb-4 inline-flex items-center gap-2 rounded-md border border-snow/20 bg-wood-dark/55 px-3 py-1.5 text-xs font-medium tracking-wide text-snow/95 backdrop-blur-sm sm:text-sm">
           <MapPin className="size-3.5 shrink-0 text-[#a8cc5c]" aria-hidden="true" />
           <span>{hero.badge}</span>
