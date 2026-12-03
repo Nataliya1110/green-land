@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import { LanguageProvider } from '@/components/language-provider'
-import { TwigCursor } from '@/components/twig-cursor'
 import './globals.css'
 
 const cormorant = Cormorant_Garamond({
@@ -56,7 +55,6 @@ export default function RootLayout({
       <body className="antialiased">
         <LanguageProvider>
           {children}
-          <TwigCursor />
         </LanguageProvider>
       </body>
     </html>
