@@ -169,7 +169,6 @@ export function Rooms() {
                       src={photos[activePhoto]}
                       alt={room.alt}
                       fill
-                      unoptimized
                       sizes="(min-width: 1024px) 46vw, 100vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                     />
@@ -281,7 +280,6 @@ export function Rooms() {
                 src={lightbox.photos[lightbox.index]}
                 alt={lightbox.alt}
                 fill
-                unoptimized
                 priority
                 sizes="100vw"
                 className="object-contain"
