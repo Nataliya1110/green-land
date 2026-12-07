@@ -28,4 +28,5 @@ export const nav: { href: string; key: keyof SiteContent['nav'] }[] = [
   { href: '#faq', key: 'faq' },
   { href: '#location', key: 'location' },
   { href: '#contacts', key: 'contacts' },
+  { href: '/routes', key: 'routes' },
 ]
