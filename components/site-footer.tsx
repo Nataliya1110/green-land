@@ -6,9 +6,15 @@ import { contacts, links, nav } from '@/lib/site'
 import { useLanguage } from './language-provider'
 
 export function SiteFooter() {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const pathname = usePathname()
-  const navHref = (href: string) => href.startsWith('#') && pathname !== '/' ? `/${href}` : href
+  const navHref = (href: string) => {
+    const prefix = locale === 'uk' ? '' : `/${locale}`
+    if (href === '/routes') return `${prefix}/routes` || '/routes'
+    if (href.startsWith('#') && pathname.endsWith('/routes')) return `${prefix}${href}`
+    if (href.startsWith('#') && pathname !== '/' && !/^\/(en|ro|md|pl)$/.test(pathname)) return `/${href}`
+    return href
+  }
 
   const socials = [
     { href: links.instagramDirect, label: t.footer.directLabel, handle: t.footer.directHandle },
