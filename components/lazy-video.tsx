@@ -27,7 +27,7 @@ export function LazyVideo({ src, videoElementRef, ...props }: LazyVideoProps) {
           observer.disconnect()
         }
       },
-      { rootMargin: '400px 0px' },
+      { rootMargin: '150px 0px' },
     )
 
     observer.observe(video)
