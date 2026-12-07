@@ -12,9 +12,15 @@ import { LanguageSwitcher } from './language-switcher'
 import { LocalConditions } from './local-conditions'
 
 export function SiteHeader() {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const pathname = usePathname()
-  const navHref = (href: string) => href.startsWith('#') && pathname !== '/' ? `/${href}` : href
+  const navHref = (href: string) => {
+    const prefix = locale === 'uk' ? '' : `/${locale}`
+    if (href === '/routes') return `${prefix}/routes` || '/routes'
+    if (href.startsWith('#') && pathname.endsWith('/routes')) return `${prefix}${href}`
+    if (href.startsWith('#') && pathname !== '/' && !/^\/(en|ro|md|pl)$/.test(pathname)) return `/${href}`
+    return href
+  }
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [showMobileBooking, setShowMobileBooking] = useState(false)
