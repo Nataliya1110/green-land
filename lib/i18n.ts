@@ -20,6 +20,10 @@ export interface SiteContent {
     feelsLike: string
     timeTitle: string
     weatherTitle: string
+    forecastLabel: string
+    forecastTitle: string
+    forecastUnavailable: string
+    forecastLocale: string
     languageLabel: string
     conditions: {
       clear: string
@@ -175,6 +179,10 @@ export const translations: Record<Locale, SiteContent> = {
       feelsLike: 'Відчувається як',
       timeTitle: 'Місцевий час у Поляниці (Буковель)',
       weatherTitle: 'Поточна температура повітря у Поляниці',
+      forecastLabel: '3 дні',
+      forecastTitle: 'Прогноз на 3 дні · Поляниця',
+      forecastUnavailable: 'Прогноз тимчасово недоступний',
+      forecastLocale: 'uk-UA',
       languageLabel: 'Мова сайту',
       conditions: {
         clear: 'Ясно',
@@ -391,6 +399,10 @@ export const translations: Record<Locale, SiteContent> = {
       feelsLike: 'Feels like',
       timeTitle: 'Local time in Polianytsia (Bukovel)',
       weatherTitle: 'Current air temperature in Polianytsia',
+      forecastLabel: '3 days',
+      forecastTitle: '3-day forecast · Polianytsia',
+      forecastUnavailable: 'Forecast temporarily unavailable',
+      forecastLocale: 'en-GB',
       languageLabel: 'Site language',
       conditions: {
         clear: 'Clear',
@@ -607,6 +619,10 @@ export const translations: Record<Locale, SiteContent> = {
       feelsLike: 'Se simte ca',
       timeTitle: 'Ora locală în Polianița (Bukovel)',
       weatherTitle: 'Temperatura actuală a aerului în Polianița',
+      forecastLabel: '3 zile',
+      forecastTitle: 'Prognoza pe 3 zile · Polianița',
+      forecastUnavailable: 'Prognoza nu este disponibilă momentan',
+      forecastLocale: 'ro-RO',
       languageLabel: 'Limba site-ului',
       conditions: {
         clear: 'Senin',
@@ -823,6 +839,10 @@ export const translations: Record<Locale, SiteContent> = {
       feelsLike: 'Se simte ca',
       timeTitle: 'Ora locală în Polianița (Bukovel)',
       weatherTitle: 'Temperatura aerului în Polianița',
+      forecastLabel: '3 zile',
+      forecastTitle: 'Prognoza pe 3 zile · Polianița',
+      forecastUnavailable: 'Prognoza nu este disponibilă momentan',
+      forecastLocale: 'ro-MD',
       languageLabel: 'Limba site-ului',
       conditions: {
         clear: 'Senin',
@@ -1039,6 +1059,10 @@ export const translations: Record<Locale, SiteContent> = {
       feelsLike: 'Odczuwalna',
       timeTitle: 'Czas lokalny w Polanicy (Bukowel)',
       weatherTitle: 'Aktualna temperatura powietrza w Polanicy',
+      forecastLabel: '3 dni',
+      forecastTitle: 'Prognoza na 3 dni · Polanica',
+      forecastUnavailable: 'Prognoza chwilowo niedostępna',
+      forecastLocale: 'pl-PL',
       languageLabel: 'Język strony',
       conditions: {
         clear: 'Bezchmurnie',
