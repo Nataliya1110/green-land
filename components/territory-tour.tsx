@@ -94,7 +94,7 @@ export function TerritoryTour() {
           <div className="flex justify-center overflow-hidden rounded-2xl border border-white/15 bg-black p-3 lg:col-span-3 md:p-5">
             <div className="relative aspect-[9/16] w-full max-w-[420px] overflow-hidden rounded-xl bg-black">
               <video
-                className="absolute left-1/2 top-1/2 h-[56.25%] w-[177.78%] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-90 object-cover"
+                className="absolute left-1/2 top-1/2 h-[56.25%] w-[177.78%] max-w-none -translate-x-1/2 -translate-y-1/2 -rotate-90 object-cover"
                 src="/media/ig_green_land_bukovel_DDR8cV1oWAI_001_video.mp4"
                 controls
                 playsInline
