@@ -8,7 +8,7 @@ import { BookingModal } from '@/components/booking-modal'
 import { SectionHeading } from '@/components/section-heading'
 
 export const metadata: Metadata = {
-  title: '{copy?.title ?? 'Маршрути та цікаві місця поблизу Шале Green Land'}',
+  title: 'Маршрути та цікаві місця поблизу Шале Green Land',
   description: 'Ідеї для відпочинку, прогулянок і подорожей поблизу шале GREEN LAND у Поляниці та Буковелі.',
 }
 
