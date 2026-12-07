@@ -51,13 +51,24 @@ export async function GET() {
         const feelsLike = typeof data?.main?.feels_like === 'number' ? data.main.feels_like : null
         const weatherId = typeof data?.weather?.[0]?.id === 'number' ? data.weather[0].id : null
         if (temp !== null) {
+          let forecast: Array<{ date: string; condition: WeatherCondition; high: number | null; low: number | null }> = []
+          try {
+            const forecastUrl = 'https://api.open-meteo.com/v1/forecast?latitude=' + POLIANYTSIA_LAT + '&longitude=' + POLIANYTSIA_LON + '&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=Europe%2FKyiv'
+            const forecastRes = await fetch(forecastUrl, { cache: 'no-store' })
+            if (forecastRes.ok) {
+              const forecastData = await forecastRes.json()
+              forecast = Array.isArray(forecastData?.daily?.time) ? forecastData.daily.time.map((date: string, index: number) => ({ date, condition: mapWmoCondition(forecastData.daily.weather_code?.[index] ?? -1), high: forecastData.daily.temperature_2m_max?.[index] ?? null, low: forecastData.daily.temperature_2m_min?.[index] ?? null })) : []
+            }
+          } catch {
+            // Current weather remains available if forecast service is unavailable
+          }
           return NextResponse.json(
             {
               location: 'Polianytsia',
               temperature: temp,
               feelsLike,
               condition: weatherId !== null ? mapOwmCondition(weatherId) : 'unknown',
-              forecast: [],
+              forecast,
               source: 'openweathermap',
               updatedAt: new Date().toISOString(),
             },
