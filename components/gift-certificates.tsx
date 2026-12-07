@@ -12,7 +12,6 @@ const copy = {
     cards: [
       { id: 'stay', title: 'Відпочинок у шале', text: 'Сертифікат на проживання в GREEN LAND.', icon: 'bed' },
       { id: 'romantic', title: 'Романтичний вікенд', text: 'Час удвох серед карпатської природи.', icon: 'heart' },
-      { id: 'family', title: 'Сімейний відпочинок', text: 'Теплі спільні миті для всієї родини.', icon: 'family' },
       { id: 'restaurant', title: 'Ресторан GREEN LAND', text: 'Подаруйте смачну зустріч і карпатську кухню.', icon: 'food' },
     ],
     formTitle: 'Замовити сертифікат',
@@ -34,16 +33,15 @@ const copy = {
     successText: 'Менеджер зв’яжеться з вами, щоб узгодити деталі та підготувати електронний сертифікат.',
     error: 'Не вдалося надіслати запит. Спробуйте ще раз або зателефонуйте нам.',
     privacy: 'Надсилаючи запит, ви погоджуєтесь на зв’язок із менеджером щодо оформлення сертифіката.',
-    types: { stay: 'Відпочинок у шале', romantic: 'Романтичний вікенд', family: 'Сімейний відпочинок', restaurant: 'Ресторан GREEN LAND' },
+    types: { stay: 'Відпочинок у шале', romantic: 'Романтичний вікенд', restaurant: 'Ресторан GREEN LAND' },
   },
   en: {
     eyebrow: 'Give the gift of a Carpathian escape',
     title: 'GREEN LAND Gift Certificates',
-    intro: 'A gift that becomes a memory: a chalet stay, a romantic weekend, a family getaway or a meal at our restaurant.',
+    intro: 'A gift that becomes a memory: a chalet stay, a romantic weekend or a meal at our restaurant.',
     cards: [
       { id: 'stay', title: 'Chalet stay', text: 'A certificate for a stay at GREEN LAND.', icon: 'bed' },
       { id: 'romantic', title: 'Romantic weekend', text: 'Time together in the Carpathian mountains.', icon: 'heart' },
-      { id: 'family', title: 'Family getaway', text: 'Meaningful moments for the whole family.', icon: 'family' },
       { id: 'restaurant', title: 'GREEN LAND Restaurant', text: 'A delicious experience with Carpathian cuisine.', icon: 'food' },
     ],
     formTitle: 'Request a gift certificate',
@@ -65,16 +63,15 @@ const copy = {
     successText: 'Our manager will contact you to confirm the details and prepare the electronic certificate.',
     error: 'Could not send the request. Please try again or call us.',
     privacy: 'By sending this request, you agree to be contacted about your certificate.',
-    types: { stay: 'Chalet stay', romantic: 'Romantic weekend', family: 'Family getaway', restaurant: 'GREEN LAND Restaurant' },
+    types: { stay: 'Chalet stay', romantic: 'Romantic weekend', restaurant: 'GREEN LAND Restaurant' },
   },
   ro: {
     eyebrow: 'Dăruiți o vacanță în Carpați',
     title: 'Certificate cadou GREEN LAND',
-    intro: 'Un cadou care devine amintire: cazare la chalet, un weekend romantic, o vacanță în familie sau o masă la restaurantul nostru.',
+    intro: 'Un cadou care devine amintire: cazare la chalet, un weekend romantic sau o masă la restaurantul nostru.',
     cards: [
       { id: 'stay', title: 'Cazare la chalet', text: 'Certificat pentru sejur la GREEN LAND.', icon: 'bed' },
       { id: 'romantic', title: 'Weekend romantic', text: 'Timp în doi în mijlocul naturii carpatice.', icon: 'heart' },
-      { id: 'family', title: 'Vacanță în familie', text: 'Momente frumoase pentru întreaga familie.', icon: 'family' },
       { id: 'restaurant', title: 'Restaurantul GREEN LAND', text: 'O experiență culinară cu gusturi carpatice.', icon: 'food' },
     ],
     formTitle: 'Solicitați un certificat',
@@ -96,16 +93,15 @@ const copy = {
     successText: 'Managerul vă va contacta pentru detalii și pregătirea certificatului electronic.',
     error: 'Solicitarea nu a putut fi trimisă. Încercați din nou sau sunați-ne.',
     privacy: 'Prin trimiterea solicitării, sunteți de acord să fiți contactat pentru certificat.',
-    types: { stay: 'Cazare la chalet', romantic: 'Weekend romantic', family: 'Vacanță în familie', restaurant: 'Restaurantul GREEN LAND' },
+    types: { stay: 'Cazare la chalet', romantic: 'Weekend romantic', restaurant: 'Restaurantul GREEN LAND' },
   },
   md: {
     eyebrow: 'Dăruiți o vacanță în Carpați',
     title: 'Certificate cadou GREEN LAND',
-    intro: 'Un cadou care devine amintire: cazare la chalet, un weekend romantic, o vacanță în familie sau o masă la restaurantul nostru.',
+    intro: 'Un cadou care devine amintire: cazare la chalet, un weekend romantic sau o masă la restaurantul nostru.',
     cards: [
       { id: 'stay', title: 'Cazare la chalet', text: 'Certificat pentru sejur la GREEN LAND.', icon: 'bed' },
       { id: 'romantic', title: 'Weekend romantic', text: 'Timp în doi în mijlocul naturii carpatice.', icon: 'heart' },
-      { id: 'family', title: 'Vacanță în familie', text: 'Momente frumoase pentru întreaga familie.', icon: 'family' },
       { id: 'restaurant', title: 'Restaurantul GREEN LAND', text: 'O experiență culinară cu gusturi carpatice.', icon: 'food' },
     ],
     formTitle: 'Solicitați un certificat',
@@ -127,16 +123,15 @@ const copy = {
     successText: 'Managerul vă va contacta pentru detalii și pregătirea certificatului electronic.',
     error: 'Solicitarea nu a putut fi trimisă. Încercați din nou sau sunați-ne.',
     privacy: 'Prin trimiterea solicitării, sunteți de acord să fiți contactat pentru certificat.',
-    types: { stay: 'Cazare la chalet', romantic: 'Weekend romantic', family: 'Vacanță în familie', restaurant: 'Restaurantul GREEN LAND' },
+    types: { stay: 'Cazare la chalet', romantic: 'Weekend romantic', restaurant: 'Restaurantul GREEN LAND' },
   },
   pl: {
     eyebrow: 'Podaruj wypoczynek w Karpatach',
     title: 'Vouchery prezentowe GREEN LAND',
-    intro: 'Prezent, który zamienia się we wspomnienia: pobyt w chalet, romantyczny weekend, rodzinny wypoczynek lub posiłek w naszej restauracji.',
+    intro: 'Prezent, który zamienia się we wspomnienia: pobyt w chalet, romantyczny weekend lub posiłek w naszej restauracji.',
     cards: [
       { id: 'stay', title: 'Pobyt w chalet', text: 'Voucher na pobyt w GREEN LAND.', icon: 'bed' },
       { id: 'romantic', title: 'Romantyczny weekend', text: 'Czas we dwoje wśród karpackiej przyrody.', icon: 'heart' },
-      { id: 'family', title: 'Rodzinny wypoczynek', text: 'Wspólne chwile dla całej rodziny.', icon: 'family' },
       { id: 'restaurant', title: 'Restauracja GREEN LAND', text: 'Kulinarna przygoda z kuchnią karpacką.', icon: 'food' },
     ],
     formTitle: 'Zamów voucher',
@@ -158,12 +153,12 @@ const copy = {
     successText: 'Manager skontaktuje się z Tobą, aby uzgodnić szczegóły i przygotować voucher elektroniczny.',
     error: 'Nie udało się wysłać zapytania. Spróbuj ponownie lub zadzwoń do nas.',
     privacy: 'Wysyłając zapytanie, zgadzasz się na kontakt w sprawie vouchera.',
-    types: { stay: 'Pobyt w chalet', romantic: 'Romantyczny weekend', family: 'Rodzinny wypoczynek', restaurant: 'Restauracja GREEN LAND' },
+    types: { stay: 'Pobyt w chalet', romantic: 'Romantyczny weekend', restaurant: 'Restauracja GREEN LAND' },
   },
 } as const
 
-const icons = { bed: BedDouble, heart: Heart, family: Users, food: Utensils } as const
-type CertificateType = 'stay' | 'romantic' | 'family' | 'restaurant'
+const icons = { bed: BedDouble, heart: Heart, food: Utensils } as const
+type CertificateType = 'stay' | 'romantic' | 'restaurant'
 
 export function GiftCertificates() {
   const { locale } = useLanguage()
