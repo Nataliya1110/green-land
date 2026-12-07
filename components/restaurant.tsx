@@ -18,6 +18,15 @@ import { contacts } from '@/lib/site'
 import { useLanguage } from './language-provider'
 import { SectionHeading } from './section-heading'
 
+const fotoUrl = (filename: string) =>
+  `https://raw.githubusercontent.com/Nataliya1110/FOTO/main/${encodeURIComponent('Ресторан')}/${encodeURIComponent(filename)}`
+
+const restaurantPhotos = [
+  fotoUrl('929247559.jpg'),
+  fotoUrl('929247679.jpg'),
+  fotoUrl('929247688.jpg'),
+]
+
 const categoryIcons: Record<MenuCategoryId, typeof Coffee> = {
   breakfast: Coffee,
   soups: Soup,
@@ -51,27 +60,30 @@ export function Restaurant() {
         <div className="mt-14 grid gap-4 md:grid-cols-4 md:grid-rows-2">
           <div className="relative aspect-[3/4] overflow-hidden rounded-2xl md:col-span-2 md:row-span-2 md:aspect-auto">
             <Image
-              src="/media/restaurant-brunch.jpg"
+              src={restaurantPhotos[0]}
               alt={t.restaurant.imageAlts[0]}
               fill
+              unoptimized
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover object-center"
             />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-2xl">
             <Image
-              src="/media/restaurant-1.jpg"
+              src={restaurantPhotos[1]}
               alt={t.restaurant.imageAlts[1]}
               fill
+              unoptimized
               sizes="(min-width: 768px) 25vw, 100vw"
               className="object-cover object-[50%_42%]"
             />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-2xl">
             <Image
-              src="/media/restaurant-2.jpg"
+              src={restaurantPhotos[2]}
               alt={t.restaurant.imageAlts[2]}
               fill
+              unoptimized
               sizes="(min-width: 768px) 25vw, 100vw"
               className="object-cover object-center"
             />
