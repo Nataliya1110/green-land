@@ -70,6 +70,35 @@ const roomPhotoSets: Record<string, string[]> = {
   ],
 }
 
+
+const finderCopy = {
+  uk: { eyebrow: 'Підбір проживання', title: 'Підберіть проживання під вашу подорож', text: 'Вкажіть склад гостей і бажані дати — покажемо формати, що відповідають кількості людей. Вільні дати підтверджує менеджер.', adults: 'Дорослі', children: 'Діти', arrival: 'Заїзд', departure: 'Виїзд', guests: 'гостей', suitable: 'Підходить для вашої компанії', choose: 'Обрати цей варіант', unavailable: 'Для такої кількості гостей немає відповідного формату. Зменште кількість гостей або надішліть запит менеджеру.', dateError: 'Дата виїзду має бути пізніше за дату заїзду.', capacity: 'До' },
+  en: { eyebrow: 'Find your stay', title: 'Find the right stay for your trip', text: 'Choose your group size and preferred dates to see suitable accommodation types. Availability is confirmed by our manager.', adults: 'Adults', children: 'Children', arrival: 'Check-in', departure: 'Check-out', guests: 'guests', suitable: 'Suitable for your group', choose: 'Choose this option', unavailable: 'There is no suitable accommodation for this group size. Reduce the number of guests or contact our manager.', dateError: 'Check-out must be later than check-in.', capacity: 'Up to' },
+  ro: { eyebrow: 'Alege cazarea', title: 'Găsiți cazarea potrivită pentru călătoria dvs.', text: 'Alegeți numărul de persoane și datele dorite. Disponibilitatea este confirmată de manager.', adults: 'Adulți', children: 'Copii', arrival: 'Check-in', departure: 'Check-out', guests: 'persoane', suitable: 'Potrivit pentru grupul dvs.', choose: 'Alegeți această opțiune', unavailable: 'Nu există o opțiune potrivită pentru acest grup. Reduceți numărul de persoane sau contactați managerul.', dateError: 'Data plecării trebuie să fie după data sosirii.', capacity: 'Până la' },
+  md: { eyebrow: 'Alege cazarea', title: 'Găsiți cazarea potrivită pentru călătoria dvs.', text: 'Alegeți numărul de persoane și datele dorite. Disponibilitatea este confirmată de manager.', adults: 'Adulți', children: 'Copii', arrival: 'Check-in', departure: 'Check-out', guests: 'persoane', suitable: 'Potrivit pentru grupul dvs.', choose: 'Alegeți această opțiune', unavailable: 'Nu există o opțiune potrivită pentru acest grup. Reduceți numărul de persoane sau contactați managerul.', dateError: 'Data plecării trebuie să fie după data sosirii.', capacity: 'Până la' },
+  pl: { eyebrow: 'Dobierz nocleg', title: 'Dobierz nocleg do swojej podróży', text: 'Wybierz liczbę osób i preferowane daty. Dostępność potwierdza manager.', adults: 'Dorośli', children: 'Dzieci', arrival: 'Przyjazd', departure: 'Wyjazd', guests: 'gości', suitable: 'Odpowiedni dla Twojej grupy', choose: 'Wybierz tę opcję', unavailable: 'Brak odpowiedniego wariantu dla tej liczby osób. Zmniejsz liczbę gości lub skontaktuj się z managerem.', dateError: 'Data wyjazdu musi być późniejsza niż data przyjazdu.', capacity: 'Do' },
+} as const
+
+const roomCapacities: Record<string, number> = {
+  'apartments-1-2': 6,
+  'rooms-1-4': 2,
+  'mansard-5-6': 4,
+  'apartments-3': 4,
+}
+
+function localDateValue(date: Date) {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+function displayDate(value: string, locale: string) {
+  if (!value) return ''
+  const [year, month, day] = value.split('-').map(Number)
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(year, month - 1, day))
+}
+
 const defaultFeatureIcons = [Users, Utensils, Sunrise, Bath]
 const mansardFeatureIcons = [Users, Sparkles, Trees, Coffee]
 
@@ -77,6 +106,20 @@ export function Rooms() {
   const { locale, t } = useLanguage()
   const rooms = conversionContent[locale].rooms
   const [activePhotoByRoom, setActivePhotoByRoom] = useState<Record<string, number>>({})
+  const [adults, setAdults] = useState(2)
+  const [children, setChildren] = useState(0)
+  const [arrival, setArrival] = useState('')
+  const [departure, setDeparture] = useState('')
+  const [dateError, setDateError] = useState(false)
+  const finder = finderCopy[locale as keyof typeof finderCopy] ?? finderCopy.uk
+  const totalGuests = adults + children
+  const dateRange = arrival && departure && departure > arrival
+    ? `${displayDate(arrival, locale)} – ${displayDate(departure, locale)}`
+    : arrival || departure
+      ? [arrival && displayDate(arrival, locale), departure && displayDate(departure, locale)].filter(Boolean).join(' – ')
+      : ''
+  const suitableRooms = rooms.items.filter((room) => totalGuests <= roomCapacities[room.id])
+  const today = localDateValue(new Date())
 
   return (
     <section id="rooms" className="bg-secondary py-24 md:py-32">
@@ -91,6 +134,66 @@ export function Rooms() {
             {t.rooms.cta}
           </button>
         </div>
+
+
+        <section aria-labelledby="stay-finder-title" className="mt-10 rounded-3xl border border-border bg-card p-6 shadow-sm md:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-forest">{finder.eyebrow}</p>
+          <div className="mt-2 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+            <div>
+              <h3 id="stay-finder-title" className="font-serif text-2xl font-semibold text-wood-dark md:text-3xl">{finder.title}</h3>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">{finder.text}</p>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <label className="text-xs font-medium text-wood-dark">
+                {finder.adults}
+                <input type="number" min={1} max={20} value={adults} onChange={(event) => setAdults(Math.max(1, Math.min(20, Number(event.target.value) || 1)))} className="mt-1.5 w-full rounded-xl border border-border bg-background px-3 py-2.5 text-base text-foreground outline-none focus:border-forest" />
+              </label>
+              <label className="text-xs font-medium text-wood-dark">
+                {finder.children}
+                <input type="number" min={0} max={20} value={children} onChange={(event) => setChildren(Math.max(0, Math.min(20, Number(event.target.value) || 0)))} className="mt-1.5 w-full rounded-xl border border-border bg-background px-3 py-2.5 text-base text-foreground outline-none focus:border-forest" />
+              </label>
+              <label className="text-xs font-medium text-wood-dark">
+                {finder.arrival}
+                <input type="date" min={today} value={arrival} onChange={(event) => { setArrival(event.target.value); setDateError(Boolean(departure && event.target.value && departure <= event.target.value)) }} className="mt-1.5 w-full min-w-0 rounded-xl border border-border bg-background px-2 py-2.5 text-sm text-foreground outline-none focus:border-forest" />
+              </label>
+              <label className="text-xs font-medium text-wood-dark">
+                {finder.departure}
+                <input type="date" min={arrival || today} value={departure} onChange={(event) => { setDeparture(event.target.value); setDateError(Boolean(arrival && event.target.value && event.target.value <= arrival)) }} className="mt-1.5 w-full min-w-0 rounded-xl border border-border bg-background px-2 py-2.5 text-sm text-foreground outline-none focus:border-forest" />
+              </label>
+            </div>
+          </div>
+          {dateError ? <p role="alert" className="mt-3 text-sm font-medium text-destructive">{finder.dateError}</p> : null}
+          <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            <Users className="size-4 text-forest" aria-hidden="true" />
+            <span>{totalGuests} {finder.guests}</span>
+            {dateRange ? <span className="rounded-full bg-secondary px-3 py-1">{dateRange}</span> : null}
+          </div>
+          {suitableRooms.length > 0 && totalGuests <= 6 ? (
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {suitableRooms.map((room) => {
+                const photo = roomPhotoSets[room.id]?.[0] ?? room.image
+                return (
+                  <article key={room.id} className="flex min-w-0 gap-4 rounded-2xl border border-border bg-background p-3">
+                    <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl bg-secondary sm:h-32 sm:w-36">
+                      <Image src={photo} alt={room.alt} fill unoptimized sizes="144px" className="object-cover" />
+                    </div>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-forest">{finder.suitable}</p>
+                      <h4 className="mt-1 font-serif text-base font-semibold leading-snug text-wood-dark">{room.title}</h4>
+                      <p className="mt-1 text-xs text-muted-foreground">{finder.capacity} {roomCapacities[room.id]} {finder.guests}</p>
+                      <p className="mt-1 text-sm font-semibold text-wood-dark">{room.price}</p>
+                      <button type="button" disabled={dateError} onClick={() => openBookingModal(room.id, { dates: dateRange, guests: `${adults} ${finder.adults.toLowerCase()}, ${children} ${finder.children.toLowerCase()}` })} className="mt-3 self-start rounded-full bg-forest px-4 py-2 text-xs font-medium text-snow transition-colors hover:bg-wood-dark disabled:cursor-not-allowed disabled:opacity-50">
+                        {finder.choose}
+                      </button>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          ) : (
+            <p className="mt-5 rounded-xl bg-secondary p-4 text-sm leading-relaxed text-muted-foreground">{finder.unavailable}</p>
+          )}
+        </section>
 
         <ul className="mt-14 grid gap-8 lg:grid-cols-2">
           {rooms.items.map((room) => {
