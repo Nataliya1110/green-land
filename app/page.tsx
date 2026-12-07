@@ -8,6 +8,7 @@ import { Transfer } from '@/components/transfer'
 import { Gallery } from '@/components/gallery'
 import { Faq } from '@/components/faq'
 import { Location } from '@/components/location'
+import { TerritoryTour } from '@/components/territory-tour'
 import { GuestReviews } from '@/components/guest-reviews'
 import { SiteFooter } from '@/components/site-footer'
 import { BookingModal } from '@/components/booking-modal'
@@ -27,6 +28,7 @@ export default function Page() {
         <Faq />
         <GuestReviews />
         <Location />
+        <TerritoryTour />
       </main>
       <SiteFooter />
       <BookingModal />
