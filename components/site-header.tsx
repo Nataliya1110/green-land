@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Leaf, Menu, Phone, X } from 'lucide-react'
 import { openBookingModal, useBookingModal } from '@/lib/booking'
 import { contacts, nav } from '@/lib/site'
+import { conversionContent } from '@/lib/i18n-conversion'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/components/language-provider'
 import { LanguageSwitcher } from './language-switcher'
@@ -130,7 +131,7 @@ export function SiteHeader() {
               onClick={() => openBookingModal()}
               className="flex min-h-12 w-full items-center justify-center rounded-full bg-snow px-6 py-3 text-sm font-semibold tracking-wide text-wood-dark transition-colors hover:bg-[#e7dccb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8cc5c]"
             >
-              {t.rooms.promoCta}
+              {conversionContent[locale].rooms.promoCta}
             </button>
           </div>
         </div>
