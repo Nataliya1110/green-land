@@ -1,9 +1,12 @@
 'use client'
 
 import Image from 'next/image'
+import { useState } from 'react'
 import {
   ArrowUpRight,
   Bath,
+  ChevronLeft,
+  ChevronRight,
   Coffee,
   Info,
   Sparkles,
@@ -20,12 +23,49 @@ import { LazyVideo } from './lazy-video'
 
 const promoVideoSrc = '/assets/aistudio/ig_highlight_story_001_video_1939f958.mp4'
 
+const fotoUrl = (folder: string, filename: string) =>
+  `https://raw.githubusercontent.com/Nataliya1110/FOTO/main/${encodeURIComponent(folder)}/${encodeURIComponent(filename)}`
+
+const roomPhotoSets: Record<string, string[]> = {
+  'apartments-1-2': [
+    fotoUrl('Апартамент 1', '525850967.jpg'),
+    fotoUrl('Апартамент 1', '525850986.jpg'),
+    fotoUrl('Апартамент 1', '642696742.jpg'),
+    fotoUrl('Апартамент 1', '671641386.jpg'),
+    fotoUrl('Апартамент 2', '525851179.jpg'),
+    fotoUrl('Апартамент 2', '525851232.jpg'),
+    fotoUrl('Апартамент 2', '525851334.jpg'),
+    fotoUrl('Апартамент 2', '525851457.jpg'),
+  ],
+  'rooms-1-4': [
+    fotoUrl('Номера 1 2 3 4', '525851112.jpg'),
+    fotoUrl('Номера 1 2 3 4', '525851227.jpg'),
+    fotoUrl('Номера 1 2 3 4', '525851236.jpg'),
+    fotoUrl('Номера 1 2 3 4', '525851262.jpg'),
+    fotoUrl('Номера 1 2 3 4', '525851344.jpg'),
+    fotoUrl('Номера 1 2 3 4', '642684644.jpg'),
+    fotoUrl('Номера 1 2 3 4', '642690941.jpg'),
+    fotoUrl('Номера 1 2 3 4', '671625018.jpg'),
+  ],
+  'mansard-5-6': [
+    fotoUrl('Номер 5', '576474913.jpg'),
+    fotoUrl('Номер 5', '576474924.jpg'),
+    fotoUrl('Номер 5', '576474938.jpg'),
+    fotoUrl('Номер 5', '576475042.jpg'),
+    fotoUrl('Номер 6', '576509119.jpg'),
+    fotoUrl('Номер 6', '576509162.jpg'),
+    fotoUrl('Номер 6', '576509193.jpg'),
+    fotoUrl('Номер 6', '576509236.jpg'),
+  ],
+}
+
 const defaultFeatureIcons = [Users, Utensils, Sunrise, Bath]
 const mansardFeatureIcons = [Users, Sparkles, Trees, Coffee]
 
 export function Rooms() {
   const { locale, t } = useLanguage()
   const rooms = conversionContent[locale].rooms
+  const [activePhotoByRoom, setActivePhotoByRoom] = useState<Record<string, number>>({})
 
   return (
     <section id="rooms" className="bg-secondary py-24 md:py-32">
@@ -44,19 +84,52 @@ export function Rooms() {
         <ul className="mt-14 grid gap-8 lg:grid-cols-2">
           {rooms.items.map((room) => {
             const icons = room.id === 'mansard-5-6' ? mansardFeatureIcons : defaultFeatureIcons
+            const photos = roomPhotoSets[room.id] ?? [room.image]
+            const activePhoto = activePhotoByRoom[room.id] ?? 0
+            const changePhoto = (direction: number) => {
+              setActivePhotoByRoom((current) => ({
+                ...current,
+                [room.id]: (activePhoto + direction + photos.length) % photos.length,
+              }))
+            }
+
             return (
               <li
                 key={room.id}
                 className="group flex flex-col overflow-hidden rounded-2xl bg-card shadow-sm"
               >
-                <div className="relative aspect-[16/11] overflow-hidden">
+                <div className="relative aspect-[16/11] overflow-hidden bg-wood-dark">
                   <Image
-                    src={room.image}
+                    src={photos[activePhoto]}
                     alt={room.alt}
                     fill
+                    unoptimized
                     sizes="(min-width: 1024px) 46vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                   />
+                  {photos.length > 1 ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => changePhoto(-1)}
+                        aria-label="Попереднє фото"
+                        className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+                      >
+                        <ChevronLeft className="size-5" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => changePhoto(1)}
+                        aria-label="Наступне фото"
+                        className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+                      >
+                        <ChevronRight className="size-5" aria-hidden="true" />
+                      </button>
+                      <span className="absolute bottom-3 right-3 rounded-full bg-black/55 px-3 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-sm">
+                        {activePhoto + 1} / {photos.length}
+                      </span>
+                    </>
+                  ) : null}
                 </div>
 
                 <div className="flex flex-1 flex-col p-7">
