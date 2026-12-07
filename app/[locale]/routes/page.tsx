@@ -36,5 +36,5 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function LocalizedRoutesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!locales.some((item) => item.code === locale) || locale === 'uk') notFound()
-  return <NearbyRoutesPage locale={code} />
+  return <NearbyRoutesPage locale={locale as Locale} />
 }
