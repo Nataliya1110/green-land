@@ -57,6 +57,7 @@ export async function GET() {
               temperature: temp,
               feelsLike,
               condition: weatherId !== null ? mapOwmCondition(weatherId) : 'unknown',
+              forecast: [],
               source: 'openweathermap',
               updatedAt: new Date().toISOString(),
             },
@@ -70,7 +71,7 @@ export async function GET() {
   }
 
   try {
-    const meteoUrl = `https://api.open-meteo.com/v1/forecast?latitude=${POLIANYTSIA_LAT}&longitude=${POLIANYTSIA_LON}&current=temperature_2m,apparent_temperature,weather_code&timezone=Europe%2FKyiv`
+    const meteoUrl = `https://api.open-meteo.com/v1/forecast?latitude=${POLIANYTSIA_LAT}&longitude=${POLIANYTSIA_LON}&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=Europe%2FKyiv`
     const res = await fetch(meteoUrl, { cache: 'no-store' })
     if (!res.ok) {
       return NextResponse.json(
@@ -79,6 +80,7 @@ export async function GET() {
           temperature: null,
           feelsLike: null,
           condition: 'unknown',
+          forecast: [],
           source: null,
           updatedAt: null,
         },
@@ -102,6 +104,7 @@ export async function GET() {
         temperature,
         feelsLike,
         condition: weatherCode !== null ? mapWmoCondition(weatherCode) : 'unknown',
+        forecast: Array.isArray(data?.daily?.time) ? data.daily.time.map((date: string, index: number) => ({ date, condition: mapWmoCondition(data.daily.weather_code?.[index] ?? -1), high: data.daily.temperature_2m_max?.[index] ?? null, low: data.daily.temperature_2m_min?.[index] ?? null })) : [],
         source: 'open-meteo',
         updatedAt:
           typeof data?.current?.time === 'string' ? data.current.time : new Date().toISOString(),
@@ -115,6 +118,7 @@ export async function GET() {
         temperature: null,
         feelsLike: null,
         condition: 'unknown',
+        forecast: [],
         source: null,
         updatedAt: null,
       },
