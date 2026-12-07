@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 const groups = [
   {
     number: '01',
+    startIndex: 1,
     title: 'Поряд із курортом Буковель: від легкого вайбу до чистого адреналіну',
-    intro: 'Буковель давно переріс статус просто «місця, де люди добровільно падають у сніг за великі гроші». Це живий, пульсуючий простір серед Карпат, де кожен знайде свій ритм: від шаленого драйву на висоті понад тисячу метрів до медитативного спокою в гарячому чані, де ти почуваєшся головним інгредієнтом карпатського супу.',
     items: [
       ['Курорт Буковель (траси, підйомники та оглядові панорами)', 'Орієнтовно 3–5 км · 8–15 хв автомобілем', 'Узимку тут усе зрозуміло: лижі, сноуборд і щирі спроби красиво загальмувати перед кафе. А в теплу пору року підйомники працюють як ліфт до найкращих панорам Карпат — піднявся, подихав хмарами, випив каву на вершині і спустився без жодної крепатури.'],
       ['Тролей (зіплайн у Буковелі)', 'Орієнтовно 3–4 км · 8–15 хв автомобілем', 'Якщо ходити ногами по горах здається занадто повільним варіантом — лети. Це швидкісний спуск натягнутим тросом над схилами курорту: вітер у вухах, краєвид на мільйон і легке відчуття, що ти супергерой, тільки зі страховкою.'],
@@ -29,6 +29,7 @@ const groups = [
   },
   {
     number: '02',
+    startIndex: 10,
     title: 'Піші маршрути для тих, кому хочеться заробити вечерю чесно',
     items: [
       ['Гора Хом’як', 'До старту стежок 5–12 км · 10–25 хв автомобілем; трекінг туди й назад — 4–6 год', 'Один із найулюбленіших одноденних маршрутів біля Поляниці. Спочатку йдеш затишним карпатським лісом, а ближче до вершини долаєш кам’яні розсипи — зате нагорі відкриваються такі панорами Горган, що одразу забуваєш про кожен крок угору.'],
@@ -38,6 +39,7 @@ const groups = [
   },
   {
     number: '03',
+    startIndex: 13,
     title: 'Ідеї поїздок на пів дня або цілий день, коли кортить змінити картинку',
     items: [
       ['Яремче — класика з карпатським колоритом', 'Орієнтовно 30–35 км · 40–50 хв автомобілем', 'Затишне місто неподалік, куди приємно вирватися на кілька годин: прогулятися біля водоспаду Пробій, поторгуватися за теплі вовняні шкарпетки й сувеніри та влаштувати ґрунтовну дегустацію баношу й грибної юшки.'],
@@ -86,14 +88,13 @@ export default function NearbyRoutesPage() {
                   <span className="font-serif text-4xl text-wood/60">{group.number}</span>
                   <div>
                     <h2 id={`group-${group.number}`} className="font-serif text-3xl font-medium leading-tight text-wood-dark md:text-4xl">{group.title}</h2>
-                    {group.intro && <p className="mt-4 max-w-4xl text-muted-foreground leading-relaxed">{group.intro}</p>}
                   </div>
                 </div>
                 <div className="grid gap-5 md:grid-cols-2">
                   {group.items.map(([title, distance, description], index) => (
                     <article key={title} className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-7">
                       <div className="flex items-start gap-3">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-forest/10 font-semibold text-forest">{String(index + 1).padStart(2, '0')}</span>
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-forest/10 font-semibold text-forest">{String(group.startIndex + index).padStart(2, '0')}</span>
                         <h3 className="font-serif text-2xl font-medium leading-snug text-wood-dark">{title}</h3>
                       </div>
                       <p className="mt-5 flex items-start gap-2 text-sm font-semibold leading-relaxed text-forest">
