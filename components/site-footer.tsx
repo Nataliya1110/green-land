@@ -1,11 +1,14 @@
 'use client'
 
 import { Leaf, Mail, MapPin, Phone } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import { contacts, links, nav } from '@/lib/site'
 import { useLanguage } from './language-provider'
 
 export function SiteFooter() {
   const { t } = useLanguage()
+  const pathname = usePathname()
+  const navHref = (href: string) => href.startsWith('#') && pathname !== '/' ? `/${href}` : href
 
   const socials = [
     { href: links.instagramDirect, label: t.footer.directLabel, handle: t.footer.directHandle },
@@ -33,7 +36,7 @@ export function SiteFooter() {
             <ul className="mt-5 grid grid-cols-2 gap-3 text-snow/80">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="hover:text-snow">
+                  <a href={navHref(item.href)} className="hover:text-snow">
                     {t.nav[item.key]}
                   </a>
                 </li>
