@@ -18,8 +18,8 @@ const copy = {
       { name: 'Озеро Молодості', detail: 'Прогулянкова зона біля води та літній відпочинок у Буковелі.', destination: 'Lake of Youth, Bukovel', kind: 'water' },
       { name: 'Гуцул Ленд', detail: 'Етнопарк із гуцульською культурою, тваринами та сімейними активностями.', destination: 'Hutsul Land, Bukovel', kind: 'nature' },
       { name: 'Перевернута Хата', detail: 'Незвичайна атракція, де інтер’єр і предмети облаштовані догори дриґом.', destination: 'Upside Down House, Bukovel, Polyanytsya, Ukraine', kind: 'house' },
-      { name: 'Аптека «Подорожник»', detail: 'Аптека на ділянці Стаїщі, 130Г.', destination: 'Apteka Podorozhnyk, Staischi 130H, Polyanytsya', kind: 'pharmacy' },
-      { name: 'Магазин «Мрія»', detail: 'Продуктовий магазин у Поляниці.', destination: 'Магазин Мрія, Поляниця, Івано-Франківська область, Україна', kind: 'shop' },
+      { name: 'Аптека поруч', detail: 'Аптека на вул. Подина, за рогом від магазину «Мрія».', destination: '48.3480604,24.4433409', kind: 'pharmacy' },
+      { name: 'Магазин «Мрія»', detail: 'Продуктовий магазин: вул. Карпатська, 208Б, Поляниця.', destination: '48.347858,24.4434454', kind: 'shop' },
       { name: 'Залізнична зупинка Татарів-Буковель', detail: 'Найближча залізнична зупинка для прибуття потягом; далі можна скористатися трансфером або таксі.', destination: 'Tatariv-Bukovel railway station, Tatariv, Ukraine', kind: 'train' },
     ],
   },
@@ -36,8 +36,8 @@ const copy = {
       { name: 'Lake of Youth', detail: 'A lakeside walking area and summer recreation spot in Bukovel.', destination: 'Lake of Youth, Bukovel', kind: 'water' },
       { name: 'Hutsul Land', detail: 'An ethnopark showcasing Hutsul culture, animals and family activities.', destination: 'Hutsul Land, Bukovel', kind: 'nature' },
       { name: 'Upside Down House', detail: 'An unusual attraction with an interior and furnishings turned upside down.', destination: 'Upside Down House, Bukovel, Polyanytsya, Ukraine', kind: 'house' },
-      { name: 'Podorozhnyk Pharmacy', detail: 'Pharmacy at Staischi 130H.', destination: 'Apteka Podorozhnyk, Staischi 130H, Polyanytsya', kind: 'pharmacy' },
-      { name: 'Mriya grocery store', detail: 'Grocery store in Polyanytsia.', destination: 'Mriya store, Polyanytsia, Ivano-Frankivsk Oblast, Ukraine', kind: 'shop' },
+      { name: 'Nearby pharmacy', detail: 'Pharmacy on Podyna Street, around the corner from Mriya store.', destination: '48.3480604,24.4433409', kind: 'pharmacy' },
+      { name: 'Mriya grocery store', detail: 'Grocery store at 208B Karpatska Street, Polyanytsia.', destination: '48.347858,24.4434454', kind: 'shop' },
       { name: 'Tatariv-Bukovel railway stop', detail: 'The nearest rail stop; continue by transfer or taxi.', destination: 'Tatariv-Bukovel railway station, Tatariv, Ukraine', kind: 'train' },
     ],
   },
@@ -54,8 +54,8 @@ const copy = {
       { name: 'Lacul Tinereții', detail: 'Zonă de promenadă lângă apă și agrement de vară.', destination: 'Lake of Youth, Bukovel', kind: 'water' },
       { name: 'Hutsul Land', detail: 'Parc etnografic cu tradiții huțule și activități pentru familii.', destination: 'Hutsul Land, Bukovel', kind: 'nature' },
       { name: 'Casa răsturnată', detail: 'O atracție neobișnuită, cu interiorul și obiectele amenajate cu susul în jos.', destination: 'Upside Down House, Bukovel, Polyanytsya, Ukraine', kind: 'house' },
-      { name: 'Farmacia Podorozhnyk', detail: 'Farmacie pe strada Staischi, 130H.', destination: 'Apteka Podorozhnyk, Staischi 130H, Polyanytsya', kind: 'pharmacy' },
-      { name: 'Magazinul Mriya', detail: 'Magazin alimentar în Polianiția.', destination: 'Magazin Mriya, Polyanytsya, Ivano-Frankivsk Oblast, Ukraine', kind: 'shop' },
+      { name: 'Farmacie în apropiere', detail: 'Farmacie pe strada Podyna, după colț de magazinul Mriya.', destination: '48.3480604,24.4433409', kind: 'pharmacy' },
+      { name: 'Magazinul Mriya', detail: 'Magazin alimentar pe strada Karpatska 208B, Polianiția.', destination: '48.347858,24.4434454', kind: 'shop' },
       { name: 'Stația feroviară Tatariv-Bukovel', detail: 'Cea mai apropiată stație pentru sosirea cu trenul.', destination: 'Tatariv-Bukovel railway station, Tatariv, Ukraine', kind: 'train' },
     ],
   },
@@ -72,8 +72,8 @@ const copy = {
       { name: 'Lacul Tinereții', detail: 'Zonă de promenadă lângă apă și agrement de vară.', destination: 'Lake of Youth, Bukovel', kind: 'water' },
       { name: 'Hutsul Land', detail: 'Parc etnografic cu tradiții huțule și activități pentru familii.', destination: 'Hutsul Land, Bukovel', kind: 'nature' },
       { name: 'Casa răsturnată', detail: 'O atracție neobișnuită, cu interiorul și obiectele amenajate cu susul în jos.', destination: 'Upside Down House, Bukovel, Polyanytsya, Ukraine', kind: 'house' },
-      { name: 'Farmacia Podorozhnyk', detail: 'Farmacie pe strada Staischi, 130H.', destination: 'Apteka Podorozhnyk, Staischi 130H, Polyanytsya', kind: 'pharmacy' },
-      { name: 'Magazinul Mriya', detail: 'Magazin alimentar în Polianiția.', destination: 'Magazin Mriya, Polyanytsya, Ivano-Frankivsk Oblast, Ukraine', kind: 'shop' },
+      { name: 'Farmacie în apropiere', detail: 'Farmacie pe strada Podyna, după colț de magazinul Mriya.', destination: '48.3480604,24.4433409', kind: 'pharmacy' },
+      { name: 'Magazinul Mriya', detail: 'Magazin alimentar pe strada Karpatska 208B, Polianiția.', destination: '48.347858,24.4434454', kind: 'shop' },
       { name: 'Stația feroviară Tatariv-Bukovel', detail: 'Cea mai apropiată stație pentru sosirea cu trenul.', destination: 'Tatariv-Bukovel railway station, Tatariv, Ukraine', kind: 'train' },
     ],
   },
@@ -90,8 +90,8 @@ const copy = {
       { name: 'Jezioro Młodości', detail: 'Spacerowa strefa nad wodą i letni wypoczynek.', destination: 'Lake of Youth, Bukovel', kind: 'water' },
       { name: 'Hutsul Land', detail: 'Park etnograficzny z kulturą Hucułów i atrakcjami rodzinnymi.', destination: 'Hutsul Land, Bukovel', kind: 'nature' },
       { name: 'Dom do góry nogami', detail: 'Niezwykła atrakcja z wnętrzem i wyposażeniem odwróconymi do góry nogami.', destination: 'Upside Down House, Bukovel, Polyanytsya, Ukraine', kind: 'house' },
-      { name: 'Apteka Podorozhnyk', detail: 'Apteka przy ulicy Staiszczi 130H.', destination: 'Apteka Podorozhnyk, Staischi 130H, Polyanytsya', kind: 'pharmacy' },
-      { name: 'Sklep Mriya', detail: 'Sklep spożywczy w Polanicy.', destination: 'Mriya store, Polyanytsya, Ivano-Frankivsk Oblast, Ukraine', kind: 'shop' },
+      { name: 'Apteka w pobliżu', detail: 'Apteka przy ulicy Podyna, za rogiem od sklepu Mriya.', destination: '48.3480604,24.4433409', kind: 'pharmacy' },
+      { name: 'Sklep Mriya', detail: 'Sklep spożywczy przy ulicy Karpackiej 208B w Polanicy.', destination: '48.347858,24.4434454', kind: 'shop' },
       { name: 'Przystanek kolejowy Tatariv-Bukovel', detail: 'Najbliższy przystanek kolejowy; dalsza podróż transferem lub taksówką.', destination: 'Tatariv-Bukovel railway station, Tatariv, Ukraine', kind: 'train' },
     ],
   },
@@ -104,8 +104,10 @@ export function NearbyPlaces() {
   const { locale } = useLanguage()
   const t = copy[locale]
   const mapLang = locale === 'md' ? 'ro' : locale
-  const mapSrc = `https://www.google.com/maps?q=${origin}&z=14&hl=${mapLang}&output=embed`
-  const overviewUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('attractions, pharmacy, grocery store near ' + origin)}`
+  const mriya = '48.347858,24.4434454'
+  const pharmacy = '48.3480604,24.4433409'
+  const mapSrc = `https://www.google.com/maps?q=${mriya}&z=17&hl=${mapLang}&output=embed`
+  const overviewUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(pharmacy)}&waypoints=${encodeURIComponent(mriya)}&travelmode=driving`
 
   return (
     <section id="nearby" className="bg-[#f4f1e9] py-24 text-[#29372d] md:py-32">
@@ -139,7 +141,7 @@ export function NearbyPlaces() {
             </div>
             <a href={overviewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#354a39] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#26382b]">
               <MapPin className="size-4" aria-hidden="true" />
-              {t.map}
+              {locale === 'uk' ? 'Маршрут: GREEN LAND → Мрія → аптека' : locale === 'pl' ? 'Trasa: GREEN LAND → Mriya → apteka' : 'Route: GREEN LAND → Mriya → pharmacy'}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
             <p className="text-xs leading-relaxed text-[#647066]">{t.note}</p>
