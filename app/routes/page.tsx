@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { Locale } from '@/lib/i18n'
 import { MapPin, Clock, Mountain, Footprints, Car, Lightbulb } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
@@ -56,7 +57,7 @@ const reminders = [
   ['Тримайся маркованих стежок і зарядженого павербанка', 'Щоб єдиними пригодами в поїздці були гарні фото й приємна втома ввечері біля теплого чаю в шале.'],
 ]
 
-export default function NearbyRoutesPage() {
+export default function NearbyRoutesPage({ locale = 'uk' }: { locale?: Locale }) {
   return (
     <>
       <SiteHeader />
@@ -132,7 +133,7 @@ export default function NearbyRoutesPage() {
             <Mountain className="mx-auto mb-4 size-8 text-[#a8cc5c]" aria-hidden="true" />
             <h2 className="font-serif text-3xl font-medium md:text-4xl">Плануй свою карпатську пригоду</h2>
             <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-snow/80">Після насиченого дня на маршрутах повертайся до затишку, тепла дерева та відпочинку в GREEN LAND.</p>
-            <a href="/#rooms" className="mt-7 inline-flex rounded-full bg-snow px-7 py-3 font-semibold text-wood-dark transition-colors hover:bg-[#e7dccb]">Обрати проживання</a>
+            <a href={locale === "uk" ? "/#rooms" : `/${locale}#rooms`} className="mt-7 inline-flex rounded-full bg-snow px-7 py-3 font-semibold text-wood-dark transition-colors hover:bg-[#e7dccb]">Обрати проживання</a>
           </div>
         </div>
       </main>
