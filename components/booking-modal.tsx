@@ -7,6 +7,47 @@ import { conversionContent } from '@/lib/i18n-conversion'
 import { contacts, links } from '@/lib/site'
 import { useLanguage } from './language-provider'
 
+
+const dateLocales: Record<string, string> = {
+  uk: 'uk-UA',
+  en: 'en-GB',
+  ro: 'ro-RO',
+  md: 'ro-MD',
+  pl: 'pl-PL',
+}
+
+function localDateValue() {
+  const now = new Date()
+  const year = now.getFullYear()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+function addDays(value: string, days: number) {
+  const [year, month, day] = value.split('-').map(Number)
+  const date = new Date(Date.UTC(year, month - 1, day + days))
+  return date.toISOString().slice(0, 10)
+}
+
+function countNights(checkIn: string, checkOut: string) {
+  const [inYear, inMonth, inDay] = checkIn.split('-').map(Number)
+  const [outYear, outMonth, outDay] = checkOut.split('-').map(Number)
+  const start = Date.UTC(inYear, inMonth - 1, inDay)
+  const end = Date.UTC(outYear, outMonth - 1, outDay)
+  return Math.round((end - start) / 86_400_000)
+}
+
+function formatBookingDate(value: string, locale: string) {
+  const [year, month, day] = value.split('-').map(Number)
+  return new Intl.DateTimeFormat(dateLocales[locale] ?? 'uk-UA', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, day)))
+}
+
 const formatOrder: BookingFormatId[] = [
   'apartments-1-2',
   'rooms-1-4',
@@ -23,7 +64,10 @@ export function BookingModal() {
   const [name, setName] = useState('')
   const [contact, setContact] = useState('')
   const [format, setFormat] = useState<BookingFormatId>(presetFormat)
-  const [dates, setDates] = useState('')
+  const [checkIn, setCheckIn] = useState('')
+  const [checkOut, setCheckOut] = useState('')
+  const today = localDateValue()
+  const nights = checkIn && checkOut ? countNights(checkIn, checkOut) : 0
   const [guests, setGuests] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -61,6 +105,17 @@ export function BookingModal() {
       setError(copy.validationError)
       return
     }
+    if (
+      (checkIn && !checkOut) ||
+      (!checkIn && checkOut) ||
+      (checkIn && checkOut && (checkIn < today || countNights(checkIn, checkOut) < 1))
+    ) {
+      setError(copy.dateRangeError)
+      return
+    }
+    const dates = checkIn && checkOut
+      ? `${formatBookingDate(checkIn, locale)} — ${formatBookingDate(checkOut, locale)} (${nights} ${copy.fields.nightsLabel})`
+      : ''
     setError(null)
     setSubmitting(true)
 
@@ -73,7 +128,7 @@ export function BookingModal() {
           contact: contact.trim(),
           format,
           formatLabel: copy.formats[format],
-          dates: dates.trim(),
+          dates,
           guests: guests.trim(),
           locale,
         }),
@@ -211,40 +266,64 @@ export function BookingModal() {
               </select>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="booking-dates"
-                  className="block text-xs font-medium uppercase tracking-wider text-wood-dark"
-                >
-                  {copy.fields.datesLabel}
-                </label>
-                <input
-                  id="booking-dates"
-                  type="text"
-                  value={dates}
-                  onChange={(e) => setDates(e.target.value)}
-                  placeholder={copy.fields.datesPlaceholder}
-                  className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-forest"
-                />
+            <div>
+              <p className="block text-xs font-medium uppercase tracking-wider text-wood-dark">
+                {copy.fields.datesLabel}
+              </p>
+              <div className="mt-1.5 grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="booking-check-in" className="block text-xs text-muted-foreground">
+                    {copy.fields.checkInLabel}
+                  </label>
+                  <input
+                    id="booking-check-in"
+                    type="date"
+                    min={today}
+                    value={checkIn}
+                    onChange={(e) => {
+                      const nextDate = e.target.value
+                      setCheckIn(nextDate)
+                      if (checkOut && nextDate && checkOut <= nextDate) setCheckOut('')
+                    }}
+                    className="mt-1 w-full min-w-0 rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-forest"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="booking-check-out" className="block text-xs text-muted-foreground">
+                    {copy.fields.checkOutLabel}
+                  </label>
+                  <input
+                    id="booking-check-out"
+                    type="date"
+                    min={addDays(checkIn || today, 1)}
+                    value={checkOut}
+                    onChange={(e) => setCheckOut(e.target.value)}
+                    className="mt-1 w-full min-w-0 rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-forest"
+                  />
+                </div>
               </div>
+              {nights > 0 ? (
+                <p className="mt-2 text-xs font-medium text-forest" aria-live="polite">
+                  {nights} {copy.fields.nightsLabel}
+                </p>
+              ) : null}
+            </div>
 
-              <div>
-                <label
-                  htmlFor="booking-guests"
-                  className="block text-xs font-medium uppercase tracking-wider text-wood-dark"
-                >
-                  {copy.fields.guestsLabel}
-                </label>
-                <input
-                  id="booking-guests"
-                  type="text"
-                  value={guests}
-                  onChange={(e) => setGuests(e.target.value)}
-                  placeholder={copy.fields.guestsPlaceholder}
-                  className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-forest"
-                />
-              </div>
+            <div>
+              <label
+                htmlFor="booking-guests"
+                className="block text-xs font-medium uppercase tracking-wider text-wood-dark"
+              >
+                {copy.fields.guestsLabel}
+              </label>
+              <input
+                id="booking-guests"
+                type="text"
+                value={guests}
+                onChange={(e) => setGuests(e.target.value)}
+                placeholder={copy.fields.guestsPlaceholder}
+                className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-forest"
+              />
             </div>
 
             {error ? <p className="text-sm font-medium text-destructive">{error}</p> : null}
