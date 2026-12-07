@@ -182,6 +182,7 @@ export function GiftCertificates() {
     event.preventDefault()
     setError('')
     setSubmitting(true)
+    const website = new FormData(event.currentTarget).get('website')
     try {
       const response = await fetch('/api/booking', {
         method: 'POST',
@@ -197,6 +198,7 @@ export function GiftCertificates() {
           amount: amount.trim(),
           greeting: greeting.trim(),
           locale,
+          website: typeof website === 'string' ? website : '',
         }),
       })
       if (!response.ok) {
