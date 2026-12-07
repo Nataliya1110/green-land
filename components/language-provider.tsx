@@ -77,7 +77,7 @@ export function setGlobalLocale(next: Locale, navigate = true) {
     url.searchParams.delete('lang')
     window.location.assign(url.toString())
   }
-}}
+}
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
