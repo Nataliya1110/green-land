@@ -8,6 +8,7 @@ import { Transfer } from '@/components/transfer'
 import { Gallery } from '@/components/gallery'
 import { Faq } from '@/components/faq'
 import { Location } from '@/components/location'
+import { NearbyPlaces } from '@/components/nearby-places'
 import { TerritoryTour } from '@/components/territory-tour'
 import { GuestReviews } from '@/components/guest-reviews'
 import { SiteFooter } from '@/components/site-footer'
@@ -28,6 +29,7 @@ export default function Page() {
         <Faq />
         <GuestReviews />
         <Location />
+        <NearbyPlaces />
         <TerritoryTour />
       </main>
       <SiteFooter />
