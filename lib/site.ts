@@ -23,6 +23,7 @@ export const nav: { href: string; key: keyof SiteContent['nav'] }[] = [
   { href: '#rooms', key: 'rooms' },
   { href: '#retreats', key: 'retreats' },
   { href: '#restaurant', key: 'restaurant' },
+  { href: '#gift-certificates', key: 'giftCertificates' },
   { href: '#transfer', key: 'transfer' },
   { href: '#gallery', key: 'gallery' },
   { href: '#faq', key: 'faq' },
