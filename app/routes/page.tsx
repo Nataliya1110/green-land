@@ -80,7 +80,7 @@ export default function NearbyRoutesPage({ locale = 'uk' }: { locale?: Locale })
           <div className="max-w-4xl">
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-wood">{copy?.eyebrow ?? 'GREEN LAND · ПОЛЯНИЦЯ · БУКОВЕЛЬ'}</p>
             <h1 className="font-serif text-4xl font-medium leading-tight text-wood-dark md:text-6xl">
-              Маршрути та цікаві місця поблизу Шале Green Land
+              {copy?.title ?? 'Маршрути та цікаві місця поблизу Шале Green Land'}
             </h1>
             <p className="mt-7 text-lg leading-relaxed text-muted-foreground">
               {copy?.intro ?? 'Буковель давно переріс статус просто «місця, де люди добровільно падають у сніг за великі гроші». Це живий, пульсуючий простір серед Карпат, де кожен знайде свій ритм: від шаленого драйву на висоті понад тисячу метрів до медитативного спокою в гарячому чані, де ти почуваєшся головним інгредієнтом карпатського супу.'}
