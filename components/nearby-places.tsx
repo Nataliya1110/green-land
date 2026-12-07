@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowUpRight, Footprints, MapPin, Mountain, Pill, ShoppingBasket, TrainFront, Waves } from 'lucide-react'
+import { ArrowUpRight, Footprints, House, MapPin, Mountain, Pill, ShoppingBasket, TrainFront, Waves } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { SectionHeading } from './section-heading'
 
@@ -17,7 +17,7 @@ const copy = {
       { name: 'Гірськолижний курорт Буковель', detail: 'Підйомники, лижні траси, прокат спорядження та розваги протягом року.', destination: 'Bukovel ski resort, Polyanytsya', kind: 'resort' },
       { name: 'Озеро Молодості', detail: 'Прогулянкова зона біля води та літній відпочинок у Буковелі.', destination: 'Lake of Youth, Bukovel', kind: 'water' },
       { name: 'Гуцул Ленд', detail: 'Етнопарк із гуцульською культурою, тваринами та сімейними активностями.', destination: 'Hutsul Land, Bukovel', kind: 'nature' },
-      { name: 'Водоспад у Поляниці', detail: 'Невелика природна локація для короткої прогулянки; біля води можуть бути слизькі камені.', destination: 'Waterfall, Vulytsya Prokhidnyy 2, Polyanytsya', kind: 'nature' },
+      { name: 'Перевернута Хата', detail: 'Незвичайна атракція, де інтер’єр і предмети облаштовані догори дриґом.', destination: 'Upside Down House, Bukovel, Polyanytsya, Ukraine', kind: 'house' },
       { name: 'Аптека «Подорожник»', detail: 'Аптека на ділянці Стаїщі, 130Г.', destination: 'Apteka Podorozhnyk, Staischi 130H, Polyanytsya', kind: 'pharmacy' },
       { name: 'Магазин Market 7’я', detail: 'Продуктовий магазин на вулиці Карпатській, 127.', destination: 'Market 7ya, Karpat·s·ka 127, Polyanytsya', kind: 'shop' },
       { name: 'Залізнична зупинка Татарів-Буковель', detail: 'Найближча залізнична зупинка для прибуття потягом; далі можна скористатися трансфером або таксі.', destination: 'Tatariv-Bukovel railway station, Tatariv, Ukraine', kind: 'train' },
@@ -35,7 +35,7 @@ const copy = {
       { name: 'Bukovel ski resort', detail: 'Ski lifts, slopes, equipment rental and year-round activities.', destination: 'Bukovel ski resort, Polyanytsya', kind: 'resort' },
       { name: 'Lake of Youth', detail: 'A lakeside walking area and summer recreation spot in Bukovel.', destination: 'Lake of Youth, Bukovel', kind: 'water' },
       { name: 'Hutsul Land', detail: 'An ethnopark showcasing Hutsul culture, animals and family activities.', destination: 'Hutsul Land, Bukovel', kind: 'nature' },
-      { name: 'Waterfall in Polyanytsia', detail: 'A small natural stop for a short walk; rocks near the water can be slippery.', destination: 'Waterfall, Vulytsya Prokhidnyy 2, Polyanytsya', kind: 'nature' },
+      { name: 'Upside Down House', detail: 'An unusual attraction with an interior and furnishings turned upside down.', destination: 'Upside Down House, Bukovel, Polyanytsya, Ukraine', kind: 'house' },
       { name: 'Podorozhnyk Pharmacy', detail: 'Pharmacy at Staischi 130H.', destination: 'Apteka Podorozhnyk, Staischi 130H, Polyanytsya', kind: 'pharmacy' },
       { name: 'Market 7’ya grocery store', detail: 'Grocery store at 127 Karpatska Street.', destination: 'Market 7ya, Karpat·s·ka 127, Polyanytsya', kind: 'shop' },
       { name: 'Tatariv-Bukovel railway stop', detail: 'The nearest rail stop; continue by transfer or taxi.', destination: 'Tatariv-Bukovel railway station, Tatariv, Ukraine', kind: 'train' },
@@ -53,7 +53,7 @@ const copy = {
       { name: 'Stațiunea de schi Bukovel', detail: 'Instalații de transport pe cablu, pârtii, închirieri și activități pe tot parcursul anului.', destination: 'Bukovel ski resort, Polyanytsya', kind: 'resort' },
       { name: 'Lacul Tinereții', detail: 'Zonă de promenadă lângă apă și agrement de vară.', destination: 'Lake of Youth, Bukovel', kind: 'water' },
       { name: 'Hutsul Land', detail: 'Parc etnografic cu tradiții huțule și activități pentru familii.', destination: 'Hutsul Land, Bukovel', kind: 'nature' },
-      { name: 'Cascadă în Polianiția', detail: 'Un mic obiectiv natural pentru o plimbare scurtă.', destination: 'Waterfall, Vulytsya Prokhidnyy 2, Polyanytsya', kind: 'nature' },
+      { name: 'Casa răsturnată', detail: 'O atracție neobișnuită, cu interiorul și obiectele amenajate cu susul în jos.', destination: 'Upside Down House, Bukovel, Polyanytsya, Ukraine', kind: 'house' },
       { name: 'Farmacia Podorozhnyk', detail: 'Farmacie pe strada Staischi, 130H.', destination: 'Apteka Podorozhnyk, Staischi 130H, Polyanytsya', kind: 'pharmacy' },
       { name: 'Magazinul Market 7’ya', detail: 'Magazin alimentar pe strada Karpatska, 127.', destination: 'Market 7ya, Karpat·s·ka 127, Polyanytsya', kind: 'shop' },
       { name: 'Stația feroviară Tatariv-Bukovel', detail: 'Cea mai apropiată stație pentru sosirea cu trenul.', destination: 'Tatariv-Bukovel railway station, Tatariv, Ukraine', kind: 'train' },
@@ -71,7 +71,7 @@ const copy = {
       { name: 'Stațiunea de schi Bukovel', detail: 'Instalații de transport pe cablu, pârtii, închirieri și activități pe tot parcursul anului.', destination: 'Bukovel ski resort, Polyanytsya', kind: 'resort' },
       { name: 'Lacul Tinereții', detail: 'Zonă de promenadă lângă apă și agrement de vară.', destination: 'Lake of Youth, Bukovel', kind: 'water' },
       { name: 'Hutsul Land', detail: 'Parc etnografic cu tradiții huțule și activități pentru familii.', destination: 'Hutsul Land, Bukovel', kind: 'nature' },
-      { name: 'Cascadă în Polianiția', detail: 'Un mic obiectiv natural pentru o plimbare scurtă.', destination: 'Waterfall, Vulytsya Prokhidnyy 2, Polyanytsya', kind: 'nature' },
+      { name: 'Casa răsturnată', detail: 'O atracție neobișnuită, cu interiorul și obiectele amenajate cu susul în jos.', destination: 'Upside Down House, Bukovel, Polyanytsya, Ukraine', kind: 'house' },
       { name: 'Farmacia Podorozhnyk', detail: 'Farmacie pe strada Staischi, 130H.', destination: 'Apteka Podorozhnyk, Staischi 130H, Polyanytsya', kind: 'pharmacy' },
       { name: 'Magazinul Market 7’ya', detail: 'Magazin alimentar pe strada Karpatska, 127.', destination: 'Market 7ya, Karpat·s·ka 127, Polyanytsya', kind: 'shop' },
       { name: 'Stația feroviară Tatariv-Bukovel', detail: 'Cea mai apropiată stație pentru sosirea cu trenul.', destination: 'Tatariv-Bukovel railway station, Tatariv, Ukraine', kind: 'train' },
@@ -89,7 +89,7 @@ const copy = {
       { name: 'Ośrodek narciarski Bukovel', detail: 'Wyciągi, trasy narciarskie, wypożyczalnie i atrakcje przez cały rok.', destination: 'Bukovel ski resort, Polyanytsya', kind: 'resort' },
       { name: 'Jezioro Młodości', detail: 'Spacerowa strefa nad wodą i letni wypoczynek.', destination: 'Lake of Youth, Bukovel', kind: 'water' },
       { name: 'Hutsul Land', detail: 'Park etnograficzny z kulturą Hucułów i atrakcjami rodzinnymi.', destination: 'Hutsul Land, Bukovel', kind: 'nature' },
-      { name: 'Wodospad w Polanicy', detail: 'Niewielka atrakcja przyrodnicza na krótki spacer.', destination: 'Waterfall, Vulytsya Prokhidnyy 2, Polyanytsya', kind: 'nature' },
+      { name: 'Dom do góry nogami', detail: 'Niezwykła atrakcja z wnętrzem i wyposażeniem odwróconymi do góry nogami.', destination: 'Upside Down House, Bukovel, Polyanytsya, Ukraine', kind: 'house' },
       { name: 'Apteka Podorozhnyk', detail: 'Apteka przy ulicy Staiszczi 130H.', destination: 'Apteka Podorozhnyk, Staischi 130H, Polyanytsya', kind: 'pharmacy' },
       { name: 'Sklep Market 7’ya', detail: 'Sklep spożywczy przy ulicy Karpackiej 127.', destination: 'Market 7ya, Karpat·s·ka 127, Polyanytsya', kind: 'shop' },
       { name: 'Przystanek kolejowy Tatariv-Bukovel', detail: 'Najbliższy przystanek kolejowy; dalsza podróż transferem lub taksówką.', destination: 'Tatariv-Bukovel railway station, Tatariv, Ukraine', kind: 'train' },
@@ -97,7 +97,7 @@ const copy = {
   },
 } as const
 
-const icons = { resort: Mountain, water: Waves, nature: Footprints, pharmacy: Pill, shop: ShoppingBasket, train: TrainFront } as const
+const icons = { resort: Mountain, water: Waves, nature: Footprints, house: House, pharmacy: Pill, shop: ShoppingBasket, train: TrainFront } as const
 const origin = '48.344518,24.431973'
 
 export function NearbyPlaces() {
