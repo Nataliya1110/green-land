@@ -91,9 +91,9 @@ export function TerritoryTour() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading eyebrow={t.eyebrow} title={t.title} text={t.text} light />
         <div className="mt-12 grid gap-8 lg:grid-cols-5">
-          <div className="overflow-hidden rounded-2xl border border-white/15 bg-black lg:col-span-3">
+          <div className="flex justify-center overflow-hidden rounded-2xl border border-white/15 bg-black p-3 lg:col-span-3 md:p-5">
             <video
-              className="aspect-video w-full object-cover"
+              className="aspect-[9/16] w-full max-w-[420px] rounded-xl object-cover"
               src="/media/ig_green_land_bukovel_DDR8cV1oWAI_001_video.mp4"
               controls
               playsInline
