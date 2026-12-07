@@ -649,7 +649,6 @@ export const translations: Record<Locale, SiteContent> = {
       location: 'Locație',
       contacts: 'Contacte',
       routes: 'Trasee în apropiere',
-      routes: 'Trasee în apropiere',
     },
     header: {
       mainNavAria: 'Navigare principală',
@@ -870,6 +869,7 @@ export const translations: Record<Locale, SiteContent> = {
       faq: 'Întrebări',
       location: 'Cum ajungeți',
       contacts: 'Contacte',
+      routes: 'Trasee în apropiere',
     },
     header: {
       mainNavAria: 'Navigare principală',
