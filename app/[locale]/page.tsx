@@ -2,8 +2,7 @@ import type { Metadata } from 'next'
 import HomePage from '../page'
 import { locales, translations, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
-
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://green-land.ai.studio').replace(/\/$/, '')
+import { siteUrl, shareImage } from '@/lib/site'
 const languagePaths = { uk: '/', en: '/en', ro: '/ro', 'ro-MD': '/md', pl: '/pl', 'x-default': '/' }
 
 export function generateStaticParams() {
@@ -29,6 +28,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description: content.meta.description,
       url: `${siteUrl}/${code}`,
       locale: code === 'md' ? 'ro_MD' : code === 'uk' ? 'uk_UA' : code === 'ro' ? 'ro_RO' : code === 'pl' ? 'pl_PL' : 'en_GB',
+      images: [{ url: shareImage, alt: 'GREEN LAND family chalet in the Ukrainian Carpathians' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: content.meta.title,
+      description: content.meta.description,
+      images: [shareImage],
     },
   }
 }
