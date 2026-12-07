@@ -233,10 +233,16 @@ export function GiftCertificates() {
                 aria-pressed={certificateType === card.id}
                 className={`rounded-2xl border p-6 text-left transition-all ${certificateType === card.id ? 'border-[#506b4d] bg-white shadow-md ring-1 ring-[#506b4d]/20' : 'border-[#29372d]/10 bg-white/65 hover:bg-white'}`}
               >
-                <span className="flex size-11 items-center justify-center rounded-xl bg-[#e9eee5] text-[#506b4d]">
-                  <Icon className="size-5" aria-hidden="true" />
+                <span className="relative flex h-28 flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br from-[#26382b] via-[#506b4d] to-[#a58c65] p-4 text-white shadow-inner">
+                  <span className="pointer-events-none absolute inset-2 rounded-lg border border-white/35" aria-hidden="true" />
+                  <span className="relative flex items-center justify-between text-[9px] font-semibold tracking-[0.22em] text-white/85">
+                    <span>GREEN LAND</span>
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="relative font-serif text-lg leading-tight">Gift certificate</span>
+                  <span className="relative text-[8px] uppercase tracking-[0.2em] text-white/75">Carpathian moments</span>
                 </span>
-                <h3 className="mt-5 font-semibold">{card.title}</h3>
+                <h3 className="mt-4 font-semibold">{card.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#647066]">{card.text}</p>
               </button>
             )
@@ -282,7 +288,7 @@ export function GiftCertificates() {
               </label>
               <label className="block text-xs font-medium uppercase tracking-wider text-[#29372d]">
                 {t.recipientLabel}
-                <input maxLength={120} value={recipientName} onChange={(e) => setRecipientName(e.target.value)} placeholder={t.recipientPlaceholder} className="mt-1.5 w-full rounded-xl border border-[#29372d]/15 bg-white px-4 py-3 text-sm normal-case" />
+                <input required maxLength={120} value={recipientName} onChange={(e) => setRecipientName(e.target.value)} placeholder={t.recipientPlaceholder} className="mt-1.5 w-full rounded-xl border border-[#29372d]/15 bg-white px-4 py-3 text-sm normal-case" />
               </label>
               <label className="block text-xs font-medium uppercase tracking-wider text-[#29372d]">
                 {t.amountLabel}
