@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import { LanguageProvider } from '@/components/language-provider'
+import { siteUrl, shareImage } from '@/lib/site'
+import { structuredData } from '@/lib/structured-data'
 import './globals.css'
 
 const cormorant = Cormorant_Garamond({
@@ -16,7 +18,7 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://green-land.ai.studio'),
+  metadataBase: new URL(siteUrl),
   alternates: {
     canonical: '/',
     languages: { uk: '/', en: '/en', ro: '/ro', 'ro-MD': '/md', pl: '/pl', 'x-default': '/' },
@@ -28,6 +30,13 @@ export const metadata: Metadata = {
     title: 'GREEN LAND — сімейне шале у Буковелі',
     description: 'Затишне сімейне шале GREEN LAND у Поляниці біля Буковеля: проживання, ресторан, ретрити та трансфер.',
     url: '/',
+    images: [{ url: shareImage, alt: 'GREEN LAND — сімейне шале у Поляниці біля Буковеля' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'GREEN LAND — сімейне шале у Буковелі',
+    description: 'Затишне сімейне шале GREEN LAND у Поляниці біля Буковеля: проживання, ресторан, ретрити та трансфер.',
+    images: [shareImage],
   },
   title: 'GREEN LAND — сімейне шале у Буковелі',
   description:
@@ -56,6 +65,7 @@ export default function RootLayout({
   return (
     <html lang="uk" className={`${cormorant.variable} ${manrope.variable}`}>
       <body className="antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
         <LanguageProvider>
           {children}
         </LanguageProvider>
