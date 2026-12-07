@@ -3,8 +3,7 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { locales, type Locale, type SiteContent, translations } from '@/lib/i18n'
 
-const STORAGE_KEY = 'greenland-locale'
-const STORE_SYMBOL = Symbol.for('greenland.locale.store.v1')
+const STORE_SYMBOL = Symbol.for('greenland.locale.store.v2')
 
 interface LocaleStore {
   locale: Locale
@@ -58,7 +57,7 @@ function applyDocumentMeta(locale: Locale) {
   }
 }
 
-export function setGlobalLocale(next: Locale) {
+export function setGlobalLocale(next: Locale, navigate = true) {
   const store = getStore()
   if (store.locale !== next) {
     store.locale = next
@@ -66,25 +65,19 @@ export function setGlobalLocale(next: Locale) {
   }
   applyDocumentMeta(next)
 
-  if (typeof window !== 'undefined') {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next)
-    } catch {
-      // Ignore storage restrictions inside sandboxed iframes
-    }
-    try {
-      const url = new URL(window.location.href)
-      if (next === 'uk') {
-        url.searchParams.delete('lang')
-      } else {
-        url.searchParams.set('lang', next)
-      }
-      window.history.replaceState(null, '', url.toString())
-    } catch {
-      // Ignore history errors
-    }
+  if (typeof window !== 'undefined' && navigate) {
+    const url = new URL(window.location.href)
+    const segments = url.pathname.split('/').filter(Boolean)
+    const first = segments[0]
+    if (first && isValidLocale(first)) segments.shift()
+    const localizedPath = segments.length ? `/${segments.join('/')}` : ''
+    url.pathname = next === 'uk'
+      ? (localizedPath || '/')
+      : `/${next}${localizedPath}`
+    url.searchParams.delete('lang')
+    window.location.assign(url.toString())
   }
-}
+}}
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
@@ -93,28 +86,23 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const store = getStore()
     if (!store.initialized) {
       store.initialized = true
-      let initial: Locale | null = null
+      let initial: Locale = 'uk'
       try {
-        const params = new URLSearchParams(window.location.search)
-        const fromUrl = params.get('lang')
-        if (isValidLocale(fromUrl)) {
-          initial = fromUrl
+        const firstSegment = window.location.pathname.split('/').filter(Boolean)[0]
+        if (firstSegment && isValidLocale(firstSegment)) {
+          initial = firstSegment
+        } else {
+          const legacyLocale = new URLSearchParams(window.location.search).get('lang')
+          if (isValidLocale(legacyLocale)) {
+            setGlobalLocale(legacyLocale)
+            return
+          }
         }
       } catch {
-        // Ignore URL errors
+        // Keep Ukrainian as the default locale if URL parsing fails.
       }
-      if (!initial) {
-        try {
-          const fromStorage = window.localStorage.getItem(STORAGE_KEY)
-          if (isValidLocale(fromStorage)) {
-            initial = fromStorage
-          }
-        } catch {
-          // Ignore storage errors
-        }
-      }
-      if (initial && initial !== store.locale) {
-        setGlobalLocale(initial)
+      if (initial !== store.locale) {
+        setGlobalLocale(initial, false)
         return
       }
     }
