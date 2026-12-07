@@ -88,6 +88,9 @@ export interface ConversionContent {
       formatLabel: string
       datesLabel: string
       datesPlaceholder: string
+      checkInLabel: string
+      checkOutLabel: string
+      nightsLabel: string
       guestsLabel: string
       guestsPlaceholder: string
     }
@@ -95,6 +98,7 @@ export interface ConversionContent {
     submitLabel: string
     submittingLabel: string
     validationError: string
+    dateRangeError: string
     submitError: string
     successTitle: string
     successText: string
@@ -353,6 +357,9 @@ export const conversionContent: Record<Locale, ConversionContent> = {
         formatLabel: 'Оберіть формат розміщення',
         datesLabel: 'Бажані дати',
         datesPlaceholder: 'Наприклад, 14–17 січня',
+        checkInLabel: 'Заїзд',
+        checkOutLabel: 'Виїзд',
+        nightsLabel: 'ночей',
         guestsLabel: 'Кількість гостей',
         guestsPlaceholder: 'Наприклад, 2 дорослих і дитина',
       },
@@ -366,6 +373,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       submitLabel: 'Надіслати запит',
       submittingLabel: 'Надсилаємо...',
       validationError: 'Будь ласка, вкажіть ім’я та телефон або месенджер для відповіді.',
+      dateRangeError: 'Оберіть коректні дати заїзду та виїзду. Виїзд має бути пізніше за заїзд.',
       submitError: 'Не вдалося надіслати форму. Напишіть нам в Instagram Direct або зателефонуйте.',
       successTitle: 'Дякуємо! Ми отримали ваш запит і зв’яжемося протягом 20 хвилин',
       successText:
@@ -624,6 +632,9 @@ export const conversionContent: Record<Locale, ConversionContent> = {
         formatLabel: 'Accommodation format',
         datesLabel: 'Preferred dates',
         datesPlaceholder: 'e.g., Jan 14–17',
+        checkInLabel: 'Check-in',
+        checkOutLabel: 'Check-out',
+        nightsLabel: 'nights',
         guestsLabel: 'Guests',
         guestsPlaceholder: 'e.g., 2 adults & 1 child',
       },
@@ -637,6 +648,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       submitLabel: 'Send Inquiry',
       submittingLabel: 'Sending...',
       validationError: 'Please enter your name and phone or messenger contact.',
+      dateRangeError: 'Please choose valid check-in and check-out dates. Check-out must be after check-in.',
       submitError: 'Could not send form. Please message us in Instagram Direct or call.',
       successTitle: 'Thank you! We received your inquiry and will reply within 20 minutes',
       successText:
@@ -886,6 +898,12 @@ export const conversionContent: Record<Locale, ConversionContent> = {
         formatLabel: 'Format de cazare',
         datesLabel: 'Date dorite',
         datesPlaceholder: 'De ex., 14–17 ianuarie',
+        checkInLabel: 'Sosire',
+        checkOutLabel: 'Plecare',
+        nightsLabel: 'nopți',
+        checkInLabel: 'Sosire',
+        checkOutLabel: 'Plecare',
+        nightsLabel: 'nopți',
         guestsLabel: 'Număr de oaspeți',
         guestsPlaceholder: 'De ex., 2 adulți și 1 copil',
       },
@@ -899,6 +917,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       submitLabel: 'Trimite solicitarea',
       submittingLabel: 'Se trimite...',
       validationError: 'Vă rugăm să introduceți numele și un număr de telefon sau cont de mesagerie.',
+      dateRangeError: 'Alegeți date valide de sosire și plecare. Plecarea trebuie să fie după sosire.',
       submitError: 'Nu s-a putut trimite formularul. Scrieți-ne pe Instagram Direct sau sunați.',
       successTitle: 'Mulțumim! Am primit solicitarea și vă contactăm în 20 de minute',
       successText:
@@ -1161,6 +1180,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       submitLabel: 'Trimiteți cererea',
       submittingLabel: 'Se trimite...',
       validationError: 'Vă rugăm să indicați numele și telefonul sau contactul de mesagerie.',
+      dateRangeError: 'Alegeți date valide de sosire și plecare. Plecarea trebuie să fie după sosire.',
       submitError: 'Nu s-a putut trimite formularul. Scrieți-ne pe Instagram Direct sau sunați.',
       successTitle: 'Mulțumim! Am primit cererea dumneavoastră și revenim în 20 de minute',
       successText:
@@ -1410,6 +1430,9 @@ export const conversionContent: Record<Locale, ConversionContent> = {
         formatLabel: 'Wybierz format noclegu',
         datesLabel: 'Planowane daty',
         datesPlaceholder: 'Np. 14–17 stycznia',
+        checkInLabel: 'Przyjazd',
+        checkOutLabel: 'Wyjazd',
+        nightsLabel: 'nocy',
         guestsLabel: 'Liczba osób',
         guestsPlaceholder: 'Np. 2 dorosłych i dziecko',
       },
@@ -1423,6 +1446,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       submitLabel: 'Wyślij zapytanie',
       submittingLabel: 'Wysyłanie...',
       validationError: 'Podaj imię oraz numer telefonu lub komunikator do odpowiedzi.',
+      dateRangeError: 'Wybierz prawidłowe daty przyjazdu i wyjazdu. Wyjazd musi przypadać po przyjeździe.',
       submitError: 'Nie udało się wysłać formularza. Napisz na Instagram Direct lub zadzwoń.',
       successTitle: 'Dziękujemy! Otrzymaliśmy zapytanie i skontaktujemy się w ciągu 20 minut',
       successText:
