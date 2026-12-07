@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowUpRight,
   Bath,
@@ -9,11 +9,13 @@ import {
   ChevronRight,
   Coffee,
   Info,
+  Maximize2,
   Sparkles,
   Sunrise,
   Trees,
   Users,
   Utensils,
+  X,
 } from 'lucide-react'
 import { openBookingModal } from '@/lib/booking'
 import { conversionContent } from '@/lib/i18n-conversion'
@@ -77,6 +79,51 @@ export function Rooms() {
   const { locale, t } = useLanguage()
   const rooms = conversionContent[locale].rooms
   const [activePhotoByRoom, setActivePhotoByRoom] = useState<Record<string, number>>({})
+  const [lightbox, setLightbox] = useState<{
+    photos: string[]
+    index: number
+    title: string
+    alt: string
+  } | null>(null)
+  const touchStartX = useRef<number | null>(null)
+
+  useEffect(() => {
+    if (!lightbox) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setLightbox(null)
+      if (event.key === 'ArrowLeft') {
+        setLightbox((current) =>
+          current
+            ? { ...current, index: (current.index - 1 + current.photos.length) % current.photos.length }
+            : null,
+        )
+      }
+      if (event.key === 'ArrowRight') {
+        setLightbox((current) =>
+          current
+            ? { ...current, index: (current.index + 1) % current.photos.length }
+            : null,
+        )
+      }
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [lightbox])
+
+  const changeLightboxPhoto = (direction: number) => {
+    setLightbox((current) =>
+      current
+        ? { ...current, index: (current.index + direction + current.photos.length) % current.photos.length }
+        : null,
+    )
+  }
 
   return (
     <section id="rooms" className="bg-secondary py-24 md:py-32">
@@ -110,21 +157,34 @@ export function Rooms() {
                 className="group flex flex-col overflow-hidden rounded-2xl bg-card shadow-sm"
               >
                 <div className="relative aspect-[16/11] overflow-hidden bg-wood-dark">
-                  <Image
-                    src={photos[activePhoto]}
-                    alt={room.alt}
-                    fill
-                    unoptimized
-                    sizes="(min-width: 1024px) 46vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightbox({ photos, index: activePhoto, title: room.title, alt: room.alt })
+                    }
+                    aria-label={`Відкрити фотогалерею: ${room.title}`}
+                    className="absolute inset-0 z-0 cursor-zoom-in"
+                  >
+                    <Image
+                      src={photos[activePhoto]}
+                      alt={room.alt}
+                      fill
+                      unoptimized
+                      sizes="(min-width: 1024px) 46vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                    />
+                  </button>
+                  <span className="absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
+                    <Maximize2 className="size-3.5" aria-hidden="true" />
+                    Переглянути фото
+                  </span>
                   {photos.length > 1 ? (
                     <>
                       <button
                         type="button"
                         onClick={() => changePhoto(-1)}
                         aria-label="Попереднє фото"
-                        className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+                        className="absolute left-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
                       >
                         <ChevronLeft className="size-5" aria-hidden="true" />
                       </button>
@@ -132,7 +192,7 @@ export function Rooms() {
                         type="button"
                         onClick={() => changePhoto(1)}
                         aria-label="Наступне фото"
-                        className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+                        className="absolute right-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
                       >
                         <ChevronRight className="size-5" aria-hidden="true" />
                       </button>
@@ -186,6 +246,74 @@ export function Rooms() {
             )
           })}
         </ul>
+
+        {lightbox ? (
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Фотогалерея: ${lightbox.title}`}
+            onTouchStart={(event) => {
+              touchStartX.current = event.changedTouches[0]?.clientX ?? null
+            }}
+            onTouchEnd={(event) => {
+              const startX = touchStartX.current
+              const endX = event.changedTouches[0]?.clientX
+              touchStartX.current = null
+              if (startX === null || endX === undefined) return
+              const delta = endX - startX
+              if (Math.abs(delta) > 45) changeLightboxPhoto(delta > 0 ? -1 : 1)
+            }}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setLightbox(null)
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setLightbox(null)}
+              aria-label="Закрити фотогалерею"
+              className="absolute right-4 top-4 z-20 flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+            >
+              <X className="size-6" aria-hidden="true" />
+            </button>
+            <div className="relative h-[78vh] w-full max-w-6xl">
+              <Image
+                src={lightbox.photos[lightbox.index]}
+                alt={lightbox.alt}
+                fill
+                unoptimized
+                priority
+                sizes="100vw"
+                className="object-contain"
+              />
+            </div>
+            {lightbox.photos.length > 1 ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => changeLightboxPhoto(-1)}
+                  aria-label="Попереднє фото"
+                  className="absolute left-2 top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 sm:left-6"
+                >
+                  <ChevronLeft className="size-6" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => changeLightboxPhoto(1)}
+                  aria-label="Наступне фото"
+                  className="absolute right-2 top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6"
+                >
+                  <ChevronRight className="size-6" aria-hidden="true" />
+                </button>
+              </>
+            ) : null}
+            <div className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full bg-black/60 px-4 py-2 text-center text-sm text-white backdrop-blur-sm">
+              <span className="font-medium">{lightbox.title}</span>
+              <span className="mx-2 text-white/50">·</span>
+              <span className="tabular-nums">{lightbox.index + 1} / {lightbox.photos.length}</span>
+            </div>
+          </div>
+        ) : null}
 
         <div className="mt-10 rounded-2xl border border-border bg-card p-6 md:p-8">
           <div className="flex items-center gap-2.5 text-forest">
