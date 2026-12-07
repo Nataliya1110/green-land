@@ -1,5 +1,8 @@
 import type { SiteContent } from './i18n'
 
+export const siteUrl = 'https://green-land-gamma.vercel.app'
+export const shareImage = '/media/hero-bukovel.png'
+
 export const links = {
   instagram: 'https://www.instagram.com/green_land_bukovel',
   instagramDirect: 'https://ig.me/m/green_land_bukovel',
