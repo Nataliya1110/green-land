@@ -11,7 +11,7 @@ export function SiteFooter() {
   const navHref = (href: string) => {
     const prefix = locale === 'uk' ? '' : `/${locale}`
     if (href === '/routes') return `${prefix}/routes` || '/routes'
-    if (href.startsWith('#') && pathname.endsWith('/routes')) return `${prefix}${href}`
+    if (href.startsWith('#') && pathname.endsWith('/routes')) return prefix ? `${prefix}${href}` : `/${href}`
     if (href.startsWith('#') && pathname !== '/' && !/^\/(en|ro|md|pl)$/.test(pathname)) return `/${href}`
     return href
   }
