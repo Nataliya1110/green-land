@@ -81,11 +81,6 @@ export function AnalyticsConsent() {
     setOpen(false)
     if (value === 'granted') {
       enableAnalytics()
-      window.gtag?.('event', 'page_view', {
-        page_path: window.location.pathname,
-        page_location: window.location.href,
-        page_title: document.title,
-      })
     } else {
       window.gtag?.('consent', 'update', {
         analytics_storage: 'denied',
