@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { Locale } from '@/lib/i18n'
+import { routePageTranslations } from '@/lib/routes-i18n'
 import { MapPin, Clock, Mountain, Footprints, Car, Lightbulb } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
@@ -7,7 +8,7 @@ import { BookingModal } from '@/components/booking-modal'
 import { SectionHeading } from '@/components/section-heading'
 
 export const metadata: Metadata = {
-  title: 'Маршрути та цікаві місця поблизу Шале Green Land',
+  title: '{copy?.title ?? 'Маршрути та цікаві місця поблизу Шале Green Land'}',
   description: 'Ідеї для відпочинку, прогулянок і подорожей поблизу шале GREEN LAND у Поляниці та Буковелі.',
 }
 
@@ -58,32 +59,45 @@ const reminders = [
 ]
 
 export default function NearbyRoutesPage({ locale = 'uk' }: { locale?: Locale }) {
+  const copy = locale === 'uk' ? null : routePageTranslations[locale]
+  const displayGroups = copy
+    ? copy.groups.map((group, index) => ({
+        number: groups[index].number,
+        startIndex: groups[index].startIndex,
+        title: group.title,
+        items: group.items.map((item) => [item.title, item.distance, item.description] as [string, string, string]),
+      }))
+    : groups
+  const displayReminders = copy
+    ? copy.reminders.map((item) => [item.title, item.text] as [string, string])
+    : reminders
+
   return (
     <>
       <SiteHeader />
       <main className="min-h-screen bg-background pb-16 pt-36 md:pt-44">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="max-w-4xl">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-wood">GREEN LAND · ПОЛЯНИЦЯ · БУКОВЕЛЬ</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-wood">{copy?.eyebrow ?? 'GREEN LAND · ПОЛЯНИЦЯ · БУКОВЕЛЬ'}</p>
             <h1 className="font-serif text-4xl font-medium leading-tight text-wood-dark md:text-6xl">
               Маршрути та цікаві місця поблизу Шале Green Land
             </h1>
             <p className="mt-7 text-lg leading-relaxed text-muted-foreground">
-              Буковель давно переріс статус просто «місця, де люди добровільно падають у сніг за великі гроші». Це живий, пульсуючий простір серед Карпат, де кожен знайде свій ритм: від шаленого драйву на висоті понад тисячу метрів до медитативного спокою в гарячому чані, де ти почуваєшся головним інгредієнтом карпатського супу.
+              {copy?.intro ?? 'Буковель давно переріс статус просто «місця, де люди добровільно падають у сніг за великі гроші». Це живий, пульсуючий простір серед Карпат, де кожен знайде свій ритм: від шаленого драйву на висоті понад тисячу метрів до медитативного спокою в гарячому чані, де ти почуваєшся головним інгредієнтом карпатського супу.'}
             </p>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              Ось добірка ідей, як перетворити поїздку сюди на справжню пригоду (і не збожеволіти від свіжого повітря). З <strong className="text-foreground">Шале Green Land</strong> (вулиця Росиш, 648 В, Поляниця) до більшості локацій рукою подати, тож обирай настрій дня і вперед!
+              {copy ? copy.intro2 : <>Ось добірка ідей, як перетворити поїздку сюди на справжню пригоду (і не збожеволіти від свіжого повітря). З <strong className="text-foreground">Шале Green Land</strong> (вулиця Росиш, 648 В, Поляниця) до більшості локацій рукою подати, тож обирай настрій дня і вперед!</>}
             </p>
           </div>
 
           <div className="mt-14 flex flex-wrap gap-3 text-sm text-wood-dark">
-            <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2"><MapPin className="size-4 text-wood" /> Старт: Шале Green Land</span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2"><Car className="size-4 text-wood" /> Автомобільні маршрути</span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2"><Footprints className="size-4 text-wood" /> Піші прогулянки</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2"><MapPin className="size-4 text-wood" /> {copy?.start ?? 'Старт: Шале Green Land'}</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2"><Car className="size-4 text-wood" /> {copy?.car ?? 'Автомобільні маршрути'}</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2"><Footprints className="size-4 text-wood" /> {copy?.walk ?? 'Піші прогулянки'}</span>
           </div>
 
           <div className="mt-16 space-y-20">
-            {groups.map((group) => (
+            {displayGroups.map((group) => (
               <section key={group.number} aria-labelledby={`group-${group.number}`}>
                 <div className="mb-8 flex items-start gap-5">
                   <span className="font-serif text-4xl text-wood/60">{group.number}</span>
@@ -110,16 +124,16 @@ export default function NearbyRoutesPage({ locale = 'uk' }: { locale?: Locale })
           </div>
 
           <aside className="mt-20 rounded-3xl bg-wood-dark p-7 text-snow md:p-10">
-            <h2 className="font-serif text-3xl font-medium md:text-4xl">Важливо перед поїздкою</h2>
+            <h2 className="font-serif text-3xl font-medium md:text-4xl">{copy?.important ?? 'Важливо перед поїздкою'}</h2>
             <p className="mt-4 leading-relaxed text-snow/75">
-              Відстані та час у дорозі вказані орієнтовно для поїздки автомобілем від Шале Green Land, вул. Росиш, 648 В, Поляниця, і можуть змінюватися через стан гірських доріг, сезон, погоду та завантаженість трас.
+              {copy?.importantText ?? 'Відстані та час у дорозі вказані орієнтовно для поїздки автомобілем від Шале Green Land, вул. Росиш, 648 В, Поляниця, і можуть змінюватися через стан гірських доріг, сезон, погоду та завантаженість трас.'}
             </p>
           </aside>
 
           <section className="mt-20">
-            <SectionHeading eyebrow="Поради гостям" title="Дружні нагадування перед стартом із Шале Green Land" />
+            <SectionHeading eyebrow={copy?.tipsEyebrow ?? 'Поради гостям'} title={copy?.tipsTitle ?? 'Дружні нагадування перед стартом із Шале Green Land'} />
             <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {reminders.map(([title, text]) => (
+              {displayReminders.map(([title, text]) => (
                 <article key={title} className="rounded-2xl border border-border bg-card p-6">
                   <Lightbulb className="mb-4 size-6 text-wood" aria-hidden="true" />
                   <h3 className="font-serif text-xl font-semibold text-wood-dark">{title}</h3>
@@ -131,9 +145,9 @@ export default function NearbyRoutesPage({ locale = 'uk' }: { locale?: Locale })
 
           <div className="mt-20 rounded-3xl bg-forest px-7 py-10 text-center text-snow md:px-12">
             <Mountain className="mx-auto mb-4 size-8 text-[#a8cc5c]" aria-hidden="true" />
-            <h2 className="font-serif text-3xl font-medium md:text-4xl">Плануй свою карпатську пригоду</h2>
-            <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-snow/80">Після насиченого дня на маршрутах повертайся до затишку, тепла дерева та відпочинку в GREEN LAND.</p>
-            <a href={locale === "uk" ? "/#rooms" : `/${locale}#rooms`} className="mt-7 inline-flex rounded-full bg-snow px-7 py-3 font-semibold text-wood-dark transition-colors hover:bg-[#e7dccb]">Обрати проживання</a>
+            <h2 className="font-serif text-3xl font-medium md:text-4xl">{copy?.ctaTitle ?? 'Плануй свою карпатську пригоду'}</h2>
+            <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-snow/80">{copy?.ctaText ?? 'Після насиченого дня на маршрутах повертайся до затишку, тепла дерева та відпочинку в GREEN LAND.'}</p>
+            <a href={locale === "uk" ? "/#rooms" : `/${locale}#rooms`} className="mt-7 inline-flex rounded-full bg-snow px-7 py-3 font-semibold text-wood-dark transition-colors hover:bg-[#e7dccb]">{copy?.ctaButton ?? 'Обрати проживання'}</a>
           </div>
         </div>
       </main>
