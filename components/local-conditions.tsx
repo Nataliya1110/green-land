@@ -39,9 +39,7 @@ export function LocalConditions() {
     }
   }, [])
 
-  const isLiveReady = time !== null && weather.temperature !== null
-
-  if (!isLiveReady) {
+  if (time === null) {
     return (
       <div className="flex items-center gap-1.5 text-xs font-medium text-snow/90">
         <MapPin className="size-3.5 shrink-0 text-[#a8cc5c]" aria-hidden="true" />
