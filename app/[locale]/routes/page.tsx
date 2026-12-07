@@ -2,8 +2,7 @@ import type { Metadata } from 'next'
 import NearbyRoutesPage from '../../routes/page'
 import { locales, type Locale } from '@/lib/i18n'
 import { notFound } from 'next/navigation'
-
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://green-land.ai.studio').replace(/\/$/, '')
+import { siteUrl, shareImage } from '@/lib/site'
 const languagePaths = { uk: '/routes', en: '/en/routes', ro: '/ro/routes', 'ro-MD': '/md/routes', pl: '/pl/routes', 'x-default': '/routes' }
 const routeMeta: Record<Locale, { title: string; description: string }> = {
   uk: { title: 'Маршрути та цікаві місця поблизу Шале Green Land', description: 'Ідеї для відпочинку, прогулянок і подорожей поблизу шале GREEN LAND у Поляниці та Буковелі.' },
@@ -29,7 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       canonical: `/${code}/routes`,
       languages: Object.fromEntries(Object.entries(languagePaths).map(([key, path]) => [key, `${siteUrl}${path}`])),
     },
-    openGraph: { type: 'website', siteName: 'GREEN LAND', title: meta.title, description: meta.description, url: `${siteUrl}/${code}/routes` },
+    openGraph: { type: 'website', siteName: 'GREEN LAND', title: meta.title, description: meta.description, url: `${siteUrl}/${code}/routes`, images: [{ url: shareImage, alt: 'GREEN LAND chalet and the Carpathian mountains' }] },
+    twitter: { card: 'summary_large_image', title: meta.title, description: meta.description, images: [shareImage] },
   }
 }
 
