@@ -12,6 +12,7 @@ export type BookingFormatId =
 interface BookingModalState {
   isOpen: boolean
   presetFormat: BookingFormatId
+  prefill: { dates?: string; guests?: string } | null
 }
 
 interface BookingStore {
@@ -23,6 +24,7 @@ const STORE_SYMBOL = Symbol.for('greenland.booking.modal.v1')
 const SERVER_SNAPSHOT: BookingModalState = {
   isOpen: false,
   presetFormat: 'apartments-1-2',
+  prefill: null,
 }
 
 function getStore(): BookingStore {
@@ -32,6 +34,7 @@ function getStore(): BookingStore {
       state: {
         isOpen: false,
         presetFormat: 'apartments-1-2',
+        prefill: null,
       },
       listeners: new Set(),
     }
@@ -55,11 +58,12 @@ function getServerSnapshot(): BookingModalState {
   return SERVER_SNAPSHOT
 }
 
-export function openBookingModal(presetFormat?: BookingFormatId) {
+export function openBookingModal(presetFormat?: BookingFormatId, prefill?: { dates?: string; guests?: string }) {
   const store = getStore()
   store.state = {
     isOpen: true,
     presetFormat: presetFormat ?? store.state.presetFormat,
+    prefill: prefill ?? null,
   }
   store.listeners.forEach((listener) => listener())
 }
