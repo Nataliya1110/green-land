@@ -1,3 +1,5 @@
+'use client'
+
 import { ArrowUpRight, Footprints, MapPin, Mountain, Pill, ShoppingBasket, TrainFront, Waves } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { SectionHeading } from './section-heading'
