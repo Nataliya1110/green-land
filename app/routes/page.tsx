@@ -6,10 +6,37 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { BookingModal } from '@/components/booking-modal'
 import { SectionHeading } from '@/components/section-heading'
+import { siteUrl, shareImage } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Маршрути та цікаві місця поблизу Шале Green Land',
   description: 'Ідеї для відпочинку, прогулянок і подорожей поблизу шале GREEN LAND у Поляниці та Буковелі.',
+  alternates: {
+    canonical: '/routes',
+    languages: {
+      uk: `${siteUrl}/routes`,
+      en: `${siteUrl}/en/routes`,
+      ro: `${siteUrl}/ro/routes`,
+      'ro-MD': `${siteUrl}/md/routes`,
+      pl: `${siteUrl}/pl/routes`,
+      'x-default': `${siteUrl}/routes`,
+    },
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'uk_UA',
+    siteName: 'GREEN LAND',
+    title: 'Маршрути та цікаві місця поблизу Шале Green Land',
+    description: 'Ідеї для відпочинку, прогулянок і подорожей поблизу шале GREEN LAND у Поляниці та Буковелі.',
+    url: `${siteUrl}/routes`,
+    images: [{ url: shareImage, alt: 'GREEN LAND — сімейне шале у Карпатах' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Маршрути та цікаві місця поблизу Шале Green Land',
+    description: 'Ідеї для відпочинку, прогулянок і подорожей поблизу шале GREEN LAND у Поляниці та Буковелі.',
+    images: [shareImage],
+  },
 }
 
 const groups = [
