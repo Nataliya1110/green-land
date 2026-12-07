@@ -16,8 +16,11 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://green-land-gamma.vercel.app'),
-  alternates: { canonical: '/' },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://green-land.ai.studio'),
+  alternates: {
+    canonical: '/',
+    languages: { uk: '/', en: '/en', ro: '/ro', 'ro-MD': '/md', pl: '/pl', 'x-default': '/' },
+  },
   openGraph: {
     type: 'website',
     locale: 'uk_UA',
