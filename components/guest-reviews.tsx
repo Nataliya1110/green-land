@@ -1,6 +1,6 @@
 'use client'
 
-import { ExternalLink, Star } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { SectionHeading } from './section-heading'
 
@@ -105,11 +105,6 @@ export function GuestReviews() {
           <div className="flex shrink-0 items-center gap-4 rounded-2xl border border-[#d9cbb6] bg-[#fbf8f2] px-6 py-4">
             <div className="text-4xl font-semibold tracking-tight text-wood-dark">9.8</div>
             <div>
-              <div className="flex gap-0.5 text-[#b9823e]" aria-label="9.8 out of 10">
-                {Array.from({ length: 5 }, (_, index) => (
-                  <Star key={index} className="size-4 fill-current" aria-hidden="true" />
-                ))}
-              </div>
               <p className="mt-1 max-w-36 text-xs leading-relaxed text-muted-foreground">{content.rating}</p>
             </div>
           </div>
@@ -121,11 +116,6 @@ export function GuestReviews() {
               key={review.author}
               className="flex min-h-56 flex-col rounded-2xl border border-[#e0d6c8] bg-[#fbf8f2] p-6 shadow-sm"
             >
-              <div className="flex gap-1 text-[#b9823e]" aria-hidden="true">
-                {Array.from({ length: 5 }, (_, index) => (
-                  <Star key={index} className="size-3.5 fill-current" />
-                ))}
-              </div>
               <blockquote className="mt-4 flex-1 font-serif text-lg leading-relaxed text-wood-dark">
                 “{review.quote}”
               </blockquote>
