@@ -47,6 +47,7 @@ export interface SiteContent {
     location: string
     contacts: string
     routes: string
+    giftCertificates: string
   }
   header: {
     mainNavAria: string
@@ -207,6 +208,7 @@ export const translations: Record<Locale, SiteContent> = {
       location: 'Як дістатись',
       contacts: 'Контакти',
       routes: 'Маршрути',
+      giftCertificates: 'Подарункові сертифікати',
     },
     header: {
       mainNavAria: 'Головна навігація',
@@ -428,6 +430,7 @@ export const translations: Record<Locale, SiteContent> = {
       location: 'Location',
       contacts: 'Contacts',
       routes: 'Nearby routes',
+      giftCertificates: 'Gift certificates',
     },
     header: {
       mainNavAria: 'Main navigation',
@@ -649,6 +652,8 @@ export const translations: Record<Locale, SiteContent> = {
       location: 'Locație',
       contacts: 'Contacte',
       routes: 'Trasee în apropiere',
+      giftCertificates: 'Certificate cadou',
+      giftCertificates: 'Certificate cadou',
     },
     header: {
       mainNavAria: 'Navigare principală',
@@ -1091,6 +1096,7 @@ export const translations: Record<Locale, SiteContent> = {
       location: 'Dojazd',
       contacts: 'Kontakt',
       routes: 'Trasy w okolicy',
+      giftCertificates: 'Vouchery prezentowe',
     },
     header: {
       mainNavAria: 'Nawigacja główna',
