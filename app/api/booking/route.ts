@@ -77,11 +77,18 @@ export async function POST(request: Request) {
   const dates = cleanText(body.dates, 160) || 'Не вказано'
   const guests = cleanText(body.guests, 80) || 'Не вказано'
 
-  if (!name || !contact) {
+  const isGiftCertificate = cleanText(body.requestType, 40) === 'gift_certificate'
+  const recipientName = cleanText(body.recipientName, 120)
+
+  if (!name || !contact || (isGiftCertificate && !recipientName)) {
     // Log only presence flags; never log submitted personal data.
-    console.warn('Booking request rejected: required fields missing', { hasName: Boolean(name), hasContact: Boolean(contact) })
+    console.warn('Booking request rejected: required fields missing', {
+      hasName: Boolean(name),
+      hasContact: Boolean(contact),
+      hasRecipient: !isGiftCertificate || Boolean(recipientName),
+    })
     return NextResponse.json(
-      { ok: false, error: 'Будь ласка, вкажіть ім’я та контакт для зв’язку.' },
+      { ok: false, error: 'Будь ласка, заповніть ім’я, контакт та ім’я отримувача сертифіката.' },
       { status: 400 },
     )
   }
@@ -97,9 +104,7 @@ export async function POST(request: Request) {
     )
   }
 
-  const isGiftCertificate = cleanText(body.requestType, 40) === 'gift_certificate'
   const certificateType = cleanText(body.certificateType, 140) || format
-  const recipientName = cleanText(body.recipientName, 120) || 'Не вказано'
   const amount = cleanText(body.amount, 100) || 'Узгодити з менеджером'
   const greeting = cleanText(body.greeting, 600) || 'Не вказано'
 
