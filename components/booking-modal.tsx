@@ -7,6 +7,7 @@ import { conversionContent } from '@/lib/i18n-conversion'
 import { contacts, links } from '@/lib/site'
 import { bookingAdditionalServices, type AdditionalServiceId } from '@/lib/booking-services'
 import { useLanguage } from './language-provider'
+import { trackBookingSuccess } from '@/lib/analytics'
 
 
 const dateLocales: Record<string, string> = {
@@ -153,6 +154,7 @@ export function BookingModal() {
         )
         return
       }
+      trackBookingSuccess(format, locale)
       setSubmitted(true)
     } catch {
       setError(copy.submitError)

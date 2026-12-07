@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import { LanguageProvider } from '@/components/language-provider'
 import { siteUrl, shareImage } from '@/lib/site'
 import { structuredData } from '@/lib/structured-data'
+import { AnalyticsConsent } from '@/components/analytics-consent'
 import './globals.css'
 
 const cormorant = Cormorant_Garamond({
@@ -72,6 +73,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
         <LanguageProvider>
           {children}
+          <AnalyticsConsent />
         </LanguageProvider>
       </body>
     </html>
