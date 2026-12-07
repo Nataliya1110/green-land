@@ -5,6 +5,7 @@ import { Check, ExternalLink, Phone, Send, X } from 'lucide-react'
 import { closeBookingModal, useBookingModal, type BookingFormatId } from '@/lib/booking'
 import { conversionContent } from '@/lib/i18n-conversion'
 import { contacts, links } from '@/lib/site'
+import { bookingAdditionalServices, type AdditionalServiceId } from '@/lib/booking-services'
 import { useLanguage } from './language-provider'
 
 
@@ -48,6 +49,14 @@ function formatBookingDate(value: string, locale: string) {
   }).format(new Date(Date.UTC(year, month - 1, day)))
 }
 
+const additionalServicesCopy: Record<string, { title: string; note: string; labels: Record<AdditionalServiceId, string> }> = {
+  uk: { title: 'Додаткові послуги', note: 'Послуги є запитом на погодження з менеджером і не підтверджуються автоматично.', labels: { transfer: 'Трансфер', early_checkin: 'Ранній заїзд', late_checkout: 'Пізній виїзд', room_decoration: 'Прикрашання номера', welcome_dinner: 'Вечеря до приїзду', special_menu: 'Спеціальне меню' } },
+  en: { title: 'Additional services', note: 'Services are requests for manager approval and are not confirmed automatically.', labels: { transfer: 'Transfer', early_checkin: 'Early check-in', late_checkout: 'Late check-out', room_decoration: 'Room decoration', welcome_dinner: 'Dinner on arrival', special_menu: 'Special menu' } },
+  ro: { title: 'Servicii suplimentare', note: 'Serviciile sunt solicitări care necesită confirmarea managerului.', labels: { transfer: 'Transfer', early_checkin: 'Check-in devreme', late_checkout: 'Check-out târziu', room_decoration: 'Decorarea camerei', welcome_dinner: 'Cină la sosire', special_menu: 'Meniu special' } },
+  md: { title: 'Servicii suplimentare', note: 'Serviciile sunt solicitări care necesită confirmarea managerului.', labels: { transfer: 'Transfer', early_checkin: 'Check-in devreme', late_checkout: 'Check-out târziu', room_decoration: 'Decorarea camerei', welcome_dinner: 'Cină la sosire', special_menu: 'Meniu special' } },
+  pl: { title: 'Usługi dodatkowe', note: 'Usługi wymagają uzgodnienia z managerem i nie są potwierdzane automatycznie.', labels: { transfer: 'Transfer', early_checkin: 'Wcześniejsze zameldowanie', late_checkout: 'Późniejsze wymeldowanie', room_decoration: 'Dekoracja pokoju', welcome_dinner: 'Kolacja na przyjazd', special_menu: 'Menu specjalne' } },
+}
+
 const formatOrder: BookingFormatId[] = [
   'apartments-1-2',
   'rooms-1-4',
@@ -69,6 +78,7 @@ export function BookingModal() {
   const today = localDateValue()
   const nights = checkIn && checkOut ? countNights(checkIn, checkOut) : 0
   const [guests, setGuests] = useState('')
+  const [additionalServices, setAdditionalServices] = useState<AdditionalServiceId[]>([])
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -130,6 +140,7 @@ export function BookingModal() {
           formatLabel: copy.formats[format],
           dates,
           guests: guests.trim(),
+          additionalServices,
           locale,
         }),
       })
@@ -325,6 +336,38 @@ export function BookingModal() {
                 className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-forest"
               />
             </div>
+
+            {bookingAdditionalServices.some((service) => service.enabled) ? (
+              <fieldset className="rounded-2xl border border-border bg-secondary/30 p-4">
+                <legend className="px-1 text-xs font-semibold uppercase tracking-wider text-wood-dark">
+                  {additionalServicesCopy[locale]?.title ?? additionalServicesCopy.uk.title}
+                </legend>
+                <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                  {bookingAdditionalServices.filter((service) => service.enabled).map((service) => {
+                    const selected = additionalServices.includes(service.id)
+                    const labels = additionalServicesCopy[locale]?.labels ?? additionalServicesCopy.uk.labels
+                    return (
+                      <label key={service.id} className="flex cursor-pointer items-center gap-2.5 text-sm text-foreground">
+                        <input
+                          type="checkbox"
+                          checked={selected}
+                          onChange={(event) => setAdditionalServices((current) =>
+                            event.target.checked
+                              ? [...current, service.id]
+                              : current.filter((id) => id !== service.id),
+                          )}
+                          className="size-4 accent-forest"
+                        />
+                        <span>{labels[service.id]}</span>
+                      </label>
+                    )
+                  })}
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                  {additionalServicesCopy[locale]?.note ?? additionalServicesCopy.uk.note}
+                </p>
+              </fieldset>
+            ) : null}
 
             {error ? <p className="text-sm font-medium text-destructive">{error}</p> : null}
 
