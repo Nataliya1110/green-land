@@ -8,6 +8,7 @@ import { SectionHeading } from './section-heading'
 export function Location() {
   const { locale, t } = useLanguage()
   const mapLang = locale === 'md' ? 'ro' : locale
+  const territoryLabel = ({ uk: 'Оглянути територію', en: 'Explore the grounds', ro: 'Descoperiți proprietatea', md: 'Descoperiți proprietatea', pl: 'Poznaj teren' } as const)[locale]
   const mapSrc = `https://www.google.com/maps?q=48.344518,24.4319733&z=15&hl=${mapLang}&output=embed`
 
   return (
@@ -49,6 +50,13 @@ export function Location() {
                 <span>{contacts.email}</span>
               </a>
             </div>
+            <a
+              href="#territory"
+              className="mt-2 flex items-center justify-center gap-2 rounded-full border border-forest py-3.5 font-medium text-forest transition-colors hover:bg-forest/5"
+            >
+              <MapPin className="size-4" aria-hidden="true" />
+              {territoryLabel}
+            </a>
             <a
               href={links.maps}
               target="_blank"
