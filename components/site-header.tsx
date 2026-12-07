@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Leaf, Menu, Phone, X } from 'lucide-react'
 import { openBookingModal, useBookingModal } from '@/lib/booking'
 import { contacts, nav } from '@/lib/site'
@@ -12,6 +13,8 @@ import { LocalConditions } from './local-conditions'
 
 export function SiteHeader() {
   const { t } = useLanguage()
+  const pathname = usePathname()
+  const navHref = (href: string) => href.startsWith('#') && pathname !== '/' ? `/${href}` : href
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [showMobileBooking, setShowMobileBooking] = useState(false)
@@ -65,7 +68,7 @@ export function SiteHeader() {
           <ul className="flex items-center gap-6 text-sm text-snow/85">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="transition-colors hover:text-snow">
+                <a href={navHref(item.href)} className="transition-colors hover:text-snow">
                   {t.nav[item.key]}
                 </a>
               </li>
@@ -99,7 +102,7 @@ export function SiteHeader() {
           <ul className="flex flex-col px-5 py-4 text-snow">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="block py-3 text-lg" onClick={() => setOpen(false)}>
+                <a href={navHref(item.href)} className="block py-3 text-lg" onClick={() => setOpen(false)}>
                   {t.nav[item.key]}
                 </a>
               </li>

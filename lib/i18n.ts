@@ -46,6 +46,7 @@ export interface SiteContent {
     faq: string
     location: string
     contacts: string
+    routes: string
   }
   header: {
     mainNavAria: string
@@ -205,6 +206,7 @@ export const translations: Record<Locale, SiteContent> = {
       faq: 'Запитання',
       location: 'Як дістатись',
       contacts: 'Контакти',
+      routes: 'Маршрути',
     },
     header: {
       mainNavAria: 'Головна навігація',
@@ -425,6 +427,7 @@ export const translations: Record<Locale, SiteContent> = {
       faq: 'FAQ',
       location: 'Location',
       contacts: 'Contacts',
+      routes: 'Nearby routes',
     },
     header: {
       mainNavAria: 'Main navigation',
@@ -645,6 +648,7 @@ export const translations: Record<Locale, SiteContent> = {
       faq: 'Întrebări',
       location: 'Locație',
       contacts: 'Contacte',
+      routes: 'Trasee în apropiere',
     },
     header: {
       mainNavAria: 'Navigare principală',
@@ -865,6 +869,7 @@ export const translations: Record<Locale, SiteContent> = {
       faq: 'Întrebări',
       location: 'Cum ajungeți',
       contacts: 'Contacte',
+      routes: 'Trasee în apropiere',
     },
     header: {
       mainNavAria: 'Navigare principală',
@@ -1085,6 +1090,7 @@ export const translations: Record<Locale, SiteContent> = {
       faq: 'Pytania',
       location: 'Dojazd',
       contacts: 'Kontakt',
+      routes: 'Trasy w okolicy',
     },
     header: {
       mainNavAria: 'Nawigacja główna',
