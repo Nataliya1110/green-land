@@ -304,7 +304,7 @@ export function BookingModal() {
               </div>
               {nights > 0 ? (
                 <p className="mt-2 text-xs font-medium text-forest" aria-live="polite">
-                  {nights} {copy.fields.nightsLabel}
+                  {copy.fields.nightsLabel}: {nights}
                 </p>
               ) : null}
             </div>
