@@ -64,6 +64,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="uk" className={`${cormorant.variable} ${manrope.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+        <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
+      </head>
       <body className="antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
         <LanguageProvider>
