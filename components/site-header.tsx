@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Leaf, Menu, Phone, X } from 'lucide-react'
-import { openBookingModal } from '@/lib/booking'
+import { openBookingModal, useBookingModal } from '@/lib/booking'
 import { contacts, nav } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/components/language-provider'
@@ -13,9 +13,14 @@ export function SiteHeader() {
   const { t } = useLanguage()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [showMobileBooking, setShowMobileBooking] = useState(false)
+  const { isOpen: bookingModalOpen } = useBookingModal()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40)
+      setShowMobileBooking(window.scrollY > 180)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -115,6 +120,20 @@ export function SiteHeader() {
             </li>
           </ul>
         </nav>
+      )}
+
+      {showMobileBooking && !open && !bookingModalOpen && (
+        <div className="mobile-booking-bar fixed inset-x-0 bottom-0 z-40 border-t border-snow/15 bg-wood-dark/95 px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(0,0,0,0.18)] backdrop-blur-md lg:hidden">
+          <div className="mx-auto max-w-7xl">
+            <button
+              type="button"
+              onClick={() => openBookingModal()}
+              className="flex min-h-12 w-full items-center justify-center rounded-full bg-snow px-6 py-3 text-sm font-semibold tracking-wide text-wood-dark transition-colors hover:bg-[#e7dccb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8cc5c]"
+            >
+              {t.rooms.promoCta}
+            </button>
+          </div>
+        </div>
       )}
     </header>
   )
