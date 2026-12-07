@@ -15,14 +15,17 @@ import type { WeatherCondition } from '@/app/api/weather/route'
 import { useLanguage } from './language-provider'
 
 const OPEN_METEO_FALLBACK =
-  'https://api.open-meteo.com/v1/forecast?latitude=48.344518&longitude=24.431973&current=temperature_2m,apparent_temperature,weather_code&timezone=Europe%2FKyiv'
+  'https://api.open-meteo.com/v1/forecast?latitude=48.344518&longitude=24.431973&current=temperature_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=Europe%2FKyiv'
 
 const WEATHER_REFRESH_MS = 5 * 60 * 1000
+
+export interface ForecastDay { date: string; condition: WeatherCondition; high: number | null; low: number | null }
 
 export interface WeatherState {
   temperature: number | null
   feelsLike: number | null
   condition: WeatherCondition
+  forecast: ForecastDay[]
 }
 
 function mapWmoCondition(code: number): WeatherCondition {
@@ -68,6 +71,7 @@ export function usePolianytsiaWeather() {
     temperature: null,
     feelsLike: null,
     condition: 'unknown',
+    forecast: [],
   })
 
   const fetchWeather = useCallback(async () => {
@@ -80,6 +84,7 @@ export function usePolianytsiaWeather() {
             temperature: data.temperature,
             feelsLike: typeof data.feelsLike === 'number' ? data.feelsLike : null,
             condition: typeof data.condition === 'string' ? (data.condition as WeatherCondition) : 'unknown',
+            forecast: Array.isArray(data.forecast) ? data.forecast : [],
           })
           return
         }
@@ -104,6 +109,7 @@ export function usePolianytsiaWeather() {
                 ? fallbackData.current.apparent_temperature
                 : null,
             condition: code !== null ? mapWmoCondition(code) : 'unknown',
+            forecast: Array.isArray(fallbackData?.daily?.time) ? fallbackData.daily.time.map((date: string, index: number) => ({ date, condition: mapWmoCondition(fallbackData.daily.weather_code?.[index] ?? -1), high: fallbackData.daily.temperature_2m_max?.[index] ?? null, low: fallbackData.daily.temperature_2m_min?.[index] ?? null })) : [],
           })
         }
       }
@@ -135,10 +141,6 @@ export function WeatherWidget({ weather: providedWeather }: { weather?: WeatherS
   const localWeather = usePolianytsiaWeather()
   const weather = providedWeather ?? localWeather
 
-  if (weather.temperature === null) {
-    return null
-  }
-
   const conditionLabel = t.topBar.conditions[weather.condition]
   const tooltip =
     weather.feelsLike !== null
@@ -154,11 +156,25 @@ export function WeatherWidget({ weather: providedWeather }: { weather?: WeatherS
       <WeatherIcon condition={weather.condition} />
       <span className="text-snow/75">{t.topBar.locationName}</span>
       <strong className="font-semibold tabular-nums text-snow">
-        {formatTemp(weather.temperature)}
+        {weather.temperature === null ? '—°C' : formatTemp(weather.temperature)}
       </strong>
       {weather.condition !== 'unknown' && (
         <span className="hidden text-snow/65 sm:inline">· {conditionLabel}</span>
       )}
+      <details className="relative ml-1">
+        <summary className="cursor-pointer list-none rounded px-1.5 py-0.5 text-[11px] font-medium text-[#c8e49a] hover:bg-snow/10 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#a8cc5c]">
+          {t.topBar.forecastLabel}
+        </summary>
+        <div className="absolute right-0 top-full z-[70] mt-2 w-52 rounded-lg border border-snow/15 bg-[#243128] p-3 text-snow shadow-xl">
+          <p className="mb-2 text-xs font-semibold">{t.topBar.forecastTitle}</p>
+          {weather.forecast.length ? weather.forecast.map((day) => (
+            <div key={day.date} className="flex items-center justify-between gap-2 border-t border-snow/10 py-2 text-xs">
+              <span className="min-w-0">{new Intl.DateTimeFormat(t.topBar.forecastLocale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Kyiv' }).format(new Date(day.date + 'T12:00:00'))}</span>
+              <span className="flex items-center gap-1"><WeatherIcon condition={day.condition} /><span className="tabular-nums">{day.high === null ? '—' : formatTemp(day.high)} / {day.low === null ? '—' : formatTemp(day.low)}</span></span>
+            </div>
+          )) : <p className="text-xs text-snow/65">{t.topBar.forecastUnavailable}</p>}
+        </div>
+      </details>
     </div>
   )
 }
