@@ -4,6 +4,7 @@ import { About } from '@/components/about'
 import { Rooms } from '@/components/rooms'
 import { Retreats } from '@/components/retreats'
 import { Restaurant } from '@/components/restaurant'
+import { GiftCertificates } from '@/components/gift-certificates'
 import { Transfer } from '@/components/transfer'
 import { Gallery } from '@/components/gallery'
 import { Faq } from '@/components/faq'
@@ -24,6 +25,7 @@ export default function Page() {
         <Rooms />
         <Retreats />
         <Restaurant />
+        <GiftCertificates />
         <Transfer />
         <Gallery />
         <Faq />
