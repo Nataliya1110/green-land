@@ -63,7 +63,6 @@ export function Restaurant() {
               src={restaurantPhotos[0]}
               alt={t.restaurant.imageAlts[0]}
               fill
-              unoptimized
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover object-center"
             />
@@ -73,7 +72,6 @@ export function Restaurant() {
               src={restaurantPhotos[1]}
               alt={t.restaurant.imageAlts[1]}
               fill
-              unoptimized
               sizes="(min-width: 768px) 25vw, 100vw"
               className="object-cover object-[50%_42%]"
             />
@@ -83,7 +81,6 @@ export function Restaurant() {
               src={restaurantPhotos[2]}
               alt={t.restaurant.imageAlts[2]}
               fill
-              unoptimized
               sizes="(min-width: 768px) 25vw, 100vw"
               className="object-cover object-center"
             />
