@@ -18,7 +18,7 @@ const formatOrder: BookingFormatId[] = [
 export function BookingModal() {
   const { locale } = useLanguage()
   const copy = conversionContent[locale].bookingModal
-  const { isOpen, presetFormat } = useBookingModal()
+  const { isOpen, presetFormat, prefill } = useBookingModal()
 
   const [name, setName] = useState('')
   const [contact, setContact] = useState('')
@@ -31,7 +31,11 @@ export function BookingModal() {
 
   useEffect(() => {
     setFormat(presetFormat)
-  }, [presetFormat])
+    if (prefill) {
+      setDates(prefill.dates ?? '')
+      setGuests(prefill.guests ?? '')
+    }
+  }, [presetFormat, prefill])
 
   useEffect(() => {
     if (!isOpen) return
