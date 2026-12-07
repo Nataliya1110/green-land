@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { bookingAdditionalServices } from '@/lib/booking-services'
 
 export const runtime = 'nodejs'
 
@@ -15,6 +16,7 @@ type BookingPayload = {
   recipientName?: unknown
   amount?: unknown
   greeting?: unknown
+  additionalServices?: unknown
 }
 
 function cleanText(value: unknown, maxLength: number): string {
@@ -76,6 +78,12 @@ export async function POST(request: Request) {
   const format = cleanText(body.formatLabel, 180) || cleanText(body.format, 60) || 'Не вказано'
   const dates = cleanText(body.dates, 160) || 'Не вказано'
   const guests = cleanText(body.guests, 80) || 'Не вказано'
+  const requestedServiceIds = Array.isArray(body.additionalServices)
+    ? body.additionalServices.filter((value): value is string => typeof value === 'string').map((value) => cleanText(value, 40))
+    : []
+  const selectedServices = bookingAdditionalServices.filter(
+    (service) => service.enabled && requestedServiceIds.includes(service.id),
+  )
 
   const isGiftCertificate = cleanText(body.requestType, 40) === 'gift_certificate'
   const recipientName = cleanText(body.recipientName, 120)
@@ -127,6 +135,9 @@ export async function POST(request: Request) {
         `Формат розміщення: ${format}`,
         `Бажані дати: ${dates}`,
         `Кількість гостей: ${guests}`,
+        ...(selectedServices.length
+          ? ['', 'Додаткові послуги (потрібне погодження з менеджером):', ...selectedServices.map((service) => `• ${service.label}`)]
+          : []),
       ].join('\n')
 
   try {
