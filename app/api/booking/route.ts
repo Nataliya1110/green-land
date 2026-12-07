@@ -10,6 +10,11 @@ type BookingPayload = {
   dates?: unknown
   guests?: unknown
   website?: unknown
+  requestType?: unknown
+  certificateType?: unknown
+  recipientName?: unknown
+  amount?: unknown
+  greeting?: unknown
 }
 
 function cleanText(value: unknown, maxLength: number): string {
@@ -92,15 +97,32 @@ export async function POST(request: Request) {
     )
   }
 
-  const message = [
-    '🔔 НОВА ЗАЯВКА НА БРОНЮВАННЯ — GREEN LAND',
-    '',
-    `Ім’я: ${name}`,
-    `Контакт: ${contact}`,
-    `Формат розміщення: ${format}`,
-    `Бажані дати: ${dates}`,
-    `Кількість гостей: ${guests}`,
-  ].join('\n')
+  const isGiftCertificate = cleanText(body.requestType, 40) === 'gift_certificate'
+  const certificateType = cleanText(body.certificateType, 140) || format
+  const recipientName = cleanText(body.recipientName, 120) || 'Не вказано'
+  const amount = cleanText(body.amount, 100) || 'Узгодити з менеджером'
+  const greeting = cleanText(body.greeting, 600) || 'Не вказано'
+
+  const message = isGiftCertificate
+    ? [
+        '🎁 НОВА ЗАЯВКА НА ПОДАРУНКОВИЙ СЕРТИФІКАТ — GREEN LAND',
+        '',
+        `Тип сертифіката: ${certificateType}`,
+        `Покупець: ${name}`,
+        `Контакт: ${contact}`,
+        `Одержувач: ${recipientName}`,
+        `Номінал / побажання: ${amount}`,
+        `Персональне привітання: ${greeting}`,
+      ].join('\n')
+    : [
+        '🔔 НОВА ЗАЯВКА НА БРОНЮВАННЯ — GREEN LAND',
+        '',
+        `Ім’я: ${name}`,
+        `Контакт: ${contact}`,
+        `Формат розміщення: ${format}`,
+        `Бажані дати: ${dates}`,
+        `Кількість гостей: ${guests}`,
+      ].join('\n')
 
   try {
     const telegramResponse = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
