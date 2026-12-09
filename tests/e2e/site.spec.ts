@@ -42,14 +42,14 @@ test('booking form opens and submits a normal request to a safe mock', async ({ 
   })
 
   await page.goto('/')
-  await page.getByRole('button', { name: /Забронювати відпочинок/i }).click()
+  await page.getByRole('button', { name: /Перевірити вільні дати/i }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
   await dialog.locator('#booking-name').fill('Тестовий гість')
   await dialog.locator('#booking-contact').fill('+380000000000')
-  await dialog.getByRole('button', { name: /Надіслати|Відправити|Залишити заявку/i }).click()
+  await dialog.getByRole('button', { name: /Надіслати запит/i }).click()
 
-  await expect(dialog.getByText(/Дякуємо|заявку отримано|зв’яжемося/i)).toBeVisible()
+  await expect(dialog.getByText(/Дякуємо! Ми отримали ваш запит/i)).toBeVisible()
   expect(submittedPayload).toBeDefined()
   expect(submittedPayload?.name).toBe('Тестовий гість')
   expect(submittedPayload?.contact).toBe('+380000000000')
