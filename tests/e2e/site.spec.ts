@@ -107,3 +107,22 @@ test('page does not throw uncaught JavaScript errors', async ({ page }) => {
   await page.waitForTimeout(1000)
   expect(pageErrors).toEqual([])
 })
+
+test('language switcher changes locale without falling back to Ukrainian and preserves the current page', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/')
+
+  const switcher = page.getByRole('group').first()
+  await switcher.getByRole('button', { name: 'English' }).click()
+  await expect(page).toHaveURL(/\\/en$/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+
+  await page.getByRole('group').first().getByRole('button', { name: 'Polski' }).click()
+  await expect(page).toHaveURL(/\\/pl$/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pl')
+
+  await page.goto('/routes')
+  await page.getByRole('group').first().getByRole('button', { name: 'Română' }).click()
+  await expect(page).toHaveURL(/\\/ro\\/routes$/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ro')
+})
