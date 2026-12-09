@@ -5,7 +5,6 @@ export const bookingAdditionalServices = [
   { id: 'early_checkin', label: 'Ранній заїзд', enabled: true },
   { id: 'late_checkout', label: 'Пізній виїзд', enabled: true },
   { id: 'welcome_dinner', label: 'Вечеря до приїзду', enabled: true },
-  { id: 'special_menu', label: 'Спеціальне меню', enabled: true },
 ] as const
 
 export type AdditionalServiceId = (typeof bookingAdditionalServices)[number]['id']

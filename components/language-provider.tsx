@@ -1,115 +1,78 @@
 'use client'
 
-import { useEffect, useSyncExternalStore } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 import { locales, type Locale, type SiteContent, translations } from '@/lib/i18n'
 
-const STORE_SYMBOL = Symbol.for('greenland.locale.store.v2')
-
-interface LocaleStore {
+const LocaleContext = createContext<{
   locale: Locale
-  listeners: Set<() => void>
-  initialized: boolean
-}
+  setLocale: (locale: Locale) => void
+  t: SiteContent
+} | null>(null)
 
 function isValidLocale(value: string | null): value is Locale {
   return value === 'uk' || value === 'en' || value === 'ro' || value === 'md' || value === 'pl'
 }
 
-function getStore(): LocaleStore {
-  const g = globalThis as typeof globalThis & { [STORE_SYMBOL]?: LocaleStore }
-  if (!g[STORE_SYMBOL]) {
-    g[STORE_SYMBOL] = {
-      locale: 'uk',
-      listeners: new Set(),
-      initialized: false,
-    }
-  }
-  return g[STORE_SYMBOL]
+function localeFromPathname(pathname: string | null): Locale {
+  const firstSegment = pathname?.split('/').filter(Boolean)[0] ?? null
+  return isValidLocale(firstSegment) ? firstSegment : 'uk'
 }
 
-function subscribe(listener: () => void) {
-  const store = getStore()
-  store.listeners.add(listener)
-  return () => {
-    store.listeners.delete(listener)
-  }
-}
-
-function getSnapshot(): Locale {
-  return getStore().locale
-}
-
-function getServerSnapshot(): Locale {
-  return 'uk'
+function localizedPath(pathname: string, next: Locale): string {
+  const segments = pathname.split('/').filter(Boolean)
+  if (segments[0] && isValidLocale(segments[0])) segments.shift()
+  const unlocalizedPath = segments.length ? `/${segments.join('/')}` : '/'
+  if (next === 'uk') return unlocalizedPath
+  return `/${next}${unlocalizedPath === '/' ? '' : unlocalizedPath}`
 }
 
 function applyDocumentMeta(locale: Locale) {
   if (typeof document === 'undefined') return
   const meta = locales.find((item) => item.code === locale)
-  if (meta) {
-    document.documentElement.lang = meta.htmlLang
-  }
+  if (meta) document.documentElement.lang = meta.htmlLang
+
   const content = translations[locale]
   document.title = content.meta.title
-  const desc = document.querySelector('meta[name="description"]')
-  if (desc) {
-    desc.setAttribute('content', content.meta.description)
-  }
+  const description = document.querySelector('meta[name="description"]')
+  if (description) description.setAttribute('content', content.meta.description)
 }
 
-export function setGlobalLocale(next: Locale, navigate = true) {
-  const store = getStore()
-  if (store.locale !== next) {
-    store.locale = next
-    store.listeners.forEach((listener) => listener())
-  }
-  applyDocumentMeta(next)
-
-  if (typeof window !== 'undefined' && navigate) {
-    const url = new URL(window.location.href)
-    const segments = url.pathname.split('/').filter(Boolean)
-    const first = segments[0]
-    if (first && isValidLocale(first)) segments.shift()
-    const localizedPath = segments.length ? `/${segments.join('/')}` : ''
-    url.pathname = next === 'uk'
-      ? (localizedPath || '/')
-      : `/${next}${localizedPath}`
-    url.searchParams.delete('lang')
-    window.location.assign(url.toString())
-  }
-}
-
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+export function LanguageProvider({ children, initialLocale = 'uk' }: { children: React.ReactNode; initialLocale?: Locale }) {
+  const pathname = usePathname()
+  const router = useRouter()
+  const pathLocale = pathname ? localeFromPathname(pathname) : initialLocale
+  const locale = pathLocale === 'uk' && initialLocale !== 'uk' ? initialLocale : pathLocale
 
   useEffect(() => {
-    const store = getStore()
-    if (!store.initialized) {
-      store.initialized = true
-      let initial: Locale = 'uk'
-      try {
-        const firstSegment = window.location.pathname.split('/').filter(Boolean)[0]
-        if (firstSegment && isValidLocale(firstSegment)) {
-          initial = firstSegment
-        } else {
-          const legacyLocale = new URLSearchParams(window.location.search).get('lang')
-          if (isValidLocale(legacyLocale)) {
-            setGlobalLocale(legacyLocale)
-            return
-          }
-        }
-      } catch {
-        // Keep Ukrainian as the default locale if URL parsing fails.
-      }
-      if (initial !== store.locale) {
-        setGlobalLocale(initial, false)
-        return
-      }
-    }
     applyDocumentMeta(locale)
   }, [locale])
 
-  return <>{children}</>
+  useEffect(() => {
+    // Migrate legacy links such as /?lang=en to the canonical locale URL.
+    const legacyLocale = new URLSearchParams(window.location.search).get('lang')
+    if (!legacyLocale || !isValidLocale(legacyLocale)) return
+    const url = new URL(window.location.href)
+    url.pathname = localizedPath(pathname || '/', legacyLocale)
+    url.searchParams.delete('lang')
+    router.replace(`${url.pathname}${url.search}${url.hash}`)
+  }, [pathname, router])
+
+  const setLocale = useCallback((next: Locale) => {
+    if (next === locale) return
+    const url = new URL(window.location.href)
+    url.pathname = localizedPath(pathname || '/', next)
+    url.searchParams.delete('lang')
+    router.push(`${url.pathname}${url.search}${url.hash}`)
+  }, [locale, pathname, router])
+
+  const value = useMemo(() => ({
+    locale,
+    setLocale,
+    t: translations[locale],
+  }), [locale, setLocale])
+
+  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
 }
 
 export function useLanguage(): {
@@ -117,10 +80,7 @@ export function useLanguage(): {
   setLocale: (locale: Locale) => void
   t: SiteContent
 } {
-  const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
-  return {
-    locale,
-    setLocale: setGlobalLocale,
-    t: translations[locale],
-  }
+  const context = useContext(LocaleContext)
+  if (!context) throw new Error('useLanguage must be used within LanguageProvider')
+  return context
 }
