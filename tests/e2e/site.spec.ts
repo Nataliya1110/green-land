@@ -71,7 +71,7 @@ test('retreat/group request uses the same safe booking endpoint', async ({ page 
   await dialog.locator('#booking-format').selectOption('retreat')
   await dialog.locator('form button[type="submit"]').click()
 
-  await expect(dialog.getByText(/Дякуємо|заявку отримано|зв’яжемося/i)).toBeVisible()
+  await expect(dialog.getByRole('heading', { name: /Дякуємо! Ми отримали ваш запит/i })).toBeVisible()
   expect(submittedPayload?.format).toBe('retreat')
 })
 
