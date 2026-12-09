@@ -51,10 +51,10 @@ function formatBookingDate(value: string, locale: string) {
 }
 
 const additionalServicesCopy: Record<string, { title: string; note: string; labels: Record<AdditionalServiceId, string> }> = {
-  uk: { title: 'Додаткові послуги', note: 'Послуги є запитом на погодження з менеджером і не підтверджуються автоматично.', labels: { transfer: 'Трансфер', early_checkin: 'Ранній заїзд', late_checkout: 'Пізній виїзд', welcome_dinner: 'Вечеря до приїзду', special_menu: 'Спеціальне меню' } },
-  en: { title: 'Additional services', note: 'Services are requests for manager approval and are not confirmed automatically.', labels: { transfer: 'Transfer', early_checkin: 'Early check-in', late_checkout: 'Late check-out', welcome_dinner: 'Dinner on arrival', special_menu: 'Special menu' } },
-  ro: { title: 'Servicii suplimentare', note: 'Serviciile sunt solicitări care necesită confirmarea managerului.', labels: { transfer: 'Transfer', early_checkin: 'Check-in devreme', late_checkout: 'Check-out târziu', welcome_dinner: 'Cină la sosire', special_menu: 'Meniu special' } },
-  md: { title: 'Servicii suplimentare', note: 'Serviciile sunt solicitări care necesită confirmarea managerului.', labels: { transfer: 'Transfer', early_checkin: 'Check-in devreme', late_checkout: 'Check-out târziu', welcome_dinner: 'Cină la sosire', special_menu: 'Meniu special' } },
+  uk: { title: 'Додаткові послуги', note: 'Послуги є запитом на погодження з менеджером і не підтверджуються автоматично.', labels: { transfer: 'Трансфер', early_checkin: 'Ранній заїзд', late_checkout: 'Пізній виїзд', welcome_dinner: 'Вечеря до приїзду' } },
+  en: { title: 'Additional services', note: 'Services are requests for manager approval and are not confirmed automatically.', labels: { transfer: 'Transfer', early_checkin: 'Early check-in', late_checkout: 'Late check-out', welcome_dinner: 'Dinner on arrival' } },
+  ro: { title: 'Servicii suplimentare', note: 'Serviciile sunt solicitări care necesită confirmarea managerului.', labels: { transfer: 'Transfer', early_checkin: 'Check-in devreme', late_checkout: 'Check-out târziu', welcome_dinner: 'Cină la sosire' } },
+  md: { title: 'Servicii suplimentare', note: 'Serviciile sunt solicitări care necesită confirmarea managerului.', labels: { transfer: 'Transfer', early_checkin: 'Check-in devreme', late_checkout: 'Check-out târziu', welcome_dinner: 'Cină la sosire' } },
   pl: { title: 'Usługi dodatkowe', note: 'Usługi wymagają uzgodnienia z managerem i nie są potwierdzane automatycznie.', labels: { transfer: 'Transfer', early_checkin: 'Wcześniejsze zameldowanie', late_checkout: 'Późniejsze wymeldowanie', welcome_dinner: 'Kolacja na przyjazd', special_menu: 'Menu specjalne' } },
 }
 
@@ -177,7 +177,7 @@ export function BookingModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="booking-modal-title"
-        className="relative max-h-[88vh] w-full max-w-md overflow-y-auto rounded-3xl bg-card p-5 text-foreground shadow-2xl ring-1 ring-border md:p-6"
+        className="relative max-h-[84vh] w-full max-w-sm overflow-y-auto rounded-3xl bg-card p-4 text-foreground shadow-2xl ring-1 ring-border md:p-5"
       >
         <button
           type="button"
@@ -193,11 +193,11 @@ export function BookingModal() {
         </p>
         <h2
           id="booking-modal-title"
-          className="mt-2 pr-8 font-serif text-2xl font-medium leading-tight text-wood-dark"
+          className="mt-1.5 pr-8 font-serif text-xl font-medium leading-tight text-wood-dark"
         >
           {copy.title}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.subtitle}</p>
+        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{copy.subtitle}</p>
 
         {submitted ? (
           <div className="mt-6 rounded-2xl border border-forest/25 bg-forest/10 p-5">
@@ -217,7 +217,7 @@ export function BookingModal() {
 
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-5 space-y-3">
+          <form onSubmit={handleSubmit} className="mt-4 space-y-2.5">
             <div aria-hidden="true" className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
               <label htmlFor="booking-website">Website</label>
               <input id="booking-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
@@ -236,7 +236,7 @@ export function BookingModal() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={copy.fields.namePlaceholder}
-                className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-forest"
+                className="mt-1 w-full rounded-xl border border-border bg-background px-3.5 py-2 text-sm text-foreground outline-none transition-colors focus:border-forest"
               />
             </div>
 
@@ -254,7 +254,7 @@ export function BookingModal() {
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
                 placeholder={copy.fields.contactPlaceholder}
-                className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-forest"
+                className="mt-1 w-full rounded-xl border border-border bg-background px-3.5 py-2 text-sm text-foreground outline-none transition-colors focus:border-forest"
               />
             </div>
 
@@ -269,7 +269,7 @@ export function BookingModal() {
                 id="booking-format"
                 value={format}
                 onChange={(e) => setFormat(e.target.value as BookingFormatId)}
-                className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-forest"
+                className="mt-1 w-full rounded-xl border border-border bg-background px-3.5 py-2 text-sm text-foreground outline-none transition-colors focus:border-forest"
               >
                 {formatOrder.map((id) => (
                   <option key={id} value={id}>
@@ -283,7 +283,7 @@ export function BookingModal() {
               <p className="block text-xs font-medium uppercase tracking-wider text-wood-dark">
                 {copy.fields.datesLabel}
               </p>
-              <div className="mt-1.5 grid gap-3 sm:grid-cols-2">
+              <div className="mt-1 grid gap-2.5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="booking-check-in" className="block text-xs text-muted-foreground">
                     {copy.fields.checkInLabel}
@@ -298,7 +298,7 @@ export function BookingModal() {
                       setCheckIn(nextDate)
                       if (checkOut && nextDate && checkOut <= nextDate) setCheckOut('')
                     }}
-                    className="mt-1 w-full min-w-0 rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-forest"
+                    className="mt-1 w-full min-w-0 rounded-xl border border-border bg-background px-2.5 py-2 text-sm text-foreground outline-none transition-colors focus:border-forest"
                   />
                 </div>
                 <div>
@@ -335,16 +335,16 @@ export function BookingModal() {
                 value={guests}
                 onChange={(e) => setGuests(e.target.value)}
                 placeholder={copy.fields.guestsPlaceholder}
-                className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-forest"
+                className="mt-1 w-full rounded-xl border border-border bg-background px-3.5 py-2 text-sm text-foreground outline-none transition-colors focus:border-forest"
               />
             </div>
 
             {bookingAdditionalServices.some((service) => service.enabled) ? (
-              <fieldset className="rounded-2xl border border-border bg-secondary/30 p-4">
+              <fieldset className="rounded-2xl border border-border bg-secondary/30 p-3">
                 <legend className="px-1 text-xs font-semibold uppercase tracking-wider text-wood-dark">
                   {additionalServicesCopy[locale]?.title ?? additionalServicesCopy.uk.title}
                 </legend>
-                <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
                   {bookingAdditionalServices.filter((service) => service.enabled).map((service) => {
                     const selected = additionalServices.includes(service.id)
                     const labels = additionalServicesCopy[locale]?.labels ?? additionalServicesCopy.uk.labels
@@ -365,7 +365,7 @@ export function BookingModal() {
                     )
                   })}
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
                   {additionalServicesCopy[locale]?.note ?? additionalServicesCopy.uk.note}
                 </p>
               </fieldset>
@@ -376,7 +376,7 @@ export function BookingModal() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-medium text-snow transition-colors hover:bg-wood-dark disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-medium text-snow transition-colors hover:bg-wood-dark disabled:opacity-60"
             >
               <Send className="size-4" aria-hidden="true" />
               {submitting ? copy.submittingLabel : copy.submitLabel}
@@ -384,11 +384,11 @@ export function BookingModal() {
           </form>
         )}
 
-        <div className="mt-5 border-t border-border pt-4">
+        <div className="mt-4 border-t border-border pt-3">
           <p className="text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">
             {copy.orDivider}
           </p>
-          <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
             <a
               href={links.instagramDirect}
               target="_blank"
