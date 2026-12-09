@@ -62,7 +62,8 @@ export function AnalyticsConsent() {
       setChoice(saved)
       if (saved === 'granted') enableAnalytics()
     } else {
-      setOpen(true)
+      // Keep analytics disabled until the visitor explicitly opts in.
+      setChoice('denied')
     }
   }, [])
 
