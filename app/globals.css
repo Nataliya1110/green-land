@@ -38,25 +38,25 @@
 
 :root {
   color-scheme: light;
-  --background: #f4efe6;
+  --background: #f0f2ec;
   --foreground: #2b2118;
-  --card: #fbf8f2;
+  --card: #fafbf7;
   --card-foreground: #2b2118;
-  --popover: #fbf8f2;
+  --popover: #fafbf7;
   --popover-foreground: #2b2118;
   --primary: #2f4a36;
-  --primary-foreground: #f7f3ea;
-  --secondary: #e7dccb;
-  --secondary-foreground: #3d2b1d;
-  --muted: #ebe3d6;
-  --muted-foreground: #6b5a49;
-  --accent: #9a6b3f;
+  --primary-foreground: #f7f8f3;
+  --secondary: #e4e9e0;
+  --secondary-foreground: #34291f;
+  --muted: #e9ede6;
+  --muted-foreground: #62574b;
+  --accent: #80552f;
   --accent-foreground: #fbf8f2;
   --destructive: #b4432f;
-  --border: #d9cbb6;
-  --input: #d9cbb6;
+  --border: #d3dbce;
+  --input: #d3dbce;
   --ring: #2f4a36;
-  --wood: #9a6b3f;
+  --wood: #80552f;
   --wood-dark: #3d2b1d;
   --forest: #2f4a36;
   --snow: #f7f5f0;
@@ -89,6 +89,17 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+  }
+  p,
+  dd,
+  li {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
   }
 }
 
