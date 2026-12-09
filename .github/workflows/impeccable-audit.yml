@@ -1,0 +1,62 @@
+name: Impeccable design audit
+
+on:
+  push:
+    branches:
+      - audit/impeccable-2026-12-09
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Scan source and live website
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out audit branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Scan repository source
+        id: source
+        shell: bash
+        run: |
+          set +e
+          npx --yes impeccable detect --json . > impeccable-source-report.json 2> impeccable-source-stderr.log
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          echo "Source scan exit code: $code"
+          cat impeccable-source-report.json || true
+          cat impeccable-source-stderr.log || true
+          if [ "$code" -eq 1 ]; then exit 1; fi
+
+      - name: Scan published website
+        id: live
+        shell: bash
+        run: |
+          set +e
+          npx --yes impeccable detect --json https://green-land.ai.studio/ > impeccable-live-report.json 2> impeccable-live-stderr.log
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          echo "Live scan exit code: $code"
+          cat impeccable-live-report.json || true
+          cat impeccable-live-stderr.log || true
+          if [ "$code" -eq 1 ]; then exit 1; fi
+
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: impeccable-audit-reports
+          path: |
+            impeccable-source-report.json
+            impeccable-source-stderr.log
+            impeccable-live-report.json
+            impeccable-live-stderr.log
+          if-no-files-found: warn
