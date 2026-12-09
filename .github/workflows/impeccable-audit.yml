@@ -41,7 +41,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          npx --yes impeccable detect --json https://green-land.ai.studio/ > impeccable-live-report.json 2> impeccable-live-stderr.log
+          npx --yes impeccable detect --json https://green-land-git-audit-impeccable-2026-12-09-n11101974n-1671.vercel.app/ > impeccable-live-report.json 2> impeccable-live-stderr.log
           code=$?
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
           echo "Live scan exit code: $code"
