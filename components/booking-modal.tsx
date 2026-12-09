@@ -177,7 +177,7 @@ export function BookingModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="booking-modal-title"
-        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-card p-6 text-foreground shadow-2xl ring-1 ring-border md:p-8"
+        className="relative max-h-[88vh] w-full max-w-md overflow-y-auto rounded-3xl bg-card p-5 text-foreground shadow-2xl ring-1 ring-border md:p-6"
       >
         <button
           type="button"
@@ -193,7 +193,7 @@ export function BookingModal() {
         </p>
         <h2
           id="booking-modal-title"
-          className="mt-2 pr-8 font-serif text-3xl font-medium leading-tight text-wood-dark"
+          className="mt-2 pr-8 font-serif text-2xl font-medium leading-tight text-wood-dark"
         >
           {copy.title}
         </h2>
@@ -217,7 +217,7 @@ export function BookingModal() {
 
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form onSubmit={handleSubmit} className="mt-5 space-y-3">
             <div aria-hidden="true" className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
               <label htmlFor="booking-website">Website</label>
               <input id="booking-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
@@ -384,7 +384,7 @@ export function BookingModal() {
           </form>
         )}
 
-        <div className="mt-6 border-t border-border pt-5">
+        <div className="mt-5 border-t border-border pt-4">
           <p className="text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">
             {copy.orDivider}
           </p>
