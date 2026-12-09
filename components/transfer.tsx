@@ -22,9 +22,6 @@ export function Transfer() {
       <div className="absolute inset-0 bg-wood-dark/75" />
       <div className="relative mx-auto flex max-w-7xl flex-col gap-12 px-5 md:px-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-xl text-snow">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#e0b67a]">
-            {t.transfer.eyebrow}
-          </p>
           <h2 className="text-balance font-serif text-4xl font-medium leading-tight md:text-5xl">
             {t.transfer.title}
           </h2>

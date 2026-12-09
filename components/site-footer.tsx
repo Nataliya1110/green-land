@@ -76,7 +76,7 @@ export function SiteFooter() {
                       <Phone className="size-4 shrink-0 text-[#a8cc5c]" aria-hidden="true" />
                       <span>{phone.display}</span>
                     </span>
-                    <span className="text-xs text-snow/55">{phone.operator}</span>
+                    <span className="text-xs text-snow/75">{phone.operator}</span>
                   </a>
                 </li>
               ))}
@@ -106,14 +106,14 @@ export function SiteFooter() {
                     className="flex items-baseline justify-between gap-4 border-b border-snow/15 pb-3 hover:text-[#a8cc5c]"
                   >
                     <span className="font-medium">{s.label}</span>
-                    <span className="text-sm text-snow/60">{s.handle}</span>
+                    <span className="text-sm text-snow/75">{s.handle}</span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
         </div>
-        <p className="mt-16 border-t border-snow/10 pt-6 text-sm text-snow/50">
+        <p className="mt-16 border-t border-snow/10 pt-6 text-sm text-snow/75">
           {'© '}
           {new Date().getFullYear()} {t.footer.copyrightSuffix}
         </p>

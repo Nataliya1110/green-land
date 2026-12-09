@@ -92,7 +92,7 @@ export function Faq() {
                   />
                 </button>
                 {isOpen && (
-                  <div className="border-t border-border/60 px-6 pb-5 pt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+                  <div className="border-t border-border/60 px-6 pb-5 pt-4 text-sm leading-relaxed text-muted-foreground md:max-w-[72ch] md:text-base">
                     {item.answer}
                   </div>
                 )}

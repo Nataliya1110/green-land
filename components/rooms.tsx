@@ -344,10 +344,7 @@ export function Rooms() {
           </div>
 
           <div className="flex flex-col justify-center">
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#a8cc5c]">
-              {t.rooms.promoEyebrow}
-            </p>
-            <h3 className="mt-3 font-serif text-3xl font-medium leading-tight text-snow md:text-4xl">
+            <h3 className="font-serif text-3xl font-medium leading-tight text-snow md:text-4xl">
               {t.rooms.promoTitle}
             </h3>
             <p className="mt-4 max-w-xl leading-relaxed text-snow/80">
