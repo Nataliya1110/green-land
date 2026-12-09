@@ -55,7 +55,7 @@ const additionalServicesCopy: Record<string, { title: string; note: string; labe
   en: { title: 'Additional services', note: 'Services are requests for manager approval and are not confirmed automatically.', labels: { transfer: 'Transfer', early_checkin: 'Early check-in', late_checkout: 'Late check-out', welcome_dinner: 'Dinner on arrival' } },
   ro: { title: 'Servicii suplimentare', note: 'Serviciile sunt solicitări care necesită confirmarea managerului.', labels: { transfer: 'Transfer', early_checkin: 'Check-in devreme', late_checkout: 'Check-out târziu', welcome_dinner: 'Cină la sosire' } },
   md: { title: 'Servicii suplimentare', note: 'Serviciile sunt solicitări care necesită confirmarea managerului.', labels: { transfer: 'Transfer', early_checkin: 'Check-in devreme', late_checkout: 'Check-out târziu', welcome_dinner: 'Cină la sosire' } },
-  pl: { title: 'Usługi dodatkowe', note: 'Usługi wymagają uzgodnienia z managerem i nie są potwierdzane automatycznie.', labels: { transfer: 'Transfer', early_checkin: 'Wcześniejsze zameldowanie', late_checkout: 'Późniejsze wymeldowanie', welcome_dinner: 'Kolacja na przyjazd', special_menu: 'Menu specjalne' } },
+  pl: { title: 'Usługi dodatkowe', note: 'Usługi wymagają uzgodnienia z managerem i nie są potwierdzane automatycznie.', labels: { transfer: 'Transfer', early_checkin: 'Wcześniejsze zameldowanie', late_checkout: 'Późniejsze wymeldowanie', welcome_dinner: 'Kolacja na przyjazd' } },
 }
 
 const formatOrder: BookingFormatId[] = [
