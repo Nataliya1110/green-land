@@ -38,10 +38,11 @@ function applyDocumentMeta(locale: Locale) {
   if (description) description.setAttribute('content', content.meta.description)
 }
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({ children, initialLocale = 'uk' }: { children: React.ReactNode; initialLocale?: Locale }) {
   const pathname = usePathname()
   const router = useRouter()
-  const locale = localeFromPathname(pathname)
+  const pathLocale = pathname ? localeFromPathname(pathname) : initialLocale
+  const locale = pathLocale === 'uk' && initialLocale !== 'uk' ? initialLocale : pathLocale
 
   useEffect(() => {
     applyDocumentMeta(locale)
