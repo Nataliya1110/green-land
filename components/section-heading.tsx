@@ -1,13 +1,12 @@
 import { cn } from '@/lib/utils'
 
 export function SectionHeading({
-  eyebrow,
   title,
   text,
   light = false,
   className,
 }: {
-  eyebrow: string
+  eyebrow?: string
   title: string
   text?: string
   light?: boolean
@@ -15,9 +14,6 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn('max-w-2xl', className)}>
-      <p className={cn('mb-4 text-xs font-semibold uppercase tracking-[0.3em]', light ? 'text-[#a8cc5c]' : 'text-wood')}>
-        {eyebrow}
-      </p>
       <h2
         className={cn(
           'text-balance font-serif text-4xl font-medium leading-tight md:text-5xl',
