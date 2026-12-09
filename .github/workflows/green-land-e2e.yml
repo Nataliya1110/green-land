@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - audit/prompt-20-automated-tests
+      - fix/language-switcher-stability
   pull_request:
     branches:
       - main
