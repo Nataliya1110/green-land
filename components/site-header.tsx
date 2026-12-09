@@ -86,7 +86,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => openBookingModal()}
-            className="hidden cursor-pointer rounded-full bg-snow px-5 py-2 text-sm font-medium text-wood-dark transition-colors hover:bg-[#e7dccb] sm:inline-block"
+            className="relative top-3 hidden cursor-pointer rounded-full bg-snow px-5 py-2 text-sm font-medium text-wood-dark transition-colors hover:bg-[#e7dccb] sm:inline-block"
           >
             {t.header.book}
           </button>
