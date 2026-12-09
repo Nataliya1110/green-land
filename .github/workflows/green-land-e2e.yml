@@ -39,17 +39,17 @@ jobs:
       - name: Install project dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Install Playwright test runner
+        run: pnpm add --save-dev @playwright/test
+
       - name: Build production app
         run: pnpm build
 
-      - name: Install temporary Playwright test runner
-        run: npm install --no-save --package-lock=false @playwright/test
-
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Run browser checks
-        run: npx playwright test
+        run: pnpm exec playwright test
 
       - name: Upload test report and diagnostics
         if: always()
