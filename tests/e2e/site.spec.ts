@@ -64,7 +64,7 @@ test('retreat/group request uses the same safe booking endpoint', async ({ page 
   })
 
   await page.goto('/')
-  await page.getByRole('button', { name: /Забронювати відпочинок/i }).click()
+  await page.locator('#top').getByRole('button').click()
   const dialog = page.getByRole('dialog')
   await dialog.locator('#booking-name').fill('Тест ретрит')
   await dialog.locator('#booking-contact').fill('test@example.com')
@@ -102,6 +102,8 @@ test('page does not throw uncaught JavaScript errors', async ({ page }) => {
   const pageErrors: string[] = []
   page.on('pageerror', (error) => pageErrors.push(error.message))
   await page.goto('/')
-  await page.waitForLoadState('networkidle')
+  await expect(page.locator('main')).toBeVisible()
+  // The hero contains a continuously loading YouTube iframe; networkidle is not a valid readiness signal.
+  await page.waitForTimeout(1000)
   expect(pageErrors).toEqual([])
 })
