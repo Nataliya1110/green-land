@@ -42,7 +42,7 @@ test('booking form opens and submits a normal request to a safe mock', async ({ 
   })
 
   await page.goto('/')
-  await page.getByRole('button', { name: /Перевірити вільні дати/i }).click()
+  await page.locator('#top').getByRole('button', { name: /Перевірити вільні дати/i }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
   await dialog.locator('#booking-name').fill('Тестовий гість')
