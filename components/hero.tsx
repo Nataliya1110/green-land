@@ -34,7 +34,7 @@ export function Hero() {
         loading="eager"
         className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0"
       />
-      <div className="absolute inset-0 z-20 bg-gradient-to-b from-wood-dark/70 via-wood-dark/25 to-wood-dark/90" />
+      <div className="absolute inset-0 z-20 bg-gradient-to-b from-wood-dark/85 via-wood-dark/45 to-wood-dark/90" />
 
       <div className="relative z-30 mx-auto w-full max-w-7xl px-5 pb-16 pt-36 md:px-8 md:pb-24">
         <p className="mb-4 inline-flex items-center gap-2 rounded-md border border-snow/20 bg-wood-dark/55 px-3 py-1.5 text-xs font-medium tracking-wide text-snow/95 backdrop-blur-sm sm:text-sm">
@@ -42,7 +42,7 @@ export function Hero() {
           <span>{hero.badge}</span>
         </p>
 
-        <h1 className="max-w-4xl text-balance font-serif text-4xl font-medium leading-[1.06] text-snow sm:text-5xl md:text-6xl lg:text-7xl">
+        <h1 className="max-w-4xl text-balance font-serif text-4xl font-medium leading-[1.06] text-snow sm:text-5xl md:text-6xl lg:text-6xl">
           {hero.title}
         </h1>
 
