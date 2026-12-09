@@ -77,7 +77,7 @@ test('retreat/group request uses the same safe booking endpoint', async ({ page 
 
 test('booking date range calculates nights and prevents invalid dates', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: /Забронювати відпочинок/i }).click()
+  await page.locator('#top').getByRole('button').click()
   const dialog = page.getByRole('dialog')
   await dialog.locator('#booking-check-in').fill('2030-05-10')
   await dialog.locator('#booking-check-out').fill('2030-05-13')
