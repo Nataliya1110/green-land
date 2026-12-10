@@ -18,8 +18,7 @@ import { contacts } from '@/lib/site'
 import { useLanguage } from './language-provider'
 import { SectionHeading } from './section-heading'
 
-const fotoUrl = (filename: string) =>
-  `https://raw.githubusercontent.com/Nataliya1110/FOTO/main/${encodeURIComponent('Ресторан')}/${encodeURIComponent(filename)}`
+const fotoUrl = (filename: string) => `/media/restaurant/${encodeURIComponent(filename)}`
 
 const restaurantPhotos = [
   fotoUrl('929247559.jpg'),
