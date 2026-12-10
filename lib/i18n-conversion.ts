@@ -165,7 +165,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
           alt: 'Світлий дерев’яний номер із широким двоспальним ліжком та панорамним видом на гори',
           badge: 'Для пари або пари з дитиною · 2–3 гості',
           title: 'Номери 1, 2, 3, 4',
-          text: 'Світлі номери з теплого натурального дерева для повільних ранків і тихих вечорів. Прокидайтеся з першими променями крізь панорамні вікна, а каву пийте на терасі в тиші смерекового лісу.',
+          text: 'Світлі номери з теплого натурального дерева для повільних ранків і тихих вечорів. Прокидайтеся з першими променями крізь панорамні вікна, а каву пийте на терасі в тиші смерекового лісу. У номерах 1 та 2 є віконне ліжко з видом на гори — затишне місце для третього гостя. Діти люблять його найбільше: можна дивитися на засніжені схили, не встаючи з ліжка.',
           features: [
             '2 гості: широке двоспальне ліжко (номери 1, 2, 3, 4)',
             'У номерах 1 та 2 є віконне ліжко з видом на гори — затишне місце для третього гостя; до 3 гостей',
@@ -434,7 +434,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
           alt: 'Bright timber room with a wide double bed and panoramic mountain views',
           badge: 'For couples or couples with a child · 2–3 guests',
           title: 'Rooms 1, 2, 3 & 4',
-          text: 'Bright rooms finished in warm natural wood, made for slow mornings and quiet evenings. Wake up to the first rays of sunlight through panoramic windows, then enjoy coffee on the terrace in the silence of the spruce forest.',
+          text: 'Bright rooms finished in warm natural wood, made for slow mornings and quiet evenings. Wake up to the first rays of sunlight through panoramic windows, then enjoy coffee on the terrace in the silence of the spruce forest. Rooms 1 and 2 also feature a window-side bed with mountain views — a cozy spot for a third guest. Children love it most: they can watch the snow-covered slopes without getting out of bed.',
           features: [
             '2 guests: a wide double bed in each of Rooms 1, 2, 3 and 4',
             'Rooms 1 and 2 also have a window-side bed with mountain views — a cozy sleeping place for a third guest; up to 3 guests',
@@ -703,7 +703,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
           alt: 'Cameră luminoasă din lemn cu pat dublu spațios și vedere panoramică spre munți',
           badge: 'Pentru cupluri sau cupluri cu un copil · 2–3 oaspeți',
           title: 'Camerele 1, 2, 3 și 4',
-          text: 'Camere luminoase din lemn natural și cald, create pentru dimineți lente și seri liniștite. Treziți-vă cu primele raze prin ferestrele panoramice și savurați cafeaua pe terasă, în liniștea pădurii de molid.',
+          text: 'Camere luminoase din lemn natural și cald, create pentru dimineți lente și seri liniștite. Treziți-vă cu primele raze prin ferestrele panoramice și savurați cafeaua pe terasă, în liniștea pădurii de molid. Camerele 1 și 2 au și un pat lângă fereastră, cu vedere la munți — un loc confortabil pentru al treilea oaspete. Copiii îl adoră: pot privi pârtiile înzăpezite fără să se ridice din pat.',
           features: [
             '2 oaspeți: pat dublu spațios în fiecare dintre camerele 1, 2, 3 și 4',
             'Camerele 1 și 2 au și un pat lângă fereastră, cu vedere la munți — un loc confortabil pentru al treilea oaspete; până la 3 oaspeți',
@@ -963,7 +963,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
           alt: 'Odaie luminoasă din lemn cu pat dublu larg și priveliște panoramică spre munți',
           badge: 'Pentru cupluri sau cupluri cu un copil · 2–3 oaspeți',
           title: 'Odăile 1, 2, 3 și 4',
-          text: 'Odăi luminoase din lemn natural și cald, create pentru dimineți lente și seri liniștite. Treziți-vă cu primele raze prin ferestrele panoramice și savurați cafeaua pe terasă, în liniștea pădurii de brazi.',
+          text: 'Odăi luminoase din lemn natural și cald, create pentru dimineți lente și seri liniștite. Treziți-vă cu primele raze prin ferestrele panoramice și savurați cafeaua pe terasă, în liniștea pădurii de brazi. Odăile 1 și 2 au și un pat lângă fereastră, cu vedere la munți — un loc comod pentru al treilea oaspete. Copiii îl adoră: pot privi pantele înzăpezite fără să se ridice din pat.',
           features: [
             '2 oaspeți: pat dublu larg în fiecare dintre odăile 1, 2, 3 și 4',
             'Odăile 1 și 2 au și un pat lângă fereastră, cu vedere la munți — un loc comod pentru al treilea oaspete; până la 3 oaspeți',
@@ -1223,7 +1223,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
           alt: 'Jasny drewniany pokój z szerokim łóżkiem dwuosobowym i panoramicznym widokiem na góry',
           badge: 'Dla par lub pary z dzieckiem · 2–3 osoby',
           title: 'Pokoje 1, 2, 3 i 4',
-          text: 'Jasne pokoje wykończone ciepłym naturalnym drewnem, stworzone z myślą o niespiesznych porankach i spokojnych wieczorach. Obudź się przy pierwszych promieniach słońca wpadających przez panoramiczne okna, a kawę wypij na tarasie w ciszy świerkowego lasu.',
+          text: 'Jasne pokoje wykończone ciepłym naturalnym drewnem, stworzone z myślą o niespiesznych porankach i spokojnych wieczorach. Obudź się przy pierwszych promieniach słońca wpadających przez panoramiczne okna, a kawę wypij na tarasie w ciszy świerkowego lasu. Pokoje 1 i 2 mają dodatkowo łóżko przy oknie z widokiem na góry — przytulne miejsce dla trzeciego gościa. Dzieci uwielbiają je najbardziej: mogą podziwiać ośnieżone stoki, nie wstając z łóżka.',
           features: [
             '2 osoby: szerokie łóżko dwuosobowe w każdym z pokoi 1, 2, 3 i 4',
             'Pokoje 1 i 2 mają dodatkowo łóżko przy oknie z widokiem na góry — przytulne miejsce dla trzeciego gościa; do 3 osób',
