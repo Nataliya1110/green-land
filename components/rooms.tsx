@@ -72,7 +72,7 @@ const roomPhotoSets: Record<string, string[]> = {
   ],
 }
 
-const defaultFeatureIcons = [Users, Utensils, Sunrise, Bath]
+const defaultFeatureIcons = [Users, Sunrise, Trees, Utensils, Bath]
 const mansardFeatureIcons = [Users, Sparkles, Trees, Coffee]
 
 export function Rooms() {
