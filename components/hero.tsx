@@ -102,7 +102,7 @@ export function Hero() {
           <button
             type="button"
             onClick={() => openBookingModal()}
-            className="cursor-pointer min-h-12 rounded-full bg-snow px-7 py-3.5 font-medium text-wood-dark transition-colors hover:bg-[#e7dccb]"
+            className="relative top-[10px] cursor-pointer min-h-12 rounded-full bg-snow px-7 py-3.5 font-medium text-wood-dark transition-colors hover:bg-[#e7dccb]"
           >
             {hero.ctaPrimary}
           </button>
