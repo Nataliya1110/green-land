@@ -37,16 +37,12 @@ const categoryIcons: Record<MenuCategoryId, typeof Coffee> = {
 
 export function Restaurant() {
   const { locale, t } = useLanguage()
-  const [activeCategory, setActiveCategory] = useState<'all' | MenuCategoryId | null>(null)
-  const [categoriesOpen, setCategoriesOpen] = useState(false)
+  const [activeCategory, setActiveCategory] = useState<MenuCategoryId | ''>('')
 
   const menu = restaurantMenus[locale]
-  const visibleCategories =
-    activeCategory === 'all'
-      ? menu.categories
-      : activeCategory
-        ? menu.categories.filter((category) => category.id === activeCategory)
-        : []
+  const visibleCategories = activeCategory
+    ? menu.categories.filter((category) => category.id === activeCategory)
+    : []
 
   const orderPhone = contacts.phones[0]
 
@@ -122,68 +118,34 @@ export function Restaurant() {
         </div>
 
         <div className="mt-12 rounded-3xl bg-card p-6 ring-1 ring-border md:p-10">
-           <div className="border-b border-border pb-6">
-              <button
-                type="button"
-                aria-expanded={categoriesOpen}
-                aria-controls="restaurant-menu-categories"
-                onClick={() => setCategoriesOpen((open) => !open)}
-                className="flex w-full items-center justify-between gap-4 rounded-xl text-left outline-none transition-colors hover:text-forest focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-4"
-              >
-                <span>
-                  <span className="block text-xs font-medium uppercase tracking-[0.22em] text-forest">
-                    GREEN LAND · {t.restaurant.eyebrow}
-                  </span>
-                  <span className="mt-2 block font-serif text-3xl font-medium text-wood-dark md:text-4xl">
-                    {menu.heading}
-                  </span>
-                  <span className="mt-2 block text-sm text-muted-foreground">
-                    {categoriesOpen ? 'Оберіть категорію меню' : 'Натисніть, щоб переглянути меню'}
-                  </span>
-                </span>
-                <span className={`flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-wood-dark transition-transform ${categoriesOpen ? 'rotate-180' : ''}`}>
-                  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </button>
-
-              {categoriesOpen ? (
-                <div id="restaurant-menu-categories" className="mt-6 flex flex-wrap gap-2" role="group" aria-label={menu.heading}>
-                  <button
-                    type="button"
-                    onClick={() => { setActiveCategory('all'); setCategoriesOpen(false) }}
-                    className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
-                      activeCategory === 'all'
-                        ? 'bg-forest text-snow'
-                        : 'bg-secondary/70 text-wood-dark hover:bg-secondary'
-                    }`}
-                  >
-                    {menu.allTab}
-                  </button>
-                  {menu.categories.map((category) => (
-                    <button
-                      key={category.id}
-                      type="button"
-                      onClick={() => { setActiveCategory(category.id); setCategoriesOpen(false) }}
-                      className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
-                        activeCategory === category.id
-                          ? 'bg-forest text-snow'
-                          : 'bg-secondary/70 text-wood-dark hover:bg-secondary'
-                      }`}
-                    >
-                      {category.title}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
+          <div className="border-b border-border pb-6">
+            <div className="font-serif text-3xl font-medium text-wood-dark md:text-4xl">
+              {menu.heading}
             </div>
+            <label htmlFor="restaurant-menu-category" className="mt-5 block text-sm font-medium text-wood-dark">
+              Оберіть категорію меню
+            </label>
+            <select
+              id="restaurant-menu-category"
+              value={activeCategory}
+              onChange={(event) => setActiveCategory(event.target.value as MenuCategoryId | '')}
+              className="mt-2 w-full max-w-xl appearance-none rounded-xl border border-border bg-background px-4 py-3 text-sm text-wood-dark outline-none transition-colors focus:border-forest focus:ring-2 focus:ring-forest/20"
+            >
+              <option value="">Оберіть категорію</option>
+              {menu.categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.title}
+                </option>
+              ))}
+            </select>
+          </div>
 
           <div
-            className={`mt-8 grid gap-x-12 gap-y-10 ${
-              activeCategory === 'all' ? 'lg:grid-cols-2' : 'grid-cols-1'
-            }`}
+            className=`mt-8 grid grid-cols-1 gap-x-12 gap-y-10`
           >
+            {activeCategory === '' ? (
+              <p className="text-sm text-muted-foreground">Оберіть категорію, щоб переглянути страви та ціни.</p>
+            ) : null}
             {visibleCategories.map((category) => {
               const Icon = categoryIcons[category.id]
               return (
@@ -197,14 +159,14 @@ export function Restaurant() {
 
                   <ul
                     className={`mt-4 divide-y divide-border/60 ${
-                      activeCategory !== 'all' ? 'grid gap-x-10 md:grid-cols-2 md:divide-y-0' : ''
+                      'grid gap-x-10 md:grid-cols-2 md:divide-y-0'
                     }`}
                   >
                     {category.items.map((item) => (
                       <li
                         key={item.name}
                         className={`flex items-baseline justify-between gap-4 py-3 ${
-                          activeCategory !== 'all' ? 'border-b border-border/60' : ''
+                          'border-b border-border/60'
                         }`}
                       >
                         <div>
