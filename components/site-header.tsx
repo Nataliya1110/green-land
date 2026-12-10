@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { Leaf, Menu, Phone, X } from 'lucide-react'
+import { AtSign, Instagram, Leaf, Menu, Music2, Phone, Send, X } from 'lucide-react'
 import { openBookingModal, useBookingModal } from '@/lib/booking'
-import { contacts, nav } from '@/lib/site'
+import { contacts, links, nav } from '@/lib/site'
 import { conversionContent } from '@/lib/i18n-conversion'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/components/language-provider'
@@ -31,6 +31,13 @@ export function SiteHeader() {
   const [showMobileBooking, setShowMobileBooking] = useState(false)
   const { isOpen: bookingModalOpen } = useBookingModal()
 
+  const socialLinks = [
+    { href: links.instagram, label: 'Instagram', Icon: Instagram },
+    { href: links.telegram, label: 'Telegram', Icon: Send },
+    { href: links.threads, label: 'Threads', Icon: AtSign },
+    { href: links.tiktok, label: 'TikTok', Icon: Music2 },
+  ]
+
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40)
@@ -51,8 +58,23 @@ export function SiteHeader() {
       <div className="border-b border-snow/10 bg-wood-dark/45 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 py-2 md:px-8">
           <LocalConditions />
-          <div className="flex items-center gap-4">
-            <div className="hidden items-center gap-4 text-xs text-snow/80 lg:flex">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 text-snow/80" aria-label="Social media">
+              {socialLinks.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="rounded-full p-1.5 transition-colors hover:bg-snow/10 hover:text-[#a8cc5c]"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+            <div className="hidden items-center gap-4 text-xs text-snow/80 xl:flex">
               {contacts.phones.map((phone) => (
                 <a
                   key={phone.href}
