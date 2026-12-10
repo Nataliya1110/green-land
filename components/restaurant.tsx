@@ -141,7 +141,7 @@ export function Restaurant() {
           </div>
 
           <div
-            className=`mt-8 grid grid-cols-1 gap-x-12 gap-y-10`
+            className="mt-8 grid grid-cols-1 gap-x-12 gap-y-10"
           >
             {activeCategory === '' ? (
               <p className="text-sm text-muted-foreground">Оберіть категорію, щоб переглянути страви та ціни.</p>
