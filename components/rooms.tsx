@@ -10,6 +10,7 @@ import {
   Coffee,
   Info,
   Maximize2,
+  PawPrint,
   Sparkles,
   Sunrise,
   Trees,
@@ -224,6 +225,17 @@ export function Rooms() {
                       )
                     })}
                   </ul>
+
+                  {room.id === 'apartments-1-2' || room.id === 'apartments-3' || room.id === 'rooms-1-4' || room.id === 'mansard-5-6' ? (
+                    <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-forest/5 px-3.5 py-3 text-sm text-wood-dark">
+                      <PawPrint className="mt-0.5 size-4 shrink-0 text-forest" aria-hidden="true" />
+                      <p className="leading-relaxed">
+                        {room.id === 'apartments-1-2' || room.id === 'apartments-3'
+                          ? ({ uk: 'Ми pet-friendly: раді бачити вас в апартаментах разом із домашніми улюбленцями.', en: 'We are pet-friendly: you are welcome to stay in our apartments with your pets.', ro: 'Suntem pet-friendly: vă așteptăm cu drag în apartamente alături de animalele de companie.', md: 'Suntem pet-friendly: vă așteptăm cu drag în apartamente alături de animalele de companie.', pl: 'Jesteśmy pet-friendly: zapraszamy do apartamentów razem z Waszymi pupilami.' }[locale])
+                          : ({ uk: 'Проживання з домашніми улюбленцями можливе за попереднім погодженням.', en: 'Pets are welcome in the rooms by prior arrangement.', ro: 'Cazarea cu animale de companie este posibilă cu acordul prealabil al administrației.', md: 'Cazarea cu animale de companie este posibilă cu acordul prealabil al administrației.', pl: 'Pobyt ze zwierzętami w pokojach jest możliwy po wcześniejszym uzgodnieniu.' }[locale])}
+                      </p>
+                    </div>
+                  ) : null}
 
                   <div className="mt-auto pt-6">
                     <div className="flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
