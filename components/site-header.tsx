@@ -145,7 +145,7 @@ export function SiteHeader() {
               onClick={() => openBookingModal()}
               className="flex min-h-12 w-full items-center justify-center rounded-full bg-snow px-6 py-3 text-sm font-semibold tracking-wide text-wood-dark transition-colors hover:bg-[#e7dccb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8cc5c]"
             >
-              {({ uk: 'Обрати дати → Залишити запит', en: 'Choose dates → Send request', ro: 'Alegeți datele → Trimiteți cererea', md: 'Alegeți datele → Trimiteți cererea', pl: 'Wybierz daty → Wyślij zapytanie' } as const)[locale]}
+              {({ uk: 'Дати → Запит', en: 'Dates → Request', ro: 'Date → Cerere', md: 'Date → Cerere', pl: 'Daty → Zapytanie' } as const)[locale]}
             </button>
           </div>
         </div>
