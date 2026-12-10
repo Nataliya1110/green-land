@@ -16,24 +16,22 @@ export function Hero() {
   const heroVideoRef = useRef<HTMLVideoElement>(null)
   const [soundEnabled, setSoundEnabled] = useState(false)
 
-  const toggleHeroSound = async () => {
+  const toggleHeroSound = () => {
     const video = heroVideoRef.current
     if (!video) return
 
-    if (soundEnabled) {
-      video.muted = true
-      setSoundEnabled(false)
-      return
-    }
-
-    video.muted = false
+    const enableSound = video.muted
+    video.muted = !enableSound
+    video.defaultMuted = !enableSound
     video.volume = 1
-    try {
-      await video.play()
-      setSoundEnabled(true)
-    } catch {
-      video.muted = true
-      setSoundEnabled(false)
+    setSoundEnabled(enableSound)
+
+    if (enableSound) {
+      void video.play().catch(() => {
+        video.muted = true
+        video.defaultMuted = true
+        setSoundEnabled(false)
+      })
     }
   }
 
@@ -59,7 +57,7 @@ export function Hero() {
         onClick={toggleHeroSound}
         aria-label={soundEnabled ? 'Вимкнути звук відео' : 'Увімкнути звук відео'}
         aria-pressed={soundEnabled}
-        className="absolute right-5 top-24 z-40 inline-flex min-h-11 items-center gap-2 rounded-full border border-snow/35 bg-wood-dark/65 px-4 py-2 text-sm font-medium text-snow shadow-lg backdrop-blur-sm transition-colors hover:bg-wood-dark/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snow"
+        className="fixed bottom-5 right-5 z-[100] inline-flex min-h-11 items-center gap-2 rounded-full border border-snow/45 bg-wood-dark/80 px-4 py-2 text-sm font-medium text-snow shadow-xl backdrop-blur-md transition-colors hover:bg-wood-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snow sm:bottom-7 sm:right-7"
       >
         {soundEnabled ? <Volume2 className="size-4" aria-hidden="true" /> : <VolumeX className="size-4" aria-hidden="true" />}
         {soundEnabled ? 'Вимкнути звук' : 'Увімкнути звук'}
