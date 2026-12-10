@@ -79,6 +79,15 @@ const groups = [
   },
 ]
 
+const startAddress = 'Шале Green Land, вул. Росиш, 648-В, Поляниця, Україна'
+const directionsLabel = {
+  uk: 'Прокласти маршрут у Google Maps',
+  en: 'Get directions in Google Maps',
+  ro: 'Deschide ruta în Google Maps',
+  md: 'Deschide ruta în Google Maps',
+  pl: 'Wyznacz trasę w Google Maps',
+} as const
+
 const reminders = [
   ['Гори мають свій графік', 'Навіть якщо зранку світить сонце, після обіду погода на вершинах може передумати — у походи вирушай у першій половині дня.'],
   ['Взуття вирішує все', 'Кросівки з гладкою підошвою залиш для кав’ярень, а на стежки до водоспадів чи вершин бери зручне взуття з хорошим зчепленням.'],
@@ -123,6 +132,28 @@ export default function NearbyRoutesPage({ locale = 'uk' }: { locale?: Locale })
             <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2"><Footprints className="size-4 text-wood" /> {copy?.walk ?? 'Піші прогулянки'}</span>
           </div>
 
+          <section className="mt-12 overflow-hidden rounded-3xl border border-border bg-card shadow-sm" aria-label="Карта маршрутів">
+            <div className="p-6 md:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-wood">GREEN LAND · GOOGLE MAPS</p>
+              <h2 className="mt-2 font-serif text-3xl font-medium text-wood-dark md:text-4xl">
+                {copy?.mapTitle ?? 'Карта локацій і маршрутів'}
+              </h2>
+              <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+                {copy?.mapText ?? 'На карті — район Поляниці, Буковеля та навколишніх Карпат. Для кожної локації нижче є окреме посилання Google Maps з маршрутом від Шале Green Land.'}
+              </p>
+            </div>
+            <iframe
+              title="Карта Поляниці, Буковеля та околиць"
+              src="https://www.google.com/maps?q=48.344518,24.4319733&z=11&hl=uk&output=embed"
+              width="100%"
+              height="460"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block w-full border-0"
+              allowFullScreen
+            />
+          </section>
+
           <div className="mt-16 space-y-20">
             {displayGroups.map((group) => (
               <section key={group.number} aria-labelledby={`group-${group.number}`}>
@@ -143,6 +174,15 @@ export default function NearbyRoutesPage({ locale = 'uk' }: { locale?: Locale })
                         <Clock className="mt-0.5 size-4 shrink-0" /> {distance}
                       </p>
                       <p className="mt-4 leading-relaxed text-muted-foreground">{description}</p>
+                      <a
+                        href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(startAddress)}&destination=${encodeURIComponent(title)}&travelmode=driving`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest underline-offset-4 transition-colors hover:underline"
+                      >
+                        <MapPin className="size-4" aria-hidden="true" />
+                        {directionsLabel[locale]}
+                      </a>
                     </article>
                   ))}
                 </div>
