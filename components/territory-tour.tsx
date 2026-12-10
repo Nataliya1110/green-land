@@ -10,7 +10,7 @@ const copy = {
   uk: {
     eyebrow: 'Огляд території',
     title: 'GREEN LAND з висоти пташиного польоту',
-    text: 'Перегляньте відеоогляд і відкрийте потрібні розділи комплексу. Точні точки на схемі додамо після звірки їхнього розташування з відео.',
+    text: 'Перегляньте відеоогляд і відкрийте потрібні розділи комплексу.',
     video: 'Відеоогляд території GREEN LAND',
     choose: 'Оберіть, що хочете побачити',
     items: [
@@ -24,7 +24,7 @@ const copy = {
   en: {
     eyebrow: 'Explore the grounds',
     title: 'GREEN LAND from above',
-    text: 'Watch the video tour and open the relevant areas of the property. Exact map pins will be added after verifying their positions against the footage.',
+    text: 'Watch the video tour and explore the different areas of the property.',
     video: 'Aerial video tour of GREEN LAND',
     choose: 'Choose what you would like to explore',
     items: [
@@ -38,7 +38,7 @@ const copy = {
   ro: {
     eyebrow: 'Descoperiți proprietatea',
     title: 'GREEN LAND văzut de sus',
-    text: 'Urmăriți prezentarea video și deschideți secțiunile complexului. Marcajele exacte pe hartă vor fi adăugate după verificarea pozițiilor în filmare.',
+    text: 'Urmăriți prezentarea video și descoperiți diferitele zone ale complexului.',
     video: 'Prezentare video aeriană GREEN LAND',
     choose: 'Alegeți ce doriți să descoperiți',
     items: [
@@ -52,7 +52,7 @@ const copy = {
   md: {
     eyebrow: 'Descoperiți proprietatea',
     title: 'GREEN LAND văzut de sus',
-    text: 'Urmăriți prezentarea video și deschideți secțiunile complexului. Marcajele exacte pe hartă vor fi adăugate după verificarea pozițiilor în filmare.',
+    text: 'Urmăriți prezentarea video și descoperiți diferitele zone ale complexului.',
     video: 'Prezentare video aeriană GREEN LAND',
     choose: 'Alegeți ce doriți să descoperiți',
     items: [
@@ -66,7 +66,7 @@ const copy = {
   pl: {
     eyebrow: 'Poznaj teren',
     title: 'GREEN LAND z lotu ptaka',
-    text: 'Obejrzyj film i przejdź do wybranych części obiektu. Dokładne punkty na mapie dodamy po sprawdzeniu ich położenia na nagraniu.',
+    text: 'Obejrzyj film i poznaj różne części obiektu.',
     video: 'Filmowy przegląd GREEN LAND z lotu ptaka',
     choose: 'Wybierz, co chcesz zobaczyć',
     items: [
