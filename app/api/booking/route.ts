@@ -129,6 +129,7 @@ export async function POST(request: Request) {
       ].join('\n')
     : [
         '🔔 НОВА ЗАЯВКА НА БРОНЮВАННЯ — GREEN LAND',
+        '🏷️ ЗНИЖКА −5% — бронювання через сайт GREEN LAND (врахувати під час розрахунку)',
         '',
         `Ім’я: ${name}`,
         `Контакт: ${contact}`,
