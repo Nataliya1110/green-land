@@ -247,7 +247,13 @@ export function Rooms() {
                         onClick={() => openBookingModal(room.id)}
                         className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-medium text-snow transition-colors hover:bg-wood-dark"
                       >
-                        {room.cta}
+                        {({
+                          uk: 'Дізнатись вільну дату та актуальну ціну',
+                          en: 'Check available dates and current price',
+                          ro: 'Află datele disponibile și prețul actual',
+                          md: 'Află datele disponibile și prețul actual',
+                          pl: 'Sprawdź dostępne terminy i aktualną cenę',
+                        }[locale])}
                         <ArrowUpRight className="size-4" aria-hidden="true" />
                       </button>
                     </div>
