@@ -13,6 +13,13 @@ const googleMapsLocationUrl = 'https://www.google.com/maps/search/?api=1&query=4
 export function Hero() {
   const { locale, t } = useLanguage()
   const hero = conversionContent[locale].hero
+  const bookingOffer = {
+    uk: { title: 'Бронюйте через сайт — отримуйте знижку 5%', action: 'Забронювати зі знижкою' },
+    en: { title: 'Book directly through our website and get 5% off', action: 'Book with 5% off' },
+    ro: { title: 'Rezervă direct pe site și primești 5% reducere', action: 'Rezervă cu reducere' },
+    md: { title: 'Rezervă direct pe site și primești 5% reducere', action: 'Rezervă cu reducere' },
+    pl: { title: 'Rezerwuj bezpośrednio przez stronę i otrzymaj 5% rabatu', action: 'Rezerwuj z rabatem' },
+  }[locale]
   const heroVideoRef = useRef<HTMLVideoElement>(null)
   const [soundEnabled, setSoundEnabled] = useState(false)
 
@@ -138,6 +145,22 @@ export function Hero() {
             {hero.ctaSecondary}
             <ArrowDown className="size-4" aria-hidden="true" />
           </a>
+        </div>
+
+        <div className="mt-7 flex max-w-2xl flex-col gap-3 rounded-2xl border border-[#a8cc5c]/55 bg-wood-dark/75 px-5 py-4 shadow-xl backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+          <div className="flex items-center gap-3">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#a8cc5c]/15 text-[#c7e58c]">
+              <span className="text-xl font-semibold">5%</span>
+            </span>
+            <p className="text-sm font-medium leading-snug text-snow sm:text-base">{bookingOffer.title}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => openBookingModal()}
+            className="min-h-11 shrink-0 rounded-full bg-[#a8cc5c] px-5 py-2.5 text-sm font-semibold text-wood-dark transition-colors hover:bg-[#b9d978]"
+          >
+            {bookingOffer.action}
+          </button>
         </div>
 
         <p className="mt-3.5 text-xs tracking-wide text-snow/75 sm:text-sm">
