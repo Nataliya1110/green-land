@@ -114,12 +114,12 @@ export function TerritoryTour() {
                 const Icon = icons[index]
                 const selected = active === index
                 return (
-                  <button
+                  <a
                     key={item.href}
-                    type="button"
+                    href={item.href}
                     onClick={() => setActive(index)}
-                    aria-pressed={selected}
-                    className={`flex w-full items-start gap-4 rounded-xl border p-4 text-left transition-colors ${selected ? 'border-[#a8cc5c] bg-white/10' : 'border-white/15 bg-white/[0.03] hover:bg-white/[0.08]'}`}
+                    aria-current={selected ? 'location' : undefined}
+                    className={`flex w-full items-start gap-4 rounded-xl border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8cc5c] ${selected ? 'border-[#a8cc5c] bg-white/10' : 'border-white/15 bg-white/[0.03] hover:bg-white/[0.08]'}`}
                   >
                     <span className="mt-0.5 rounded-lg bg-white/10 p-2 text-[#a8cc5c]">
                       <Icon className="size-5" aria-hidden="true" />
@@ -128,7 +128,7 @@ export function TerritoryTour() {
                       <span className="block font-medium text-white">{item.title}</span>
                       <span className="mt-1 block text-sm leading-relaxed text-white/65">{item.text}</span>
                     </span>
-                  </button>
+                  </a>
                 )
               })}
             </div>
