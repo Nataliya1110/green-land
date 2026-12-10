@@ -37,12 +37,16 @@ const categoryIcons: Record<MenuCategoryId, typeof Coffee> = {
 
 export function Restaurant() {
   const { locale, t } = useLanguage()
-  const [activeCategory, setActiveCategory] = useState<MenuCategoryId | ''>('')
+  type ActiveMenuCategory = MenuCategoryId | 'all' | ''
+
+  const [activeCategory, setActiveCategory] = useState<ActiveMenuCategory>('')
 
   const menu = restaurantMenus[locale]
-  const visibleCategories = activeCategory
-    ? menu.categories.filter((category) => category.id === activeCategory)
-    : []
+  const visibleCategories = activeCategory === 'all'
+    ? menu.categories
+    : activeCategory
+      ? menu.categories.filter((category) => category.id === activeCategory)
+      : []
 
   const orderPhone = contacts.phones[0]
 
@@ -128,10 +132,11 @@ export function Restaurant() {
             <select
               id="restaurant-menu-category"
               value={activeCategory}
-              onChange={(event) => setActiveCategory(event.target.value as MenuCategoryId | '')}
+              onChange={(event) => setActiveCategory(event.target.value as ActiveMenuCategory)}
               className="mt-2 w-full max-w-xl appearance-none rounded-xl border border-border bg-background px-4 py-3 text-sm text-wood-dark outline-none transition-colors focus:border-forest focus:ring-2 focus:ring-forest/20"
             >
               <option value="">Оберіть категорію</option>
+              <option value="all">{menu.allTab}</option>
               {menu.categories.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.title}
