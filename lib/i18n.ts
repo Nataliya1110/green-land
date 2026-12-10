@@ -244,7 +244,7 @@ export const translations: Record<Locale, SiteContent> = {
       eyebrow: 'Проживання',
       title: 'Дерев\u2019яні шале з панорамними вікнами',
       text: 'Кожен номер оздоблений натуральним деревом і відкриває вид на гори, ліс або світанок.',
-      cta: 'Забронювати в Instagram Direct',
+      cta: 'Забронювати',
       items: [
         {
           image: '/media/photo-12.jpg',
@@ -466,7 +466,7 @@ export const translations: Record<Locale, SiteContent> = {
       eyebrow: 'Accommodation',
       title: 'Wooden chalets with panoramic windows',
       text: 'Every room is finished in natural wood and opens onto mountain ridges, forest or sunrise.',
-      cta: 'Book via Instagram Direct',
+      cta: 'Book now',
       items: [
         {
           image: '/media/photo-12.jpg',
@@ -688,7 +688,7 @@ export const translations: Record<Locale, SiteContent> = {
       eyebrow: 'Cazare',
       title: 'Cabane din lemn cu ferestre panoramice',
       text: 'Fiecare cameră este finisată cu lemn natural și oferă priveliști spre munți, pădure sau răsărit.',
-      cta: 'Rezervă în Instagram Direct',
+      cta: 'Rezervă',
       items: [
         {
           image: '/media/photo-12.jpg',
