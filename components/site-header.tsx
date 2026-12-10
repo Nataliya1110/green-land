@@ -113,9 +113,11 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => openBookingModal()}
-            className="relative top-[20px] hidden cursor-pointer rounded-full bg-snow px-5 py-2 text-sm font-medium text-wood-dark transition-colors hover:bg-[#e7dccb] sm:inline-block"
+            aria-label={({ uk: 'Забронювати зі знижкою 5%', en: 'Book with 5% off', ro: 'Rezervă cu 5% reducere', md: 'Rezervă cu 5% reducere', pl: 'Rezerwuj z rabatem 5%' } as const)[locale]}
+            className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[#a8cc5c]/70 bg-wood-dark/85 px-4 py-2 text-snow shadow-lg backdrop-blur-sm transition-colors hover:bg-wood-dark sm:inline-flex"
           >
-            {t.header.book}
+            <span className="text-lg font-bold leading-none text-[#c7e58c]">−5%</span>
+            <span className="text-xs font-semibold sm:text-sm">{({ uk: 'Знижка при бронюванні на сайті', en: 'Book direct & save', ro: 'Rezervă direct și economisește', md: 'Rezervă direct și economisește', pl: 'Rezerwuj bezpośrednio i oszczędzaj' } as const)[locale]}</span>
           </button>
           <button
             type="button"
