@@ -26,7 +26,7 @@ import { LazyVideo } from './lazy-video'
 const promoVideoSrc = '/assets/aistudio/ig_highlight_story_001_video_1939f958.mp4'
 
 const fotoUrl = (folder: string, filename: string) =>
-  `https://raw.githubusercontent.com/Nataliya1110/FOTO/main/${encodeURIComponent(folder)}/${encodeURIComponent(filename)}`
+  `/media/rooms/${encodeURIComponent(folder)}/${encodeURIComponent(filename)}`
 
 const roomPhotoSets: Record<string, string[]> = {
   'apartments-1-2': [
