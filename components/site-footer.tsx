@@ -10,9 +10,14 @@ export function SiteFooter() {
   const pathname = usePathname()
   const navHref = (href: string) => {
     const prefix = locale === 'uk' ? '' : `/${locale}`
-    if (href === '/routes') return `${prefix}/routes` || '/routes'
-    if (href.startsWith('#') && pathname.endsWith('/routes')) return prefix ? `${prefix}${href}` : `/${href}`
-    if (href.startsWith('#') && pathname !== '/' && !/^\/(en|ro|md|pl)$/.test(pathname)) return `/${href}`
+    const segments = (pathname ?? '').split('/').filter(Boolean)
+    const isHome = segments.length === 0 || (segments.length === 1 && ['en', 'ro', 'md', 'pl'].includes(segments[0]))
+
+    if (href.startsWith('#')) {
+      return isHome ? href : `${prefix}/${href}`
+    }
+
+    if (href.startsWith('/')) return `${prefix}${href}`
     return href
   }
 
