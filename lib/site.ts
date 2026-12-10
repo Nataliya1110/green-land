@@ -6,6 +6,7 @@ export const shareImage = '/media/hero-bukovel.png'
 export const links = {
   instagram: 'https://www.instagram.com/green_land_bukovel',
   instagramDirect: 'https://ig.me/m/green_land_bukovel',
+  telegram: 'https://t.me/green_land_bukovel',
   threads: 'https://www.threads.com/@green_land_bukovel',
   tiktok: 'https://www.tiktok.com/@green.land.bukovel',
   maps: 'https://maps.app.goo.gl/b4MdAnCAY1bemGDD6',
