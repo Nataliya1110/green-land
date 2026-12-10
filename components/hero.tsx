@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { useRef } from 'react'
 import { ArrowDown, Car, MapPin, Mountain, UtensilsCrossed } from 'lucide-react'
 import { openBookingModal } from '@/lib/booking'
 import { conversionContent } from '@/lib/i18n-conversion'
@@ -8,11 +9,21 @@ import { useLanguage } from './language-provider'
 
 const bulletIcons = [Mountain, UtensilsCrossed, Car]
 const heroVideoId = '5VwBcgd0998'
-const heroVideoUrl = `https://www.youtube-nocookie.com/embed/${heroVideoId}?autoplay=1&mute=1&loop=1&playlist=${heroVideoId}&controls=0&playsinline=1&rel=0`
+const heroVideoUrl = `https://www.youtube-nocookie.com/embed/${heroVideoId}?autoplay=1&mute=1&loop=1&playlist=${heroVideoId}&controls=0&playsinline=1&rel=0&enablejsapi=1`
 
 export function Hero() {
   const { locale, t } = useLanguage()
   const hero = conversionContent[locale].hero
+  const heroVideoRef = useRef<HTMLIFrameElement>(null)
+
+  const keepHeroVideoMuted = () => {
+    const player = heroVideoRef.current?.contentWindow
+    if (!player) return
+
+    const targetOrigin = 'https://www.youtube-nocookie.com'
+    player.postMessage(JSON.stringify({ event: 'command', func: 'mute', args: [] }), targetOrigin)
+    player.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [0] }), targetOrigin)
+  }
   return (
     <section id="top" className="relative flex min-h-svh items-end overflow-hidden bg-wood-dark">
       <Image
@@ -25,6 +36,8 @@ export function Hero() {
         className="animate-slow-zoom z-0 object-cover"
       />
       <iframe
+        ref={heroVideoRef}
+        onLoad={keepHeroVideoMuted}
         src={heroVideoUrl}
         title="Green Land Bukovel — video"
         aria-hidden="true"
