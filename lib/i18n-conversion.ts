@@ -208,6 +208,13 @@ export const conversionContent: Record<Locale, ConversionContent> = {
           price: 'від 5 000 ₴ / ніч · залежно від сезону',
           cta: 'Дізнатися вільні дати та ціну',
         },
+      ],
+      usefulInfoTitle: 'Що входить у вартість та умови проживання',
+      usefulInfoItems: [
+        {
+          label: 'Включено у вартість',
+          text: 'Постільна білизна, рушники, фен, засоби гігієни, Wi-Fi та автономне енергозабезпечення для комфорту під час перебоїв з електрикою.',
+        },
         {
           label: 'За додаткову плату',
           text: 'Харчування в ресторані GREEN LAND та трансфер від вокзалу до шале.',
@@ -476,6 +483,13 @@ export const conversionContent: Record<Locale, ConversionContent> = {
           ],
           price: 'from 5,000 ₴ / night · depending on season',
           cta: 'Check Dates & Pricing',
+        },
+      ],
+      usefulInfoTitle: 'What’s included and useful stay information',
+      usefulInfoItems: [
+        {
+          label: 'Included in the room rate',
+          text: 'Bed linen, towels, hairdryer, toiletries, Wi-Fi and autonomous power supply to support your comfort during power outages.',
         },
         {
           label: 'Available at an extra charge',
@@ -746,6 +760,13 @@ export const conversionContent: Record<Locale, ConversionContent> = {
           price: 'de la 5 000 ₴ / noapte · în funcție de sezon',
           cta: 'Află datele și prețul',
         },
+      ],
+      usefulInfoTitle: 'Ce este inclus și informații utile despre cazare',
+      usefulInfoItems: [
+        {
+          label: 'Inclus în preț',
+          text: 'Lenjerie de pat, prosoape, uscător de păr, produse de igienă, Wi-Fi și alimentare autonomă cu energie pentru confort în timpul întreruperilor de curent.',
+        },
         {
           label: 'Contra cost suplimentar',
           text: 'Mese la restaurantul GREEN LAND și transfer de la gară până la cabană.',
@@ -1006,6 +1027,13 @@ export const conversionContent: Record<Locale, ConversionContent> = {
           price: 'de la 5 000 ₴ / noapte · în funcție de sezon',
           cta: 'Aflați datele și prețul',
         },
+      ],
+      usefulInfoTitle: 'Ce este inclus și informații utile despre cazare',
+      usefulInfoItems: [
+        {
+          label: 'Inclus în preț',
+          text: 'Lenjerie de pat, prosoape, uscător de păr, produse de igienă, Wi-Fi și alimentare autonomă cu energie pentru confort în timpul întreruperilor de curent.',
+        },
         {
           label: 'Contra plată suplimentară',
           text: 'Mese la restaurantul GREEN LAND și transfer de la gară până la cabană.',
@@ -1265,6 +1293,13 @@ export const conversionContent: Record<Locale, ConversionContent> = {
           ],
           price: 'od 5 000 ₴ / noc · w zależności od sezonu',
           cta: 'Sprawdź terminy i cenę',
+        },
+      ],
+      usefulInfoTitle: 'Co zawiera cena i przydatne informacje o pobycie',
+      usefulInfoItems: [
+        {
+          label: 'W cenie pobytu',
+          text: 'Pościel, ręczniki, suszarka do włosów, kosmetyki i środki higieniczne, Wi-Fi oraz autonomiczne zasilanie zapewniające komfort podczas przerw w dostawie prądu.',
         },
         {
           label: 'Usługi dodatkowo płatne',
