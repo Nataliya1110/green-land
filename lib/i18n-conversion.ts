@@ -212,7 +212,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       usefulInfoItems: [
         {
           label: 'Включено у вартість',
-          text: 'Постільна білизна, рушники, фен, засоби гігієни, Wi-Fi та автономне енергозабезпечення на випадок відключень світла.',
+          text: 'Постільна білизна, рушники, фен, засоби гігієни, Wi-Fi, автономне енергозабезпечення на випадок відключень світла та паркування автомобіля.',
         },
         {
           label: 'Не входить у вартість',
@@ -220,7 +220,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
         },
         {
           label: 'За додаткову плату',
-          text: 'Харчування в ресторані GREEN LAND (щодня з 09:00 до 20:00). Трансфер від залізничної станції Татарів — 700 ₴.',
+          text: 'Харчування в ресторані GREEN LAND (щодня з 09:00 до 20:00). Трансфер від залізничної станції Татарів — 700 ₴. Масаж — за попереднім узгодженням.',
         },
         {
           label: 'За попереднім узгодженням',
@@ -487,11 +487,11 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       usefulInfoItems: [
         {
           label: 'Included in the room rate',
-          text: 'Bed linen, towels, hairdryer, toiletries, Wi-Fi and autonomous power supply to support your comfort during power outages.',
+          text: 'Bed linen, towels, hairdryer, toiletries, Wi-Fi, backup power during outages and car parking.',
         },
         {
           label: 'Available at an extra charge',
-          text: 'Meals at the GREEN LAND restaurant and transfers from the railway station to the chalet.',
+          text: 'Meals at the GREEN LAND restaurant, transfers from the railway station to the chalet, and massage by prior arrangement.',
         },
         {
           label: 'By prior arrangement',
@@ -762,11 +762,11 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       usefulInfoItems: [
         {
           label: 'Inclus în preț',
-          text: 'Lenjerie de pat, prosoape, uscător de păr, produse de igienă, Wi-Fi și alimentare autonomă cu energie pentru confort în timpul întreruperilor de curent.',
+          text: 'Lenjerie de pat, prosoape, uscător de păr, produse de igienă, Wi-Fi, alimentare autonomă cu energie în timpul întreruperilor de curent și parcare pentru autoturism.',
         },
         {
           label: 'Contra cost suplimentar',
-          text: 'Mese la restaurantul GREEN LAND și transfer de la gară până la cabană.',
+          text: 'Mese la restaurantul GREEN LAND, transfer de la gară până la cabană și masaj cu programare prealabilă.',
         },
         {
           label: 'Cu acord prealabil',
@@ -1028,11 +1028,11 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       usefulInfoItems: [
         {
           label: 'Inclus în preț',
-          text: 'Lenjerie de pat, prosoape, uscător de păr, produse de igienă, Wi-Fi și alimentare autonomă cu energie pentru confort în timpul întreruperilor de curent.',
+          text: 'Lenjerie de pat, prosoape, uscător de păr, produse de igienă, Wi-Fi, alimentare autonomă cu energie în timpul întreruperilor de curent și parcare pentru autoturism.',
         },
         {
           label: 'Contra plată suplimentară',
-          text: 'Mese la restaurantul GREEN LAND și transfer de la gară până la cabană.',
+          text: 'Mese la restaurantul GREEN LAND, transfer de la gară până la cabană și masaj cu programare prealabilă.',
         },
         {
           label: 'Cu coordonare prealabilă',
@@ -1294,11 +1294,11 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       usefulInfoItems: [
         {
           label: 'W cenie pobytu',
-          text: 'Pościel, ręczniki, suszarka do włosów, kosmetyki i środki higieniczne, Wi-Fi oraz autonomiczne zasilanie zapewniające komfort podczas przerw w dostawie prądu.',
+          text: 'Pościel, ręczniki, suszarka do włosów, kosmetyki i środki higieniczne, Wi-Fi, awaryjne zasilanie podczas przerw w dostawie prądu oraz parking dla samochodu.',
         },
         {
           label: 'Usługi dodatkowo płatne',
-          text: 'Posiłki w restauracji GREEN LAND oraz transfer z dworca do domku.',
+          text: 'Posiłki w restauracji GREEN LAND, transfer z dworca do domku oraz masaż po wcześniejszym uzgodnieniu.',
         },
         {
           label: 'Po wcześniejszym uzgodnieniu',
