@@ -7,7 +7,7 @@ import { conversionContent } from '@/lib/i18n-conversion'
 import { useLanguage } from './language-provider'
 
 const bulletIcons = [Mountain, UtensilsCrossed, Car]
-const heroVideoUrl = 'https://raw.githubusercontent.com/Nataliya1110/FOTO/main/2.mp4'
+const heroVideoUrl = '/media/video-2.mp4'
 const googleMapsLocationUrl = 'https://www.google.com/maps/search/?api=1&query=48.344518%2C24.4319733'
 
 export function Hero() {
