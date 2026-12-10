@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { AtSign, Instagram, Leaf, Menu, Music2, Phone, Send, X } from 'lucide-react'
+import { AtSign, Camera, Leaf, Menu, Music2, Phone, Send, X } from 'lucide-react'
 import { openBookingModal, useBookingModal } from '@/lib/booking'
 import { contacts, links, nav } from '@/lib/site'
 import { conversionContent } from '@/lib/i18n-conversion'
@@ -32,7 +32,7 @@ export function SiteHeader() {
   const { isOpen: bookingModalOpen } = useBookingModal()
 
   const socialLinks = [
-    { href: links.instagram, label: 'Instagram', Icon: Instagram },
+    { href: links.instagram, label: 'Instagram', Icon: Camera },
     { href: links.telegram, label: 'Telegram', Icon: Send },
     { href: links.threads, label: 'Threads', Icon: AtSign },
     { href: links.tiktok, label: 'TikTok', Icon: Music2 },
