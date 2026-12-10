@@ -17,7 +17,6 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
-        <TerritoryTour />
         <Rooms />
         <Retreats />
         <About />
@@ -25,6 +24,7 @@ export default function Page() {
         <Gallery />
         <Faq />
         <AdditionalExperiences />
+        <TerritoryTour />
       </main>
       <SiteFooter />
       <BookingModal />
