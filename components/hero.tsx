@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, Car, MapPin, Mountain, UtensilsCrossed, Volume2, VolumeX } from 'lucide-react'
 import { openBookingModal } from '@/lib/booking'
 import { conversionContent } from '@/lib/i18n-conversion'
@@ -15,6 +15,31 @@ export function Hero() {
   const hero = conversionContent[locale].hero
   const heroVideoRef = useRef<HTMLVideoElement>(null)
   const [soundEnabled, setSoundEnabled] = useState(false)
+
+  useEffect(() => {
+    const enableSoundAfterInteraction = (event: PointerEvent) => {
+      const target = event.target
+      if (target instanceof Element && target.closest('[data-hero-sound-toggle]')) return
+
+      const video = heroVideoRef.current
+      if (!video || !video.muted) return
+
+      video.muted = false
+      video.defaultMuted = false
+      video.volume = 1
+      void video.play().then(() => {
+        setSoundEnabled(true)
+        window.removeEventListener('pointerdown', enableSoundAfterInteraction)
+      }).catch(() => {
+        video.muted = true
+        video.defaultMuted = true
+        setSoundEnabled(false)
+      })
+    }
+
+    window.addEventListener('pointerdown', enableSoundAfterInteraction)
+    return () => window.removeEventListener('pointerdown', enableSoundAfterInteraction)
+  }, [])
 
   const toggleHeroSound = () => {
     const video = heroVideoRef.current
