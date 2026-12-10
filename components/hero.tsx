@@ -10,6 +10,7 @@ import { useLanguage } from './language-provider'
 const bulletIcons = [Mountain, UtensilsCrossed, Car]
 const heroVideoId = '5VwBcgd0998'
 const heroVideoUrl = `https://www.youtube-nocookie.com/embed/${heroVideoId}?autoplay=1&mute=1&loop=1&playlist=${heroVideoId}&controls=0&playsinline=1&rel=0&enablejsapi=1`
+const googleMapsLocationUrl = 'https://www.google.com/maps/search/?api=1&query=48.344518%2C24.4319733'
 
 export function Hero() {
   const { locale, t } = useLanguage()
@@ -50,10 +51,16 @@ export function Hero() {
       <div className="absolute inset-0 z-20 bg-gradient-to-b from-wood-dark/85 via-wood-dark/65 to-wood-dark/90" />
 
       <div className="relative z-30 mx-auto w-full max-w-7xl px-5 pb-16 pt-36 md:px-8 md:pb-24">
-        <p className="mb-4 inline-flex items-center gap-2 rounded-md border border-snow/20 bg-wood-dark/55 px-3 py-1.5 text-xs font-medium tracking-wide text-snow/95 backdrop-blur-sm sm:text-sm">
+        <a
+          href={googleMapsLocationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${hero.badge} — відкрити Google Maps з координатами 48.344518, 24.431973`}
+          className="mb-4 inline-flex items-center gap-2 rounded-md border border-snow/20 bg-wood-dark/55 px-3 py-1.5 text-xs font-medium tracking-wide text-snow/95 backdrop-blur-sm transition-colors hover:border-snow/45 hover:bg-wood-dark/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snow sm:text-sm"
+        >
           <MapPin className="size-3.5 shrink-0 text-[#a8cc5c]" aria-hidden="true" />
           <span>{hero.badge}</span>
-        </p>
+        </a>
 
         <h1 className="max-w-4xl text-balance font-serif text-4xl font-medium leading-[1.06] text-snow sm:text-5xl md:text-6xl lg:text-6xl">
           {hero.title}
