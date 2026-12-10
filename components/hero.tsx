@@ -134,9 +134,14 @@ export function Hero() {
           <button
             type="button"
             onClick={() => openBookingModal()}
-            className="relative top-[10px] cursor-pointer min-h-12 rounded-full bg-snow px-7 py-3.5 font-medium text-wood-dark transition-colors hover:bg-[#e7dccb]"
+            aria-label={bookingOffer.action}
+            className="flex min-h-14 max-w-2xl flex-col items-start justify-center gap-1 rounded-2xl border border-[#a8cc5c]/65 bg-wood-dark/80 px-5 py-3 text-left text-snow shadow-xl backdrop-blur-md transition-colors hover:bg-wood-dark sm:flex-row sm:items-center sm:gap-4 sm:px-6"
           >
-            {hero.ctaPrimary}
+            <span className="flex items-center gap-2 text-[#c7e58c]">
+              <span className="text-2xl font-bold leading-none">−5%</span>
+              <span className="text-xs font-semibold uppercase tracking-wide">GREEN LAND</span>
+            </span>
+            <span className="text-sm font-semibold leading-snug sm:text-base">{bookingOffer.title}</span>
           </button>
           <a
             href="#rooms"
@@ -145,22 +150,6 @@ export function Hero() {
             {hero.ctaSecondary}
             <ArrowDown className="size-4" aria-hidden="true" />
           </a>
-        </div>
-
-        <div className="mt-7 flex max-w-2xl flex-col gap-3 rounded-2xl border border-[#a8cc5c]/55 bg-wood-dark/75 px-5 py-4 shadow-xl backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:gap-5">
-          <div className="flex items-center gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#a8cc5c]/15 text-[#c7e58c]">
-              <span className="text-xl font-semibold">5%</span>
-            </span>
-            <p className="text-sm font-medium leading-snug text-snow sm:text-base">{bookingOffer.title}</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => openBookingModal()}
-            className="min-h-11 shrink-0 rounded-full bg-[#a8cc5c] px-5 py-2.5 text-sm font-semibold text-wood-dark transition-colors hover:bg-[#b9d978]"
-          >
-            {bookingOffer.action}
-          </button>
         </div>
 
         <p className="mt-3.5 text-xs tracking-wide text-snow/75 sm:text-sm">
