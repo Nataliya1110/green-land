@@ -136,10 +136,10 @@ export default function NearbyRoutesPage({ locale = 'uk' }: { locale?: Locale })
             <div className="p-6 md:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-wood">GREEN LAND · GOOGLE MAPS</p>
               <h2 className="mt-2 font-serif text-3xl font-medium text-wood-dark md:text-4xl">
-                {copy?.mapTitle ?? 'Карта локацій і маршрутів'}
+                'Карта локацій і маршрутів'
               </h2>
               <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
-                {copy?.mapText ?? 'На карті — район Поляниці, Буковеля та навколишніх Карпат. Для кожної локації нижче є окреме посилання Google Maps з маршрутом від Шале Green Land.'}
+                'На карті — район Поляниці, Буковеля та навколишніх Карпат. Для кожної локації нижче є окреме посилання Google Maps з маршрутом від Шале Green Land.'
               </p>
             </div>
             <iframe
