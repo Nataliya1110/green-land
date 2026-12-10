@@ -48,7 +48,7 @@ export function Hero() {
         loading="eager"
         className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0"
       />
-      <div className="absolute inset-0 z-20 bg-gradient-to-b from-wood-dark/85 via-wood-dark/65 to-wood-dark/90" />
+      <div className="absolute inset-0 z-20 bg-gradient-to-b from-wood-dark/55 via-wood-dark/35 to-wood-dark/65" />
 
       <div className="relative z-30 mx-auto w-full max-w-7xl px-5 pb-16 pt-36 md:px-8 md:pb-24">
         <a
