@@ -131,18 +131,6 @@ export function Hero() {
         </ul>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <button
-            type="button"
-            onClick={() => openBookingModal()}
-            aria-label={bookingOffer.action}
-            className="flex min-h-14 max-w-2xl flex-col items-start justify-center gap-1 rounded-2xl border border-[#a8cc5c]/65 bg-wood-dark/80 px-5 py-3 text-left text-snow shadow-xl backdrop-blur-md transition-colors hover:bg-wood-dark sm:flex-row sm:items-center sm:gap-4 sm:px-6"
-          >
-            <span className="flex items-center gap-2 text-[#c7e58c]">
-              <span className="text-2xl font-bold leading-none">−5%</span>
-              <span className="text-xs font-semibold uppercase tracking-wide">GREEN LAND</span>
-            </span>
-            <span className="text-sm font-semibold leading-snug sm:text-base">{bookingOffer.title}</span>
-          </button>
           <a
             href="#rooms"
             className="flex items-center gap-2 min-h-12 rounded-full border border-snow/45 bg-wood-dark/35 px-7 py-3.5 text-snow backdrop-blur-sm transition-colors hover:bg-snow/15"
