@@ -10,8 +10,8 @@ import { SectionHeading } from './section-heading'
 type FaqTabId = 'families' | 'retreats'
 
 const DEFAULT_OPEN: Record<FaqTabId, number[]> = {
-  families: [0, 1],
-  retreats: [0, 1],
+  families: [],
+  retreats: [],
 }
 
 export function Faq() {
