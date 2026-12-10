@@ -29,7 +29,7 @@ export interface RestaurantMenuLocale {
 export const restaurantMenus: Record<Locale, RestaurantMenuLocale> = {
   uk: {
     heading: 'Меню ресторану',
-    allTab: 'Усе меню',
+    allTab: 'УСІ',
     categories: [
       {
         id: 'breakfast',
