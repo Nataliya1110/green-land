@@ -86,6 +86,8 @@ export function TerritoryTour() {
   const t = copy[locale]
   const [active, setActive] = useState(0)
   const ActiveIcon = icons[active]
+  const prefix = locale === 'uk' ? '' : `/${locale}`
+  const destinations = [`${prefix}/#rooms`, `${prefix}/restaurant`, `${prefix}/retreats`, `${prefix}/#gallery`]
 
   return (
     <section id="territory" className="bg-[#2f3e32] py-24 text-[#f7f5f0] md:py-32">
@@ -116,7 +118,7 @@ export function TerritoryTour() {
                 return (
                   <a
                     key={item.href}
-                    href={item.href}
+                    href={destinations[index]}
                     onClick={() => setActive(index)}
                     aria-current={selected ? 'location' : undefined}
                     className={`flex w-full items-start gap-4 rounded-xl border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8cc5c] ${selected ? 'border-[#a8cc5c] bg-white/10' : 'border-white/15 bg-white/[0.03] hover:bg-white/[0.08]'}`}
@@ -138,7 +140,7 @@ export function TerritoryTour() {
                 <span className="text-sm font-semibold">{t.items[active].title}</span>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-white/75">{t.items[active].text}</p>
-              <a href={t.items[active].href} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#c4dc8a]">
+              <a href={destinations[active]} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#c4dc8a]">
                 {t.items[active].cta}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
