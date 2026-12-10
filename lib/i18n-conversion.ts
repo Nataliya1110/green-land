@@ -309,6 +309,11 @@ export const conversionContent: Record<Locale, ConversionContent> = {
               answer:
                 'Залиште заявку на сайті або напишіть нам у зручний месенджер / Instagram Direct, вказавши бажані дати та кількість гостей. Ми підтвердимо наявність номера протягом 20 хвилин і надішлемо умови фіксації бронювання.',
             },
+            {
+              question: 'Чи можна приїхати до GREEN LAND із домашнім улюбленцем?',
+              answer:
+                'Так! GREEN LAND із радістю приймає гостей із домашніми улюбленцями. В апартаментах проживання з тваринами вітається, а в номерах — за попереднім погодженням із адміністрацією. Будь ласка, повідомте нас про улюбленця під час бронювання.',
+            },
           ],
         },
         {
@@ -584,6 +589,11 @@ export const conversionContent: Record<Locale, ConversionContent> = {
               answer:
                 'Submit the quick request form on this site or message us on Instagram Direct with your dates and guest count. We confirm availability within 20 minutes and share booking confirmation terms.',
             },
+            {
+              question: 'Can we bring our pet to GREEN LAND?',
+              answer:
+                'Absolutely! GREEN LAND is happy to welcome guests travelling with their pets. Pets are welcome in the apartments; stays in the rooms are possible by prior arrangement with the management. Please let us know about your pet when booking.',
+            },
           ],
         },
         {
@@ -849,6 +859,11 @@ export const conversionContent: Record<Locale, ConversionContent> = {
               question: 'Cum rezervăm datele și este nevoie de avans?',
               answer:
                 'Completați formularul rapid de pe site sau scrieți-ne în Instagram Direct cu datele dorite și numărul de persoane. Confirmăm disponibilitatea în 20 de minute.',
+            },
+            {
+              question: 'Putem veni la GREEN LAND cu animalul nostru de companie?',
+              answer:
+                'Desigur! GREEN LAND primește cu drag oaspeții care călătoresc cu animalele de companie. În apartamente, animalele sunt binevenite; cazarea în camere este posibilă cu acordul prealabil al administrației. Vă rugăm să ne anunțați despre animalul de companie la rezervare.',
             },
           ],
         },
@@ -1116,6 +1131,11 @@ export const conversionContent: Record<Locale, ConversionContent> = {
               answer:
                 'Completați formularul de pe site sau scrieți-ne în Instagram Direct. Confirmăm disponibilitatea în 20 de minute.',
             },
+            {
+              question: 'Putem veni la GREEN LAND cu animalul nostru de companie?',
+              answer:
+                'Desigur! GREEN LAND primește cu drag oaspeții care călătoresc cu animalele de companie. În apartamente, animalele sunt binevenite; cazarea în odăi este posibilă cu acordul prealabil al administrației. Vă rugăm să ne anunțați despre animalul de companie la rezervare.',
+            },
           ],
         },
         {
@@ -1381,6 +1401,11 @@ export const conversionContent: Record<Locale, ConversionContent> = {
               question: 'Jak zarezerwować termin i czy wymagana jest przedpłata?',
               answer:
                 'Wyślij szybkie zgłoszenie na stronie lub napisz na Instagram Direct. Potwierdzimy dostępność w 20 minut i prześlemy warunki rezerwacji.',
+            },
+            {
+              question: 'Czy możemy przyjechać do GREEN LAND ze zwierzęciem?',
+              answer:
+                'Oczywiście! GREEN LAND chętnie gości osoby podróżujące ze swoimi pupilami. Zwierzęta są mile widziane w apartamentach, a pobyt w pokojach jest możliwy po wcześniejszym uzgodnieniu z administracją. Prosimy poinformować nas o pupilu podczas rezerwacji.',
             },
           ],
         },
