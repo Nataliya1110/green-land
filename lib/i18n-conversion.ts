@@ -128,7 +128,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       badge: 'Буковель (Поляниця) · Сімейне шале серед смерекового лісу',
       title: 'Сімейний відпочинок у Карпатах з панорамою гір просто з ліжка',
       subtitle:
-        'Дерев’яне шале GREEN LAND за 30 хвилин від витягів Буковеля: затишні номери для пар і родин до 6 гостей, домашні сніданки у власному ресторані, тиша лісу та трансфер від вокзалу.',
+        'Дерев’яне шале GREEN LAND — 20 хвилин на авто до витягів Буковеля: затишні номери для пар і родин до 6 гостей, домашні сніданки у власному ресторані, тиша лісу та трансфер від вокзалу.',
       bullets: [
         'Панорамні вікна на Карпати в кожному номері',
         'Власний ресторан зі сніданками та карпатською кухнею',
@@ -280,9 +280,9 @@ export const conversionContent: Record<Locale, ConversionContent> = {
           label: 'Для родин та індивідуального відпочинку',
           items: [
             {
-              question: 'Наскільки близько шале розташоване до курорту Буковель?',
+              question: 'Скільки часу їхати від шале до витягів Буковеля?',
               answer:
-                'Ми знаходимось у Поляниці (вул. Росиш, 648-В) на спокійному схилі серед ялинового лісу — 20 хвилин на авто від витягів та інфраструктури Буковеля, але подалі від шуму центральних доріг. Зранку можна легко дістатися до схилів, а ввечері повернутися в тишу природи.',
+                'Ми знаходимось у Поляниці (вул. Росиш, 648-В), серед ялинового лісу. До витягів Буковеля — 20 хвилин на авто. Після катання можна повернутися в тишу природи, подалі від шуму курорту.',
             },
             {
               question: 'Який номер найкраще обрати для сім’ї з дітьми?',
@@ -403,7 +403,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       badge: 'Bukovel (Polianytsia) · Family Chalet in the Spruce Forest',
       title: 'A Carpathian family getaway with mountain views right from your bed',
       subtitle:
-        'Wooden chalet GREEN LAND 30 minutes from Bukovel ski lifts: cozy rooms for couples and families up to 6 guests, homemade breakfasts in our restaurant, forest silence and train station transfers.',
+        'Wooden chalet GREEN LAND, a 20-minute drive from Bukovel ski lifts: cozy rooms for couples and families up to 6 guests, homemade breakfasts in our restaurant, forest silence and train station transfers.',
       bullets: [
         'Panoramic Carpathian windows in every room',
         'On-site restaurant with breakfasts & Carpathian cuisine',
@@ -557,7 +557,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
             {
               question: 'How close is the chalet to Bukovel ski resort?',
               answer:
-                'We are located in Polianytsia (648-V Rosysh St) on a quiet forested hillside — about a 20-minute drive from Bukovel lifts and resort amenities, yet away from main road noise.',
+                'We are located in Polianytsia (648-V Rosysh St), among spruce trees. Bukovel ski lifts are a 20-minute drive away. After skiing, return to the quiet of nature, away from the resort bustle.',
             },
             {
               question: 'Which room is best for a family with children?',
@@ -1210,7 +1210,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
       badge: 'Bukowel (Polanica) · Rodzinny domek wśród lasu świerkowego',
       title: 'Rodzinny wypoczynek w Karpatach z panoramą gór prosto z łóżka',
       subtitle:
-        'Drewniany domek GREEN LAND 30 minut od wyciągów Bukowela: przytulne pokoje dla par i rodzin do 6 osób, domowe śniadania w naszej restauracji, cisza lasu i transfer z dworca.',
+        'Drewniany domek GREEN LAND — 20 minut jazdy samochodem od wyciągów Bukowela: przytulne pokoje dla par i rodzin do 6 osób, domowe śniadania w naszej restauracji, cisza lasu i transfer z dworca.',
       bullets: [
         'Panoramiczne okna na Karpaty w każdym pokoju',
         'Własna restauracja ze śniadaniami i kuchnią karpacką',
@@ -1355,7 +1355,7 @@ export const conversionContent: Record<Locale, ConversionContent> = {
             {
               question: 'Jak blisko ośrodka Bukowel znajduje się domek?',
               answer:
-                'Znajdujemy się w Polanicy (ul. Rosysz 648-W) na spokojnym zboczu wśród świerków — około 20 minut autem od wyciągów Bukowela, z dala od zgiełku głównych dróg.',
+                'Znajdujemy się w Polanicy (ul. Rosysz 648-W), wśród świerków. Do wyciągów Bukowela dojedziesz samochodem w 20 minut. Po nartach możesz wrócić do ciszy i spokoju natury.',
             },
             {
               question: 'Który pokój najlepiej wybrać dla rodziny z dziećmi?',
