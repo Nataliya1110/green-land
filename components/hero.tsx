@@ -47,7 +47,7 @@ export function Hero() {
         loading="eager"
         className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 border-0"
       />
-      <div className="absolute inset-0 z-20 bg-gradient-to-b from-wood-dark/85 via-wood-dark/45 to-wood-dark/90" />
+      <div className="absolute inset-0 z-20 bg-gradient-to-b from-wood-dark/85 via-wood-dark/65 to-wood-dark/90" />
 
       <div className="relative z-30 mx-auto w-full max-w-7xl px-5 pb-16 pt-36 md:px-8 md:pb-24">
         <p className="mb-4 inline-flex items-center gap-2 rounded-md border border-snow/20 bg-wood-dark/55 px-3 py-1.5 text-xs font-medium tracking-wide text-snow/95 backdrop-blur-sm sm:text-sm">
@@ -82,13 +82,13 @@ export function Hero() {
           <button
             type="button"
             onClick={() => openBookingModal()}
-            className="cursor-pointer rounded-full bg-snow px-7 py-3.5 font-medium text-wood-dark transition-colors hover:bg-[#e7dccb]"
+            className="cursor-pointer min-h-12 rounded-full bg-snow px-7 py-3.5 font-medium text-wood-dark transition-colors hover:bg-[#e7dccb]"
           >
             {hero.ctaPrimary}
           </button>
           <a
             href="#rooms"
-            className="flex items-center gap-2 rounded-full border border-snow/45 bg-wood-dark/35 px-7 py-3.5 text-snow backdrop-blur-sm transition-colors hover:bg-snow/15"
+            className="flex items-center gap-2 min-h-12 rounded-full border border-snow/45 bg-wood-dark/35 px-7 py-3.5 text-snow backdrop-blur-sm transition-colors hover:bg-snow/15"
           >
             {hero.ctaSecondary}
             <ArrowDown className="size-4" aria-hidden="true" />
