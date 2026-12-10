@@ -37,13 +37,16 @@ const categoryIcons: Record<MenuCategoryId, typeof Coffee> = {
 
 export function Restaurant() {
   const { locale, t } = useLanguage()
-  const [activeCategory, setActiveCategory] = useState<'all' | MenuCategoryId>('all')
+  const [activeCategory, setActiveCategory] = useState<'all' | MenuCategoryId | null>(null)
+  const [categoriesOpen, setCategoriesOpen] = useState(false)
 
   const menu = restaurantMenus[locale]
   const visibleCategories =
     activeCategory === 'all'
       ? menu.categories
-      : menu.categories.filter((category) => category.id === activeCategory)
+      : activeCategory
+        ? menu.categories.filter((category) => category.id === activeCategory)
+        : []
 
   const orderPhone = contacts.phones[0]
 
@@ -119,48 +122,62 @@ export function Restaurant() {
         </div>
 
         <div className="mt-12 rounded-3xl bg-card p-6 ring-1 ring-border md:p-10">
-          <div className="flex flex-col justify-between gap-6 border-b border-border pb-6 lg:flex-row lg:items-end">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-forest">
-                GREEN LAND · {t.restaurant.eyebrow}
-              </p>
-              <h3 className="mt-2 font-serif text-3xl font-medium text-wood-dark md:text-4xl">
-                {menu.heading}
-              </h3>
-            </div>
-
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label={menu.heading}>
+           <div className="border-b border-border pb-6">
               <button
                 type="button"
-                role="tab"
-                aria-selected={activeCategory === 'all'}
-                onClick={() => setActiveCategory('all')}
-                className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
-                  activeCategory === 'all'
-                    ? 'bg-forest text-snow'
-                    : 'bg-secondary/70 text-wood-dark hover:bg-secondary'
-                }`}
+                aria-expanded={categoriesOpen}
+                aria-controls="restaurant-menu-categories"
+                onClick={() => setCategoriesOpen((open) => !open)}
+                className="flex w-full items-center justify-between gap-4 rounded-xl text-left outline-none transition-colors hover:text-forest focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-4"
               >
-                {menu.allTab}
+                <span>
+                  <span className="block text-xs font-medium uppercase tracking-[0.22em] text-forest">
+                    GREEN LAND · {t.restaurant.eyebrow}
+                  </span>
+                  <span className="mt-2 block font-serif text-3xl font-medium text-wood-dark md:text-4xl">
+                    {menu.heading}
+                  </span>
+                  <span className="mt-2 block text-sm text-muted-foreground">
+                    {categoriesOpen ? 'Оберіть категорію меню' : 'Натисніть, щоб переглянути меню'}
+                  </span>
+                </span>
+                <span className={`flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-wood-dark transition-transform ${categoriesOpen ? 'rotate-180' : ''}`}>
+                  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
               </button>
-              {menu.categories.map((category) => (
-                <button
-                  key={category.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeCategory === category.id}
-                  onClick={() => setActiveCategory(category.id)}
-                  className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
-                    activeCategory === category.id
-                      ? 'bg-forest text-snow'
-                      : 'bg-secondary/70 text-wood-dark hover:bg-secondary'
-                  }`}
-                >
-                  {category.title}
-                </button>
-              ))}
+
+              {categoriesOpen ? (
+                <div id="restaurant-menu-categories" className="mt-6 flex flex-wrap gap-2" role="group" aria-label={menu.heading}>
+                  <button
+                    type="button"
+                    onClick={() => { setActiveCategory('all'); setCategoriesOpen(false) }}
+                    className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
+                      activeCategory === 'all'
+                        ? 'bg-forest text-snow'
+                        : 'bg-secondary/70 text-wood-dark hover:bg-secondary'
+                    }`}
+                  >
+                    {menu.allTab}
+                  </button>
+                  {menu.categories.map((category) => (
+                    <button
+                      key={category.id}
+                      type="button"
+                      onClick={() => { setActiveCategory(category.id); setCategoriesOpen(false) }}
+                      className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
+                        activeCategory === category.id
+                          ? 'bg-forest text-snow'
+                          : 'bg-secondary/70 text-wood-dark hover:bg-secondary'
+                      }`}
+                    >
+                      {category.title}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
             </div>
-          </div>
 
           <div
             className={`mt-8 grid gap-x-12 gap-y-10 ${
