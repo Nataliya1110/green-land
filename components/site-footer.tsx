@@ -118,10 +118,6 @@ export function SiteFooter() {
             </ul>
           </div>
         </div>
-        <p className="mt-16 border-t border-snow/10 pt-6 text-sm text-snow/75">
-          {'© '}
-          {new Date().getFullYear()} {t.footer.copyrightSuffix}
-        </p>
       </div>
     </footer>
   )
