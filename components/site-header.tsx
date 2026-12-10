@@ -16,9 +16,14 @@ export function SiteHeader() {
   const pathname = usePathname()
   const navHref = (href: string) => {
     const prefix = locale === 'uk' ? '' : `/${locale}`
-    if (href === '/routes') return `${prefix}/routes` || '/routes'
-    if (href.startsWith('#') && pathname.endsWith('/routes')) return prefix ? `${prefix}${href}` : `/${href}`
-    if (href.startsWith('#') && pathname !== '/' && !/^\/(en|ro|md|pl)$/.test(pathname)) return `/${href}`
+    const segments = (pathname ?? '').split('/').filter(Boolean)
+    const isHome = segments.length === 0 || (segments.length === 1 && ['en', 'ro', 'md', 'pl'].includes(segments[0]))
+
+    if (href.startsWith('#')) {
+      return isHome ? href : `${prefix}/${href}`
+    }
+
+    if (href.startsWith('/')) return `${prefix}${href}`
     return href
   }
   const [scrolled, setScrolled] = useState(false)
@@ -65,7 +70,7 @@ export function SiteHeader() {
       </div>
 
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 md:px-8">
-        <a href="#top" className="flex items-center gap-2 text-snow">
+        <a href={navHref("#top")} className="flex items-center gap-2 text-snow">
           <Leaf className="size-5 text-[#a8cc5c]" aria-hidden="true" />
           <span className="font-serif text-2xl tracking-[0.18em]">GREEN LAND</span>
         </a>
@@ -140,7 +145,7 @@ export function SiteHeader() {
               onClick={() => openBookingModal()}
               className="flex min-h-12 w-full items-center justify-center rounded-full bg-snow px-6 py-3 text-sm font-semibold tracking-wide text-wood-dark transition-colors hover:bg-[#e7dccb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a8cc5c]"
             >
-              {t.rooms.promoCta}
+              {({ uk: 'Обрати дати → Залишити запит', en: 'Choose dates → Send request', ro: 'Alegeți datele → Trimiteți cererea', md: 'Alegeți datele → Trimiteți cererea', pl: 'Wybierz daty → Wyślij zapytanie' } as const)[locale]}
             </button>
           </div>
         </div>
