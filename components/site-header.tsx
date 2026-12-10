@@ -132,6 +132,18 @@ export function SiteHeader() {
         </div>
       </div>
 
+
+      <div className="px-5 pb-3 sm:hidden">
+        <button
+          type="button"
+          onClick={() => openBookingModal()}
+          aria-label={({ uk: 'Забронювати зі знижкою 5%', en: 'Book with 5% off', ro: 'Rezervă cu 5% reducere', md: 'Rezervă cu 5% reducere', pl: 'Rezerwuj z rabatem 5%' } as const)[locale]}
+          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[#a8cc5c]/80 bg-wood-dark/90 px-4 py-2 text-snow shadow-lg backdrop-blur-sm"
+        >
+          <span className="text-lg font-bold leading-none text-[#c7e58c]">−5%</span>
+          <span className="text-sm font-semibold">{({ uk: 'Бронюйте на сайті — знижка 5%', en: 'Book direct — save 5%', ro: 'Rezervă direct — 5% reducere', md: 'Rezervă direct — 5% reducere', pl: 'Rezerwuj bezpośrednio — 5% rabatu' } as const)[locale]}</span>
+        </button>
+      </div>
       {open && (
         <nav id="mobile-nav" aria-label={t.header.mobileNavAria} className="border-t border-snow/10 lg:hidden">
           <ul className="flex flex-col px-5 py-4 text-snow">
