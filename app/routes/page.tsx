@@ -153,7 +153,7 @@ export default function NearbyRoutesPage({ locale = 'uk' }: { locale?: Locale })
                       </p>
                       <p className="mt-4 leading-relaxed text-muted-foreground">{description}</p>
                       <a
-                        href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(startAddress)}&destination=${encodeURIComponent(title)}&travelmode=driving`}
+                        href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(startAddress)}&destination=${encodeURIComponent(group.number === '03' && index === 3 ? 'База «Заросляк», Ворохта, Україна' : title)}&travelmode=driving`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest underline-offset-4 transition-colors hover:underline"
