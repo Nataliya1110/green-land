@@ -1,6 +1,7 @@
 'use client'
 
-import { FormEvent, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
+import type { FormEvent } from 'react'
 import { Bot, MessageCircle, Send, X, CalendarCheck, Sparkles } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { openBookingModal } from '@/lib/booking'
@@ -38,9 +39,19 @@ const copy = {
   }
 } as const
 
+function detectChatLanguage(value: string): 'uk' | 'ro' | 'ru' | 'en' {
+  const text = value.toLowerCase()
+  if (/[ăâîșț]/.test(text)) return 'ro'
+  if (/[іїєґ]/.test(text) || /\b(дякую|будь ласка|добрий|вітаю|підкажіть|хочу)\b/.test(text)) return 'uk'
+  if (/[а-яё]/.test(text)) return 'ru'
+  return 'en'
+}
+
 export function AiConcierge() {
   const { locale } = useLanguage()
-  const language = locale === 'uk' ? 'uk' : locale === 'ro' || locale === 'md' ? 'ro' : 'en'
+  const defaultLanguage = locale === 'uk' ? 'uk' : locale === 'ro' || locale === 'md' ? 'ro' : 'en'
+  const [chatLanguage, setChatLanguage] = useState<'uk' | 'ro' | 'ru' | 'en'>(defaultLanguage)
+  const language = chatLanguage
   const t = copy[language]
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
@@ -51,6 +62,7 @@ export function AiConcierge() {
   async function sendMessage(value = input) {
     const text = value.trim()
     if (!text || loading) return
+    setChatLanguage(detectChatLanguage(text))
     const next = [...messages, { role: 'user' as const, content: text }]
     setMessages(next)
     setInput('')
