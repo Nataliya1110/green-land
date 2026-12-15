@@ -8,6 +8,8 @@ type Message = { role: 'user' | 'assistant'; content: string }
 
 const MAX_BODY = 18_000
 const MAX_MESSAGES = 12
+const RATE_WINDOW_MS = 60_000
+const RATE_LIMIT = 12
 
 function isMessage(value: unknown): value is Message {
   if (!value || typeof value !== 'object') return false
@@ -38,6 +40,23 @@ export async function POST(request: Request) {
   const payload = body as { messages?: unknown }
   if (!Array.isArray(payload.messages) || payload.messages.length < 1 || payload.messages.length > MAX_MESSAGES || !payload.messages.every(isMessage)) {
     return NextResponse.json({ error: 'Invalid conversation' }, { status: 400 })
+  }
+
+  const forwardedFor = request.headers.get('x-vercel-forwarded-for') || request.headers.get('x-forwarded-for')
+  const clientIp = forwardedFor?.split(',')[0]?.trim() || 'unknown'
+  const now = Date.now()
+  const rateStore = globalThis as typeof globalThis & { __greenLandAiRates?: Map<string, number[]> }
+  const rates = (rateStore.__greenLandAiRates ??= new Map<string, number[]>())
+  const recent = (rates.get(clientIp) ?? []).filter((time) => now - time < RATE_WINDOW_MS)
+  if (recent.length >= RATE_LIMIT) return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
+  recent.push(now)
+  rates.set(clientIp, recent)
+  if (rates.size > 1000) {
+    for (const [ip, times] of rates) {
+      const active = times.filter((time) => now - time < RATE_WINDOW_MS)
+      if (active.length) rates.set(ip, active)
+      else rates.delete(ip)
+    }
   }
 
   const apiKey = process.env.AI_GATEWAY_API_KEY
