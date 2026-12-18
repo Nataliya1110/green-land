@@ -4,8 +4,17 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { CalendarCheck, MessageCircle, Send, Sparkles, X } from 'lucide-react'
 import { useLanguage } from './language-provider'
 import { openBookingModal } from '@/lib/booking'
+import { findSiteAnswer } from '@/lib/assistant/site-answer'
 
-type Message = { role: 'user' | 'assistant'; content: string }
+type Message = { role: 'user' | 'assistant'; content: string; fromSite?: boolean }
+
+const labels = {
+  uk: { assistant: 'ШІ-помічник', ask: 'Запитайте нас', source: 'Зі знань сайту' },
+  en: { assistant: 'AI assistant', ask: 'Ask us', source: 'From the website FAQ' },
+  ro: { assistant: 'Asistent AI', ask: 'Întrebați-ne', source: 'Din informațiile site-ului' },
+  md: { assistant: 'Asistent AI', ask: 'Întrebați-ne', source: 'Din informațiile site-ului' },
+  pl: { assistant: 'Asystent AI', ask: 'Zapytaj nas', source: 'Z informacji na stronie' },
+} as const
 
 const copy = {
   uk: {
@@ -48,6 +57,7 @@ const copy = {
 export function AiConcierge() {
   const { locale } = useLanguage()
   const t = copy[locale]
+  const label = labels[locale]
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
   const [messages, setMessages] = useState<Message[]>([])
@@ -86,12 +96,20 @@ export function AiConcierge() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: next.slice(-12) }),
+        signal: AbortSignal.timeout(15000),
       })
       const data = await response.json()
       if (!response.ok || typeof data.reply !== 'string') throw new Error('Assistant unavailable')
       setMessages([...next, { role: 'assistant', content: data.reply.slice(0, 3000) }])
     } catch {
-      setError(true)
+      const answer = findSiteAnswer(content, locale)
+      if (answer) {
+        setMessages([...next, { role: 'assistant', content: answer, fromSite: true }])
+      } else {
+        setMessages(messages)
+        setInput(content)
+        setError(true)
+      }
     } finally {
       setLoading(false)
     }
@@ -103,9 +121,9 @@ export function AiConcierge() {
   }
 
   return (
-    <div className="fixed bottom-4 right-3 z-[90] flex flex-col items-end sm:bottom-5 sm:right-5">
+    <div className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-3 z-[90] flex flex-col items-end sm:right-5 lg:bottom-5">
       {open && (
-        <section aria-label="Green Land AI" className="mb-3 flex h-[min(600px,calc(100dvh-100px))] w-[min(390px,calc(100vw-24px))] flex-col overflow-hidden rounded-[26px] border border-[#d8dfd5] bg-[#fbfaf6] shadow-[0_24px_80px_rgba(20,35,24,0.28)]">
+        <section aria-label="Green Land AI" className="mb-3 flex h-[min(600px,calc(100dvh-180px))] w-[min(390px,calc(100vw-24px))] flex-col overflow-hidden rounded-[26px] border border-[#d8dfd5] bg-[#fbfaf6] shadow-[0_24px_80px_rgba(20,35,24,0.28)] lg:h-[min(600px,calc(100dvh-110px))]">
           <header className="flex items-center gap-3 bg-[#263f31] px-4 py-4 text-white">
             <span className="flex size-11 items-center justify-center rounded-full bg-[#e5eadf] text-[#263f31]"><Sparkles className="size-6" aria-hidden="true" /></span>
             <div className="min-w-0 flex-1">
@@ -118,16 +136,18 @@ export function AiConcierge() {
             <p className="rounded-2xl rounded-bl-md border border-[#e7e8df] bg-white px-3.5 py-3 text-sm leading-relaxed text-[#354238]">{t.greeting}</p>
             {messages.map((message, index) => (
               <div key={index} className={message.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
-                <p className={message.role === 'user'
+                <div className={message.role === 'user'
                   ? 'max-w-[88%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-[#e6ede4] px-3.5 py-3 text-sm text-[#24382b]'
-                  : 'max-w-[92%] whitespace-pre-wrap break-words rounded-2xl rounded-bl-md border border-[#e7e8df] bg-white px-3.5 py-3 text-sm leading-relaxed text-[#354238]'}>{message.content}</p>
+                  : 'max-w-[92%] whitespace-pre-wrap break-words rounded-2xl rounded-bl-md border border-[#e7e8df] bg-white px-3.5 py-3 text-sm leading-relaxed text-[#354238]'}>{message.content}
+                  {message.fromSite && <span className="mt-2 block text-xs text-[#647262]">{label.source}</span>}
+                </div>
               </div>
             ))}
             {!messages.length && <div className="space-y-2">{t.quick.map((item) => (
               <button key={item} type="button" onClick={() => void sendMessage(item)} className="block w-full rounded-full border border-[#cbd6c9] bg-white px-3 py-2 text-left text-xs text-[#344b39] hover:bg-[#f0f4ed]">{item}</button>
             ))}</div>}
             {loading && <p className="text-xs text-[#748174]">Green Land AI…</p>}
-            {error && <p role="alert" className="text-sm text-[#714331]">{t.error}</p>}
+            {error && <p role="alert" className="text-sm text-[#714331]">{t.error} <a href="tel:+380672191717" className="font-semibold underline">+380 67 219 17 17</a></p>}
             <div ref={end} />
           </div>
           <div className="border-t border-[#e5e7df] bg-white p-3">
@@ -142,8 +162,9 @@ export function AiConcierge() {
           </div>
         </section>
       )}
-      <button type="button" aria-expanded={open} aria-label={open ? t.close : t.open} onClick={() => setOpen((value) => !value)} className="flex h-14 items-center gap-2 rounded-full bg-[#263f31] px-5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(25,48,31,0.35)] hover:bg-[#355841]">
-        {open ? <X className="size-5" /> : <><Sparkles className="size-5" /><span>Green Land AI</span><MessageCircle className="size-4" /></>}
+      <button type="button" aria-expanded={open} aria-label={open ? t.close : t.open} onClick={() => setOpen((value) => !value)} className="flex min-h-16 items-center gap-3 rounded-full border-2 border-[#f4d587] bg-[#21452d] px-3 pr-5 text-white shadow-[0_6px_28px_rgba(0,0,0,0.42)] transition hover:bg-[#315b3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f4d587]">
+        <span className="flex size-11 items-center justify-center rounded-full bg-[#f4d587] text-[#21452d]">{open ? <X className="size-6" /> : <Sparkles className="size-6" />}</span>
+        {!open && <><span className="text-left leading-tight"><span className="block text-base font-bold">{label.assistant}</span><span className="block text-xs text-[#f4d587]">{label.ask} · Green Land</span></span><MessageCircle className="size-5" /></>}
       </button>
     </div>
   )
