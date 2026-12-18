@@ -10,6 +10,7 @@ const MAX_BODY = 40_000
 const MAX_MESSAGES = 12
 const RATE_WINDOW_MS = 60_000
 const RATE_LIMIT = 12
+const GEMINI_MODEL = 'gemini-3.5-flash-lite'
 
 function isMessage(value: unknown): value is Message {
   if (!value || typeof value !== 'object') return false
@@ -59,7 +60,7 @@ export async function POST(request: Request) {
     }
   }
 
-  const apiKey = process.env.AI_GATEWAY_API_KEY
+  const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) {
     return NextResponse.json({ error: 'Assistant is not configured yet' }, { status: 503 })
   }
@@ -75,36 +76,47 @@ export async function POST(request: Request) {
   ].join('\n\n')
 
   try {
-    const upstream = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
+    const upstream = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
+      {
+        method: 'POST',
+        headers: {
+          'x-goog-api-key': apiKey,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: payload.messages.map((message) => ({
+            role: message.role === 'assistant' ? 'model' : 'user',
+            parts: [{ text: message.content }],
+          })),
+          generationConfig: { maxOutputTokens: 1200, temperature: 0.7 },
+        }),
+        cache: 'no-store',
+        signal: AbortSignal.timeout(25_000),
       },
-      body: JSON.stringify({
-        model: process.env.AI_GATEWAY_MODEL || 'openai/gpt-5-mini',
-        messages: [{ role: 'system', content: system }, ...payload.messages],
-        max_completion_tokens: 2500,
-      }),
-      cache: 'no-store',
-      signal: AbortSignal.timeout(25_000),
-    })
+    )
 
     if (!upstream.ok) {
-      console.error('Green Land AI Gateway request failed:', upstream.status)
-      return NextResponse.json({ error: 'Assistant temporarily unavailable' }, { status: 502 })
+      // Keep provider details and credentials out of guest-facing responses and logs.
+      console.error('Green Land Gemini request failed:', upstream.status)
+      const status = upstream.status === 429 ? 429 : 502
+      return NextResponse.json({ error: 'Assistant temporarily unavailable' }, { status })
     }
 
     const result = await upstream.json()
-    const reply = result?.choices?.[0]?.message?.content
-    if (typeof reply !== 'string' || !reply.trim()) {
+    const parts = result?.candidates?.[0]?.content?.parts
+    const reply = Array.isArray(parts)
+      ? parts.map((part: { text?: unknown }) => typeof part.text === 'string' ? part.text : '').join('')
+      : ''
+    if (!reply.trim()) {
       return NextResponse.json({ error: 'Empty assistant response' }, { status: 502 })
     }
     return NextResponse.json({ reply: reply.trim() }, {
       headers: { 'Cache-Control': 'no-store' },
     })
   } catch (error) {
-    console.error('Green Land AI request error:', error instanceof Error ? error.message : 'Unknown error')
+    console.error('Green Land Gemini request error:', error instanceof Error ? error.message : 'Unknown error')
     return NextResponse.json({ error: 'Assistant temporarily unavailable' }, { status: 502 })
   }
 }
