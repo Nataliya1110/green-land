@@ -10,6 +10,7 @@ import { Faq } from '@/components/faq'
 import { AdditionalExperiences } from '@/components/additional-experiences'
 import { SiteFooter } from '@/components/site-footer'
 import { BookingModal } from '@/components/booking-modal'
+import { GreenLandAssistant } from '@/components/green-land-assistant'
 
 export default function Page() {
   return (
@@ -28,6 +29,7 @@ export default function Page() {
       </main>
       <SiteFooter />
       <BookingModal />
+      <GreenLandAssistant />
     </>
   )
 }
