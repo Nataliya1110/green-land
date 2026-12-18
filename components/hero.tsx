@@ -27,7 +27,6 @@ export function Hero() {
     const enableSoundAfterInteraction = (event: PointerEvent) => {
       const target = event.target
       if (target instanceof Element && target.closest('[data-hero-sound-toggle]')) return
-      if (!(target instanceof Element) || !target.closest('#top')) return
 
       const video = heroVideoRef.current
       if (!video || !video.muted) return
@@ -90,7 +89,7 @@ export function Hero() {
         onClick={toggleHeroSound}
         aria-label={soundEnabled ? 'Вимкнути звук відео' : 'Увімкнути звук відео'}
         aria-pressed={soundEnabled}
-        className="absolute right-4 top-28 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-snow/45 bg-wood-dark/80 px-4 py-2 text-sm font-medium text-snow shadow-xl backdrop-blur-md transition-colors hover:bg-wood-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snow sm:right-7"
+        className="fixed bottom-5 right-5 z-[100] inline-flex min-h-11 items-center gap-2 rounded-full border border-snow/45 bg-wood-dark/80 px-4 py-2 text-sm font-medium text-snow shadow-xl backdrop-blur-md transition-colors hover:bg-wood-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snow sm:bottom-7 sm:right-7"
       >
         {soundEnabled ? <Volume2 className="size-4" aria-hidden="true" /> : <VolumeX className="size-4" aria-hidden="true" />}
         {soundEnabled ? 'Вимкнути звук' : 'Увімкнути звук'}
