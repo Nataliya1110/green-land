@@ -110,7 +110,7 @@ export function GreenLandAssistant() {
   }
 
   return (
-    <div className="fixed left-4 top-4 z-[70] flex flex-col items-start gap-3 sm:left-7 sm:top-7">
+    <div className="fixed right-4 top-44 z-[70] flex flex-col items-end gap-3 sm:right-7 sm:top-28">
       {open && (
         <section
           aria-label="Green Land AI"
