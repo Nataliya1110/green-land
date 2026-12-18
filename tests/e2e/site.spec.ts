@@ -114,15 +114,15 @@ test('language switcher changes locale without falling back to Ukrainian and pre
 
   const switcher = page.getByRole('group').first()
   await switcher.getByRole('button', { name: 'English' }).click()
-  await expect(page).toHaveURL(/\\/en$/)
+  await expect(page).toHaveURL(/\/en$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 
   await page.getByRole('group').first().getByRole('button', { name: 'Polski' }).click()
-  await expect(page).toHaveURL(/\\/pl$/)
+  await expect(page).toHaveURL(/\/pl$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'pl')
 
   await page.goto('/routes')
   await page.getByRole('group').first().getByRole('button', { name: 'Română' }).click()
-  await expect(page).toHaveURL(/\\/ro\\/routes$/)
+  await expect(page).toHaveURL(/\/ro\/routes$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'ro')
 })
