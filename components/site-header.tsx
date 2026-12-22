@@ -114,10 +114,10 @@ export function SiteHeader() {
             type="button"
             onClick={() => openBookingModal()}
             aria-label={({ uk: 'Забронювати зі знижкою 5%', en: 'Book with 5% off', ro: 'Rezervă cu 5% reducere', md: 'Rezervă cu 5% reducere', pl: 'Rezerwuj z rabatem 5%' } as const)[locale]}
-            className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[#a8cc5c]/70 bg-wood-dark/85 px-4 py-2 text-snow shadow-lg backdrop-blur-sm transition-colors hover:bg-wood-dark sm:inline-flex"
+            className="hidden min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#a8cc5c]/70 bg-wood-dark/85 px-3 py-1.5 text-snow shadow-lg backdrop-blur-sm transition-colors hover:bg-wood-dark sm:inline-flex"
           >
-            <span className="text-lg font-bold leading-none text-[#c7e58c]">−5%</span>
-            <span className="text-xs font-semibold sm:text-sm">{({ uk: 'Знижка при бронюванні на сайті', en: 'Book direct & save', ro: 'Rezervă direct și economisește', md: 'Rezervă direct și economisește', pl: 'Rezerwuj bezpośrednio i oszczędzaj' } as const)[locale]}</span>
+            <span className="text-base font-bold leading-none text-[#c7e58c]">−5%</span>
+            <span className="text-[11px] font-semibold sm:text-xs">{({ uk: 'Знижка при бронюванні на сайті', en: 'Book direct & save', ro: 'Rezervă direct și economisește', md: 'Rezervă direct și economisește', pl: 'Rezerwuj bezpośrednio i oszczędzaj' } as const)[locale]}</span>
           </button>
           <button
             type="button"
@@ -138,10 +138,10 @@ export function SiteHeader() {
           type="button"
           onClick={() => openBookingModal()}
           aria-label={({ uk: 'Забронювати зі знижкою 5%', en: 'Book with 5% off', ro: 'Rezervă cu 5% reducere', md: 'Rezervă cu 5% reducere', pl: 'Rezerwuj z rabatem 5%' } as const)[locale]}
-          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[#a8cc5c]/80 bg-wood-dark/90 px-4 py-2 text-snow shadow-lg backdrop-blur-sm"
+          className="flex min-h-9 w-full items-center justify-center gap-1.5 rounded-full border border-[#a8cc5c]/80 bg-wood-dark/90 px-3 py-1.5 text-snow shadow-lg backdrop-blur-sm"
         >
           <span className="text-lg font-bold leading-none text-[#c7e58c]">−5%</span>
-          <span className="text-sm font-semibold">{({ uk: 'Бронюйте на сайті — знижка 5%', en: 'Book direct — save 5%', ro: 'Rezervă direct — 5% reducere', md: 'Rezervă direct — 5% reducere', pl: 'Rezerwuj bezpośrednio — 5% rabatu' } as const)[locale]}</span>
+          <span className="text-xs font-semibold">{({ uk: 'Бронюйте на сайті — знижка 5%', en: 'Book direct — save 5%', ro: 'Rezervă direct — 5% reducere', md: 'Rezervă direct — 5% reducere', pl: 'Rezerwuj bezpośrednio — 5% rabatu' } as const)[locale]}</span>
         </button>
       </div>
       {open && (
