@@ -114,7 +114,7 @@ export function SiteHeader() {
             type="button"
             onClick={() => openBookingModal()}
             aria-label={({ uk: 'Забронювати зі знижкою 5%', en: 'Book with 5% off', ro: 'Rezervă cu 5% reducere', md: 'Rezervă cu 5% reducere', pl: 'Rezerwuj z rabatem 5%' } as const)[locale]}
-            className="fixed right-4 top-[4.5rem] z-[70] hidden min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#a8cc5c]/70 bg-wood-dark/85 px-3 py-1.5 text-snow shadow-lg backdrop-blur-sm transition-colors hover:bg-wood-dark sm:inline-flex sm:right-7"
+            className="fixed right-4 top-[calc(5.5rem+3cm-2.75rem)] z-[70] hidden min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#a8cc5c]/70 bg-wood-dark/85 px-3 py-1.5 text-snow shadow-lg backdrop-blur-sm transition-colors hover:bg-wood-dark sm:inline-flex sm:right-7"
           >
             <span className="text-base font-bold leading-none text-[#c7e58c]">−5%</span>
             <span className="text-[11px] font-semibold sm:text-xs">{({ uk: 'Знижка при бронюванні на сайті', en: 'Book direct & save', ro: 'Rezervă direct și economisește', md: 'Rezervă direct și economisește', pl: 'Rezerwuj bezpośrednio i oszczędzaj' } as const)[locale]}</span>
