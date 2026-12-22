@@ -1,11 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, MapPin, Mountain, UtensilsCrossed, Volume2, VolumeX } from 'lucide-react'
+import { ArrowDown, Car, MapPin, Mountain, UtensilsCrossed, Volume2, VolumeX } from 'lucide-react'
 import { conversionContent } from '@/lib/i18n-conversion'
 import { useLanguage } from './language-provider'
 
-const bulletIcons = [Mountain, UtensilsCrossed, Mountain]
+const bulletIcons = [Mountain, UtensilsCrossed, Car]
 const heroVideoUrl = '/media/video-7.mp4'
 const googleMapsLocationUrl = 'https://www.google.com/maps/search/?api=1&query=48.344518%2C24.4319733'
 
