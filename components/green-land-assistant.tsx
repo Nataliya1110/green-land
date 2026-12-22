@@ -110,7 +110,7 @@ export function GreenLandAssistant() {
   }
 
   return (
-    <div className="fixed right-4 top-44 z-[70] flex flex-col items-end gap-3 sm:right-7 sm:top-28">
+    <div className="fixed right-4 top-[5.25rem] z-[80] flex flex-col items-end gap-3 sm:right-7 sm:top-[5.5rem]">
       {open && (
         <section
           aria-label="Green Land AI"
@@ -195,7 +195,7 @@ export function GreenLandAssistant() {
         onClick={() => setOpen((value) => !value)}
         aria-label={open ? t.close : t.open}
         aria-expanded={open}
-        className="group translate-y-[200mm] flex items-center gap-3 rounded-full border border-[#d9e2cc]/50 bg-[#2d4733] py-2.5 pl-3 pr-5 text-white shadow-[0_12px_35px_rgba(31,53,35,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#3a5a40] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9ebd70]"
+        className="group flex items-center gap-3 rounded-full border border-[#d9e2cc]/50 bg-[#2d4733] py-2.5 pl-3 pr-5 text-white shadow-[0_12px_35px_rgba(31,53,35,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#3a5a40] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9ebd70]"
       >
         <span className="relative flex size-10 items-center justify-center rounded-full bg-white/10 text-[#d6e8ae]">
           {open ? <X className="size-5" /> : <MessageCircle className="size-5" />}
