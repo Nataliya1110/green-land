@@ -79,7 +79,7 @@ export function Hero() {
         playsInline
         preload="auto"
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 z-10 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 object-cover"
+        className="absolute left-1/2 top-1/2 z-10 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2 object-cover [filter:contrast(1.2)_saturate(1.1)_brightness(0.96)]"
       />
       <div className="absolute inset-0 z-20 bg-gradient-to-b from-wood-dark/55 via-wood-dark/35 to-wood-dark/65" />
 
@@ -100,17 +100,17 @@ export function Hero() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${hero.badge} — відкрити Google Maps з координатами 48.344518, 24.431973`}
-          className="mb-4 inline-flex items-center gap-2 rounded-md border border-snow/20 bg-wood-dark/55 px-3 py-1.5 text-xs font-medium tracking-wide text-snow/95 backdrop-blur-sm transition-colors hover:border-snow/45 hover:bg-wood-dark/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snow sm:text-sm"
+          className="mb-4 inline-flex items-center gap-2 rounded-md border border-snow/20 bg-wood-dark/55 px-3 py-1.5 text-xs font-medium tracking-wide text-white backdrop-blur-sm transition-colors hover:border-snow/45 hover:bg-wood-dark/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snow sm:text-sm"
         >
           <MapPin className="size-3.5 shrink-0 text-[#a8cc5c]" aria-hidden="true" />
           <span>{hero.badge}</span>
         </a>
 
-        <h1 className="max-w-4xl text-balance font-serif text-4xl font-medium leading-[1.06] text-snow sm:text-5xl md:text-6xl lg:text-6xl">
+        <h1 className="max-w-4xl text-balance font-serif text-4xl font-medium leading-[1.06] text-white drop-shadow-[0_3px_16px_rgba(0,0,0,0.8)] sm:text-5xl md:text-6xl lg:text-6xl">
           {hero.title}
         </h1>
 
-        <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-snow/88 sm:text-lg">
+        <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed font-medium text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-lg">
           {hero.subtitle}
         </p>
 
@@ -124,7 +124,7 @@ export function Hero() {
           </a>
         </div>
 
-        <p className="mt-3.5 text-xs tracking-wide text-snow/75 sm:text-sm">
+        <p className="mt-3.5 text-xs font-medium tracking-wide text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-sm">
           {hero.microtext}
         </p>
       </div>
