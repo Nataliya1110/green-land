@@ -1,12 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, Car, MapPin, Mountain, UtensilsCrossed, Volume2, VolumeX } from 'lucide-react'
+import { ArrowDown, MapPin, Volume2, VolumeX } from 'lucide-react'
 import { openBookingModal } from '@/lib/booking'
 import { conversionContent } from '@/lib/i18n-conversion'
 import { useLanguage } from './language-provider'
 
-const bulletIcons = [Mountain, UtensilsCrossed, Car]
 const heroVideoUrl = '/media/video-7.mp4'
 const googleMapsLocationUrl = 'https://www.google.com/maps/search/?api=1&query=48.344518%2C24.4319733'
 
@@ -114,21 +113,6 @@ export function Hero() {
         <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-snow/88 sm:text-lg">
           {hero.subtitle}
         </p>
-
-        <ul className="mt-6 grid max-w-3xl gap-2.5 text-sm text-snow/90 sm:grid-cols-3 sm:gap-4">
-          {hero.bullets.map((bullet, idx) => {
-            const Icon = bulletIcons[idx]
-            return (
-              <li
-                key={bullet}
-                className="flex items-start gap-2.5 rounded-xl border border-snow/15 bg-wood-dark/50 px-3.5 py-2.5 backdrop-blur-sm"
-              >
-                <Icon className="mt-0.5 size-4 shrink-0 text-[#a8cc5c]" aria-hidden="true" />
-                <span className="leading-snug">{bullet}</span>
-              </li>
-            )
-          })}
-        </ul>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <a
